@@ -170,11 +170,16 @@ body {
 
 /* Section typography (normal scale — no giant name watermark) */
 .hero-wordmark {
-  font-size: clamp(2.6rem, 6vw, 5.5rem);
+  /* Sized so "ANIRUTH REDDY" always fits the padded viewport width;
+     wraps to two lines on narrow screens instead of clipping. */
+  font-size: clamp(2.2rem, 7.2vw, 5.75rem);
   font-weight: 800;
-  line-height: 0.88;
-  letter-spacing: -0.04em;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .section-wordmark {

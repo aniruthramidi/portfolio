@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" role="img" aria-label="Dacovo — Every parcel, tracked">
+<title>Dacovo — Every parcel, tracked</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#03131c"/><stop offset="0.55" stop-color="#050505"/><stop offset="1" stop-color="#062a36"/></linearGradient>
+<linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="600" fill="url(#bg)"/>
+<g stroke="#164e63" stroke-width="1" opacity="0.35">
+<path d="M0 100H1600M0 200H1600M0 300H1600M0 400H1600M0 500H1600M200 0V600M400 0V600M600 0V600M800 0V600M1000 0V600M1200 0V600M1400 0V600"/>
+</g>
+<path d="M90 500 C 420 400, 700 470, 980 330 S 1360 170, 1490 130" fill="none" stroke="#22d3ee" stroke-width="7" stroke-dasharray="18 16" stroke-linecap="round" filter="url(#glow)"/>
+<circle cx="90" cy="500" r="15" fill="#22d3ee"/>
+<g transform="translate(1490 130)"><path d="M0 0 L0 -70 L56 -50 L0 -30" fill="#22d3ee"/><circle r="12" fill="#fff"/></g>
+<g filter="url(#glow)">
+<path d="M1120 105 L1305 212 V425 L1120 532 L935 425 V212 Z" fill="#0e7490"/>
+<path d="M1120 105 L1305 212 L1120 318 L935 212 Z" fill="url(#cubeTop)"/>
+<path d="M1120 318 V532 L935 425 V212 Z" fill="#155e75"/>
+<path d="M1120 318 V532 L1305 425 V212 Z" fill="#0891b2"/>
+<path d="M1028 158 L1212 265 M1212 158 L1028 265" stroke="#ecfeff" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+</g>
+<text x="90" y="205" font-family="Arial, Helvetica, sans-serif" font-size="118" font-weight="900" letter-spacing="2" fill="#ffffff">DACOVO</text>
+<text x="96" y="272" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="600" fill="#a5f3fc">Every parcel, tracked.</text>
+<text x="96" y="332" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="500" fill="#cffafe" opacity="0.85">Gmail auto-import · Movement map · Dacovo AI</text>
+<g font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">
+<rect x="90" y="470" width="258" height="54" rx="27" fill="#22d3ee"/><text x="219" y="506" text-anchor="middle" fill="#000">OUT FOR DELIVERY</text>
+<rect x="1250" y="470" width="258" height="54" rx="27" fill="none" stroke="#22d3ee" stroke-width="2"/><text x="1379" y="506" text-anchor="middle" fill="#a5f3fc">LIVE TRACKING</text>
+</g>
+</svg>
