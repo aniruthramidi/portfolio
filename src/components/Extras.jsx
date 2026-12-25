@@ -76,8 +76,9 @@ export function CursorTrail() {
       const now = performance.now();
       points = points.filter((p) => now - p.t < 650);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      // sketchy dashed trail
-      ctx.strokeStyle = 'rgba(43, 75, 255, 0.35)';
+      // sketchy dashed trail (cobalt in light mode, cyan in dark)
+      const trail = document.documentElement.dataset.theme === 'dark' ? '0, 212, 255' : '43, 75, 255';
+      ctx.strokeStyle = `rgba(${trail}, 0.35)`;
       ctx.lineWidth = 1.6;
       ctx.setLineDash([5, 7]);
       ctx.lineCap = 'round';
@@ -91,7 +92,7 @@ export function CursorTrail() {
       const head = points[points.length - 1];
       if (head) {
         ctx.setLineDash([]);
-        ctx.strokeStyle = 'rgba(43, 75, 255, 0.55)';
+        ctx.strokeStyle = `rgba(${trail}, 0.55)`;
         ctx.beginPath();
         for (let i = 0; i < 4; i += 1) {
           const a = (i * Math.PI) / 2 + 0.4;
@@ -250,7 +251,7 @@ export function SkillsGithub() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.04, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="flex items-center gap-2.5 rounded-full border-2 border-ink/20 bg-paper px-4 py-2.5 font-mono text-sm font-semibold hover:border-pop hover:shadow-[4px_4px_0_rgba(43,75,255,0.55)] transition-all"
+              className="flex items-center gap-2.5 rounded-full border-2 border-ink/20 bg-paper px-4 py-2.5 font-mono text-sm font-semibold hover:border-pop hover:shadow-[4px_4px_0_var(--pop-shadow)] transition-all"
             >
               <Icon className="w-5 h-5 text-pop shrink-0" aria-hidden="true" />
               {name}
@@ -432,7 +433,7 @@ export function Notes() {
             return (
               <article
                 key={note.title}
-                className={`rounded-lg border-2 bg-paper p-6 transition-all ${isOpen ? 'border-pop shadow-[6px_6px_0_rgba(43,75,255,0.55)]' : 'border-ink/20 hover:border-pop'}`}
+                className={`rounded-lg border-2 bg-paper p-6 transition-all ${isOpen ? 'border-pop shadow-[6px_6px_0_var(--pop-shadow)]' : 'border-ink/20 hover:border-pop'}`}
               >
                 <p className="flex items-center justify-between font-mono text-xs font-bold tracking-widest uppercase">
                   <span className="pop-label">{note.tag}</span>

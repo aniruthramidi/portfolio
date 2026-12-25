@@ -167,7 +167,7 @@ export default function Work() {
                 <button
                   key={project.id}
                   onClick={() => setSelectedProject(project)}
-                  className="group w-full max-w-full min-w-0 text-left border border-ink/15 bg-paper rounded-xl overflow-hidden hover:border-pop hover:shadow-[6px_6px_0_rgba(43,75,255,0.45)] hover:-translate-y-1 transition-all duration-300 cursor-pointer shadow-sm"
+                  className="group w-full max-w-full min-w-0 text-left border border-ink/15 bg-paper rounded-xl overflow-hidden hover:border-pop hover:shadow-[6px_6px_0_var(--pop-shadow-soft)] hover:-translate-y-1 transition-all duration-300 cursor-pointer shadow-sm"
                 >
                   <div className="aspect-[8/3] w-full max-w-full bg-black overflow-hidden">
                     {project.banner ? (

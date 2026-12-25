@@ -123,7 +123,7 @@ export default function Hero() {
             className="md:col-span-5 min-w-0 flex flex-col md:items-end"
           >
             <TiltCard className="w-full max-w-xs min-w-0 cursor-pointer">
-              <div className="relative group overflow-hidden rounded-lg border-2 border-pop/50 p-2 bg-paper/60 shadow-[6px_6px_0_rgba(43,75,255,0.55)] backdrop-blur-sm shadow-sm hover:shadow-lg transition-shadow duration-500">
+              <div className="relative group overflow-hidden rounded-lg border-2 border-pop/50 p-2 bg-paper/60 shadow-[6px_6px_0_var(--pop-shadow)] backdrop-blur-sm shadow-sm hover:shadow-lg transition-shadow duration-500">
                 <div className="relative aspect-[8/3] w-full overflow-hidden rounded bg-black">
                   <img src="/dacovo-banner.svg" alt="Dacovo — Every parcel, tracked. banner" width="1600" height="600" className="block w-full h-full max-w-full object-contain object-center" />
                 </div>

@@ -38,6 +38,8 @@
   --pop-light: #8fa3ff;
   --pop-cyan: #2b4bff;
   --pop-cyan-deep: #2b4bff;
+  --pop-shadow: rgba(43, 75, 255, 0.55);
+  --pop-shadow-soft: rgba(43, 75, 255, 0.45);
 
   --bdr: #282828;
   --bdr-h: #3E3E3E;
@@ -398,8 +400,10 @@ body.project-modal-open .site-header button {
 .doodle-scatter svg:nth-child(4n+2) { animation-delay: -3.4s; }
 .group:hover .pop-hover-text { color: var(--pop); }
 
-/* Dark mode toggle: flip paper/ink vars, keep single cobalt pop.
-   Sections already alternate paper/ink, so they invert cleanly. */
+/* Dark mode toggle: flip paper/ink vars; pop becomes solid cyan
+   (light mode keeps cobalt). Sections already alternate paper/ink,
+   so they invert cleanly. Tailwind pop utilities read --color-pop*,
+   so overriding those vars recolours buttons/doodles/labels at once. */
 html[data-theme="dark"] {
   --paper: #0a0a0a;
   --ink: #ebebeb;
@@ -408,8 +412,57 @@ html[data-theme="dark"] {
   --border-ink: rgba(235, 235, 235, 0.2);
   --border-paper: rgba(10, 10, 10, 0.2);
   --border-color: rgba(235, 235, 235, 0.18);
+  --color-pop: #00d4ff;
+  --color-pop-light: #00d4ff;
+  --color-popcyan: #00d4ff;
+  --color-popcyan-light: #00d4ff;
+  --pop: #00d4ff;
+  --pop-light: #00d4ff;
+  --pop-cyan: #00d4ff;
+  --pop-cyan-deep: #00d4ff;
+  --pop-shadow: rgba(0, 212, 255, 0.55);
+  --pop-shadow-soft: rgba(0, 212, 255, 0.45);
+  --accent: #00d4ff;
+  --accent-l: #00d4ff;
+  --accent-glow: rgba(0, 212, 255, 0.3);
+  --accent-bg: rgba(0, 212, 255, 0.1);
   color-scheme: dark;
 }
+/* Black text/icons on cyan pop surfaces (white on cyan is unreadable). */
+html[data-theme="dark"] .pop-btn,
+html[data-theme="dark"] .pop-btn-bg {
+  background: #00d4ff;
+  color: #000;
+  box-shadow: 0 8px 28px rgba(0, 212, 255, 0.35);
+}
+html[data-theme="dark"] .pop-btn:hover {
+  background: #00b8dd;
+  color: #000;
+  box-shadow: 0 10px 34px rgba(0, 212, 255, 0.5);
+}
+html[data-theme="dark"] .bg-pop,
+html[data-theme="dark"] .bg-popcyan,
+html[data-theme="dark"] .bg-popcyan-light,
+html[data-theme="dark"] .text-white { color: #000; }
+html[data-theme="dark"] .hover\:text-white:hover,
+html[data-theme="dark"] .hover\:text-ink:hover,
+html[data-theme="dark"] .group:hover .group-hover\:text-white { color: #000; }
+/* Doodles sitting on a cyan pop strip (Vision marquee) go black. */
+html[data-theme="dark"] .pop-btn-bg .text-pop-light,
+html[data-theme="dark"] .pop-btn-bg .text-popcyan-light { color: #000; }
+html[data-theme="dark"] ::selection,
+html[data-theme="dark"] .selection\:text-white ::selection,
+html[data-theme="dark"] .selection\:text-white::selection {
+  background: #00d4ff;
+  color: #000;
+}
+html[data-theme="dark"] .pop-highlight {
+  background: linear-gradient(transparent 58%, rgba(0, 212, 255, 0.35) 58%);
+}
+html[data-theme="dark"] mark { background: rgba(0, 212, 255, 0.35); }
+html[data-theme="dark"] * { scrollbar-color: #00d4ff var(--paper); }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #00d4ff; }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #00b8dd; }
 html[data-theme="dark"] body { background-color: var(--paper); color: var(--ink); }
 html[data-theme="dark"] .border-ink\/20 { border-color: rgba(235,235,235,0.2); }
 html[data-theme="dark"] .border-ink\/15 { border-color: rgba(235,235,235,0.15); }
@@ -432,8 +485,8 @@ html[data-theme="dark"] .bg-ink\/40 { background-color: rgba(235,235,235,0.4); }
 html[data-theme="dark"] .bg-ink\/15 { background-color: rgba(235,235,235,0.15); }
 html[data-theme="dark"] .grid-lines {
   background-image:
-    linear-gradient(to right, rgba(143, 163, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(143, 163, 255, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 212, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 212, 255, 0.07) 1px, transparent 1px);
 }
 html[data-theme="dark"] .grid-lines-dark {
   background-image:
