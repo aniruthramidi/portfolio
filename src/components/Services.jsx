@@ -28,9 +28,9 @@ export default function Services() {
   return (
     <section id="services" aria-label="Capabilities" className="relative bg-paper text-ink py-24 px-6 md:px-12 grid-lines overflow-x-clip">
       <DoodleScatter items={[
-        ['bolt', 'top-20 right-2 w-9 h-9 text-amber-500 rotate-12 hidden md:block'],
+        ['bolt', 'top-20 right-2 w-9 h-9 text-pop rotate-12 hidden md:block'],
         ['code', 'top-[38%] left-1 w-8 h-8 text-popcyan -rotate-6 hidden lg:block'],
-        ['eye', 'bottom-40 right-1 w-9 h-9 text-violet-500 hidden lg:block'],
+        ['eye', 'bottom-40 right-1 w-9 h-9 text-pop hidden lg:block'],
         ['flower', 'bottom-12 left-2 w-8 h-8 text-pop hidden md:block'],
         ['dots', 'bottom-16 right-[36%] w-9 h-9 text-popcyan/60 hidden xl:block'],
       ]} />
@@ -43,7 +43,7 @@ export default function Services() {
       {/* Main Title */}
       <div className="py-12">
         <h2 className="section-wordmark font-display font-extrabold text-ink">
-          CAPABILITIES <Doodle name="crown" className="inline-block align-baseline w-9 h-9 md:w-14 md:h-14 text-amber-500 rotate-6" />
+          CAPABILITIES <Doodle name="crown" className="inline-block align-baseline w-9 h-9 md:w-14 md:h-14 text-pop rotate-6" />
         </h2>
         <Doodle name="squiggle" className="mt-2 w-44 h-7 text-popcyan" />
         <div className="flex items-center gap-4 text-base md:text-xl font-medium text-ink-soft mt-2">
@@ -72,7 +72,7 @@ export default function Services() {
             <div className="flex items-baseline gap-6 md:gap-12">
               <span className="font-mono text-sm md:text-xl font-semibold text-pop font-bold group-hover:text-popcyan transition-colors duration-300 flex items-center gap-2">
                 {item.num}
-                <Doodle name={['code', 'phone', 'music', 'cube', 'bulb', 'chat'][idx % 6]} className={`w-7 h-7 md:w-9 md:h-9 ${['text-popcyan', 'text-pop', 'text-violet-500', 'text-popcyan', 'text-amber-500', 'text-emerald-600'][idx % 6]} -rotate-6`} />
+                <Doodle name={['code', 'phone', 'music', 'cube', 'bulb', 'chat'][idx % 6]} className={`w-7 h-7 md:w-9 md:h-9 ${['text-pop', 'text-pop', 'text-pop', 'text-pop', 'text-pop', 'text-pop'][idx % 6]} -rotate-6`} />
               </span>
               <h3 className="text-3xl md:text-6xl font-extrabold font-display tracking-tight text-ink pop-hover-text group-hover:translate-x-1 transition-transform duration-300">
                 {item.title}

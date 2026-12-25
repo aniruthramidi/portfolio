@@ -6,9 +6,9 @@ export default function Vision() {
   return (
     <section id="vision" aria-label="Vision" className="relative bg-paper text-ink py-24 overflow-hidden border-y border-ink/20">
       <DoodleScatter items={[
-        ['eye', 'top-16 right-2 w-9 h-9 text-violet-500 hidden md:block'],
+        ['eye', 'top-16 right-2 w-9 h-9 text-pop hidden md:block'],
         ['cloud', 'bottom-20 left-1 w-10 h-10 text-popcyan/70 hidden md:block'],
-        ['star', 'bottom-10 right-[30%] w-7 h-7 text-amber-500 -rotate-12 hidden lg:block'],
+        ['star', 'bottom-10 right-[30%] w-7 h-7 text-pop -rotate-12 hidden lg:block'],
         ['heart', 'top-[58%] left-1 w-7 h-7 text-pop rotate-6 hidden lg:block'],
       ]} />
       {/* Top Header */}
@@ -22,7 +22,7 @@ export default function Vision() {
         <div className="animate-marquee whitespace-nowrap flex gap-12 font-display text-5xl md:text-8xl font-extrabold tracking-tighter uppercase">
           <div className="flex items-center gap-12 shrink-0">
             <span>FULL-STACK CRAFT</span>
-            <Doodle name="star" className="w-10 h-10 md:w-14 md:h-14 text-amber-300 shrink-0" />
+            <Doodle name="star" className="w-10 h-10 md:w-14 md:h-14 text-pop-light shrink-0" />
             <span>BESPOKE DIGITAL SYSTEMS</span>
             <Doodle name="heart" className="w-10 h-10 md:w-14 md:h-14 text-pop-light shrink-0" />
             <span>HIGH-PERFORMANCE WEB ARCHITECTURE</span>
@@ -30,7 +30,7 @@ export default function Vision() {
           </div>
           <div className="flex items-center gap-12 shrink-0">
             <span>FULL-STACK CRAFT</span>
-            <Doodle name="star" className="w-10 h-10 md:w-14 md:h-14 text-amber-300 shrink-0" />
+            <Doodle name="star" className="w-10 h-10 md:w-14 md:h-14 text-pop-light shrink-0" />
             <span>BESPOKE DIGITAL SYSTEMS</span>
             <Doodle name="heart" className="w-10 h-10 md:w-14 md:h-14 text-pop-light shrink-0" />
             <span>HIGH-PERFORMANCE WEB ARCHITECTURE</span>
@@ -65,7 +65,7 @@ export default function Vision() {
         <div className="mt-8 flex items-center gap-5" aria-hidden="true">
           <Doodle name="pencil" className="w-9 h-9 text-pop -rotate-6" />
           <Doodle name="squiggle" className="w-36 h-7 text-popcyan" />
-          <Doodle name="rocket" className="w-9 h-9 text-violet-500 rotate-6" />
+          <Doodle name="rocket" className="w-9 h-9 text-pop rotate-6" />
         </div>
         <DoodleDivider className="mt-14" />
       </div>

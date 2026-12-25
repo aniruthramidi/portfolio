@@ -56,14 +56,14 @@ export default function Preloader({ onComplete }) {
           className="fixed inset-0 z-[100] bg-paper text-ink flex flex-col justify-between p-6 md:p-12 font-sans select-none gpu-accelerated overflow-hidden"
         >
           <DoodleScatter items={[
-            ['star', 'top-20 left-6 w-9 h-9 text-amber-500 -rotate-12'],
-            ['spiral', 'bottom-20 right-6 w-9 h-9 text-violet-500 hidden sm:block'],
+            ['star', 'top-20 left-6 w-9 h-9 text-pop -rotate-12'],
+            ['spiral', 'bottom-20 right-6 w-9 h-9 text-pop hidden sm:block'],
             ['heart', 'top-[26%] right-8 w-7 h-7 text-pop rotate-6 hidden md:block'],
             ['squiggle', 'bottom-[24%] left-6 w-24 h-6 text-popcyan hidden sm:block'],
           ]} />
           {/* Top Line */}
           <div className="flex justify-between items-center text-xs font-bold tracking-wider text-ink-soft">
-            <span className="flex items-center gap-2">Aniruth Reddy <Doodle name="sparkles" className="w-6 h-6 text-amber-500" /></span>
+            <span className="flex items-center gap-2">Aniruth Reddy <Doodle name="sparkles" className="w-6 h-6 text-pop" /></span>
             <span>2024 — 2026</span>
           </div>
 

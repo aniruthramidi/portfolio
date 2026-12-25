@@ -24,8 +24,8 @@ export default function Contact() {
     <section id="contact" aria-label="Contact" className="relative bg-paper text-ink pt-24 pb-12 px-6 md:px-12 grid-lines overflow-hidden flex flex-col justify-between min-h-screen">
       <DoodleScatter items={[
         ['rocket', 'top-24 right-2 w-9 h-9 text-pop rotate-6 hidden md:block'],
-        ['sun', 'top-[36%] left-1 w-9 h-9 text-amber-500 hidden lg:block'],
-        ['flower', 'bottom-36 right-2 w-9 h-9 text-violet-500 hidden md:block'],
+        ['sun', 'top-[36%] left-1 w-9 h-9 text-pop hidden lg:block'],
+        ['flower', 'bottom-36 right-2 w-9 h-9 text-pop hidden md:block'],
         ['chat', 'bottom-20 right-[30%] w-8 h-8 text-popcyan -rotate-6 hidden xl:block'],
         ['sparkles', 'top-24 left-[46%] w-7 h-7 text-pop hidden lg:block'],
         ['wave', 'bottom-14 left-2 w-20 h-8 text-popcyan/60 hidden md:block'],
@@ -70,7 +70,7 @@ export default function Contact() {
                     transition={{ type: 'spring', stiffness: 500, damping: 25 }}
                     className="inline-block"
                   >
-                    <Check size={22} className="text-emerald-400" />
+                    <Check size={22} className="text-pop-light" />
                   </motion.span>
                 ) : (
                   <motion.span
@@ -126,11 +126,11 @@ export default function Contact() {
       <DoodleDivider className="pb-10" />
       {/* Footer */}
       <div className="relative pt-8 border-t border-ink/20 flex flex-wrap justify-between items-center gap-3 text-xs font-mono text-ink-soft">
-        <span className="flex items-center gap-2"><Doodle name="star" className="w-5 h-5 text-amber-500 -rotate-12" /> © 2026 Aniruth Reddy</span>
+        <span className="flex items-center gap-2"><Doodle name="star" className="w-5 h-5 text-pop -rotate-12" /> © 2026 Aniruth Reddy</span>
         <span className="hidden sm:flex items-center gap-3" aria-hidden="true">
           <Doodle name="heart" className="w-5 h-5 text-pop" />
-          <Doodle name="coffee" className="w-6 h-6 text-amber-600" />
-          <Doodle name="music" className="w-5 h-5 text-violet-500" />
+          <Doodle name="coffee" className="w-6 h-6 text-pop" />
+          <Doodle name="music" className="w-5 h-5 text-pop" />
         </span>
         <span className="flex items-center gap-2">Dacovo — Every parcel, tracked. <Doodle name="package" className="w-6 h-6 text-popcyan" /></span>
       </div>

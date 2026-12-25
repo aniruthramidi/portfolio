@@ -13,9 +13,9 @@ export default function Meaning() {
   return (
     <section id="meaning" aria-label="The Philosophy" className="relative bg-paper text-ink overflow-x-clip py-20 md:py-24 flex flex-col justify-between px-4 sm:px-6 md:px-12 grid-lines">
       <DoodleScatter items={[
-        ['sun', 'top-16 right-2 w-9 h-9 text-amber-500 hidden md:block'],
+        ['sun', 'top-16 right-2 w-9 h-9 text-pop hidden md:block'],
         ['flower', 'bottom-20 left-1 w-9 h-9 text-pop hidden md:block'],
-        ['moon', 'bottom-12 right-2 w-8 h-8 text-violet-500 hidden lg:block'],
+        ['moon', 'bottom-12 right-2 w-8 h-8 text-pop hidden lg:block'],
         ['sparkles', 'top-[45%] left-1 w-8 h-8 text-popcyan hidden lg:block'],
         ['dots', 'top-16 left-[38%] w-9 h-9 text-pop-light/70 hidden xl:block'],
       ]} />
@@ -38,9 +38,9 @@ export default function Meaning() {
           <div className="absolute inset-0 bg-ink/45" />
         </div>
 
-        <Doodle name="sun" className="absolute top-3 right-3 z-0 w-8 h-8 md:w-10 md:h-10 text-amber-300 opacity-40 hidden sm:block" />
+        <Doodle name="sun" className="absolute top-3 right-3 z-0 w-8 h-8 md:w-10 md:h-10 text-pop-light opacity-40 hidden sm:block" />
         <Doodle name="spiral" className="absolute bottom-3 left-3 z-0 w-7 h-7 text-popcyan-light opacity-40 hidden md:block" />
-        <Doodle name="heart" className="absolute bottom-3 right-3 z-0 w-7 h-7 text-rose-300 opacity-40 rotate-6 hidden lg:block" />
+        <Doodle name="heart" className="absolute bottom-3 right-3 z-0 w-7 h-7 text-pop-light opacity-40 rotate-6 hidden lg:block" />
         <div className="relative z-10 p-5 sm:p-8 md:p-12 lg:p-16 flex flex-col gap-10 md:gap-16 text-paper min-w-0">
           <div className="min-w-0">
             <motion.h2
@@ -51,7 +51,7 @@ export default function Meaning() {
               className="font-extrabold font-display tracking-tight max-w-full break-words"
               style={{ fontSize: 'clamp(1.9rem, 7.2vw, 5.75rem)', lineHeight: 0.98 }}
             >
-              THE PHILOSOPHY <Doodle name="bulb" className="inline-block align-baseline w-8 h-8 sm:w-11 sm:h-11 text-amber-300 -rotate-6" />
+              THE PHILOSOPHY <Doodle name="bulb" className="inline-block align-baseline w-8 h-8 sm:w-11 sm:h-11 text-pop-light -rotate-6" />
             </motion.h2>
             <Doodle name="squiggle" className="mt-3 w-36 sm:w-48 h-7 text-popcyan-light" />
             <p className="mt-4 max-w-xl text-sm sm:text-base md:text-lg font-medium leading-relaxed text-paper/90">
@@ -81,7 +81,7 @@ export default function Meaning() {
 
       <div className="pt-8 border-t border-ink/20 flex flex-wrap justify-between gap-2 items-center text-xs font-mono text-ink-soft">
         <span className="flex items-center gap-2">PHILOSOPHY <Doodle name="arrow" className="w-6 h-6 text-popcyan rotate-45" /></span>
-        <span className="flex items-center gap-2"><Doodle name="check" className="w-5 h-5 text-emerald-600" /> ©2026</span>
+        <span className="flex items-center gap-2"><Doodle name="check" className="w-5 h-5 text-pop" /> ©2026</span>
       </div>
       <DoodleDivider className="mt-10" />
     </section>

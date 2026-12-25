@@ -249,9 +249,9 @@ export function DoodleDivider({ className = '', dark = false }) {
   return (
     <div aria-hidden="true" className={`pointer-events-none flex items-center justify-center gap-3 sm:gap-5 ${className}`}>
       <Doodle name="squiggle" className={`w-20 sm:w-32 h-6 ${base} opacity-70`} />
-      <Doodle name="star" className="w-6 h-6 text-amber-500 -rotate-12" />
+      <Doodle name="star" className="w-6 h-6 text-pop -rotate-12" />
       <Doodle name="heart" className="w-6 h-6 text-pop rotate-6" />
-      <Doodle name="sparkles" className="hidden sm:block w-7 h-7 text-violet-500" />
+      <Doodle name="sparkles" className="hidden sm:block w-7 h-7 text-pop" />
       <Doodle name="squiggle" className={`w-20 sm:w-32 h-6 ${base} opacity-70 -scale-x-100`} />
     </div>
   );

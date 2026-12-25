@@ -6,17 +6,17 @@ export default function Studio() {
   return (
     <section id="about" aria-label="About and Manifesto" className="relative bg-ink text-paper py-28 px-6 md:px-12 grid-lines-dark overflow-hidden">
       <DoodleScatter items={[
-        ['moon', 'top-20 right-2 w-9 h-9 text-amber-300 opacity-80 hidden md:block'],
+        ['moon', 'top-20 right-2 w-9 h-9 text-pop-light opacity-80 hidden md:block'],
         ['sparkles', 'top-24 left-[44%] w-7 h-7 text-popcyan-light hidden lg:block'],
         ['flower', 'bottom-20 left-1 w-9 h-9 text-pop-light opacity-80 hidden md:block'],
-        ['music', 'top-[46%] right-1 w-8 h-8 text-violet-400 -rotate-6 hidden lg:block'],
-        ['star', 'bottom-16 right-[32%] w-6 h-6 text-amber-300 rotate-12 hidden xl:block'],
+        ['music', 'top-[46%] right-1 w-8 h-8 text-pop-light -rotate-6 hidden lg:block'],
+        ['star', 'bottom-16 right-[32%] w-6 h-6 text-pop-light rotate-12 hidden xl:block'],
         ['wave', 'bottom-6 right-3 w-20 h-8 text-popcyan-light/60 hidden md:block'],
         ['dots', 'top-[62%] left-1 w-9 h-9 text-popcyan-light/60 hidden lg:block'],
       ]} />
       {/* Section Header */}
       <div className="flex justify-between items-start pb-8 border-b border-paper/15 text-xs font-mono tracking-widest uppercase pop-label-light">
-        <span className="flex items-center gap-2">ABOUT / PROFILE <Doodle name="smiley" className="w-6 h-6 text-amber-300 -rotate-6" /></span>
+        <span className="flex items-center gap-2">ABOUT / PROFILE <Doodle name="smiley" className="w-6 h-6 text-pop-light -rotate-6" /></span>
         <span>02 / 07</span>
       </div>
 
@@ -99,7 +99,7 @@ export default function Studio() {
             {/* Quick Experience & Value Badges */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-paper/15 font-mono text-xs">
               <div>
-                <span className="text-pop-light font-bold flex items-center gap-2 mb-1">CURRENT ROLE <Doodle name="crown" className="w-5 h-5 text-amber-300" /></span>
+                <span className="text-pop-light font-bold flex items-center gap-2 mb-1">CURRENT ROLE <Doodle name="crown" className="w-5 h-5 text-pop-light" /></span>
                 <p className="text-paper-soft">Founder &amp; Full-Stack Developer @ Dacovo</p>
                 <p className="text-paper-soft text-[11px] mt-0.5">Independent · 2026 – Present</p>
               </div>
@@ -109,7 +109,7 @@ export default function Studio() {
                 <p className="text-paper-soft text-[11px] mt-0.5">Python, Web Audio API, Canvas</p>
               </div>
               <div>
-                <span className="text-pop-light font-bold flex items-center gap-2 mb-1">SPECIALIZATION <Doodle name="bolt" className="w-5 h-5 text-amber-300" /></span>
+                <span className="text-pop-light font-bold flex items-center gap-2 mb-1">SPECIALIZATION <Doodle name="bolt" className="w-5 h-5 text-pop-light" /></span>
                 <p className="text-paper-soft">High-Performance Web Systems</p>
                 <p className="text-paper-soft text-[11px] mt-0.5">Butter-Smooth Motion &amp; Ergonomics</p>
               </div>

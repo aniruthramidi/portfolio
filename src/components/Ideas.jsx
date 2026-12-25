@@ -31,10 +31,10 @@ export default function Ideas() {
   return (
     <section id="ideas" aria-label="Ideas" className="relative bg-ink text-paper py-28 px-6 md:px-12 grid-lines-dark overflow-x-clip">
       <DoodleScatter items={[
-        ['bulb', 'top-24 right-2 w-9 h-9 text-amber-300 hidden md:block'],
+        ['bulb', 'top-24 right-2 w-9 h-9 text-pop-light hidden md:block'],
         ['sparkles', 'bottom-28 left-2 w-8 h-8 text-popcyan-light hidden md:block'],
         ['flower', 'bottom-12 right-2 w-9 h-9 text-pop-light hidden lg:block'],
-        ['moon', 'top-[48%] left-1 w-8 h-8 text-violet-400 hidden lg:block'],
+        ['moon', 'top-[48%] left-1 w-8 h-8 text-pop-light hidden lg:block'],
         ['dots', 'top-20 right-[34%] w-9 h-9 text-popcyan-light/50 hidden xl:block'],
       ]} />
       {/* Top Header */}
@@ -57,7 +57,7 @@ export default function Ideas() {
                 whileTap={{ scale: 0.98 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                 className={`relative text-left p-3.5 rounded-lg font-mono text-xs md:text-sm transition-colors cursor-pointer select-none ${
-                  isActive ? 'text-ink font-bold' : 'text-paper-soft hover:text-paper'
+                  isActive ? 'text-white font-bold' : 'text-paper-soft hover:text-paper'
                 }`}
               >
                 {isActive && (
@@ -67,7 +67,7 @@ export default function Ideas() {
                     className="absolute inset-0 pop-btn-bg rounded-lg -z-10 shadow-md gpu-accelerated"
                   />
                 )}
-                <Doodle name={['cube', 'bolt', 'target', 'heart'][index % 4]} className={`relative z-10 inline-block align-middle w-5 h-5 mr-1.5 ${isActive ? 'text-ink' : 'text-popcyan-light'}`} />
+                <Doodle name={['cube', 'bolt', 'target', 'heart'][index % 4]} className={`relative z-10 inline-block align-middle w-5 h-5 mr-1.5 ${isActive ? 'text-white' : 'text-popcyan-light'}`} />
                 <span className="relative z-10">{item.id}. </span>
                 <span className="relative z-10 capitalize">{item.title}</span>
               </motion.button>
@@ -89,7 +89,7 @@ export default function Ideas() {
             >
               <span className="font-mono text-xs pop-label-light tracking-widest uppercase flex items-center gap-2">
                 ENGINEERING PRINCIPLE // {quotes[activeTab].id}
-                <Doodle name="sparkles" className="w-6 h-6 text-amber-300" />
+                <Doodle name="sparkles" className="w-6 h-6 text-pop-light" />
               </span>
               <p className="text-3xl md:text-6xl font-medium leading-tight text-paper font-display tracking-tight">
                 "{quotes[activeTab].quote}"

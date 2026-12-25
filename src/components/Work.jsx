@@ -40,10 +40,10 @@ export default function Work() {
       <DoodleScatter items={[
         ['rocket', 'top-16 right-2 w-9 h-9 text-pop rotate-6 hidden md:block'],
         ['pin', 'top-[30%] left-1 w-8 h-8 text-popcyan -rotate-6 hidden lg:block'],
-        ['bolt', 'top-[55%] right-1 w-8 h-8 text-amber-500 rotate-12 hidden lg:block'],
-        ['sparkles', 'bottom-28 left-1 w-8 h-8 text-violet-500 hidden md:block'],
+        ['bolt', 'top-[55%] right-1 w-8 h-8 text-pop rotate-12 hidden lg:block'],
+        ['sparkles', 'bottom-28 left-1 w-8 h-8 text-pop hidden md:block'],
         ['dots', 'bottom-20 right-[36%] w-9 h-9 text-pop-light/70 hidden xl:block'],
-        ['star', 'bottom-12 right-2 w-7 h-7 text-amber-500 -rotate-12 hidden md:block'],
+        ['star', 'bottom-12 right-2 w-7 h-7 text-pop -rotate-12 hidden md:block'],
       ]} />
       <div className="relative flex flex-wrap justify-between gap-2 items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest uppercase pop-label">
         <span className="flex items-center gap-2">{tab === 'showcase' ? 'PROJECT SHOWCASE' : 'MINI PROJECTS'} <Doodle name="cube" className="w-6 h-6 text-popcyan -rotate-6" /></span>
@@ -53,12 +53,12 @@ export default function Work() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 min-w-0 [&>*]:min-w-0 py-8 border-b border-ink/20 text-sm md:text-base font-medium text-ink-soft">
         <p>engineered with precision. <Doodle name="target" className="inline-block align-middle w-6 h-6 text-pop" /><br />driven by user impact.</p>
         <p className="md:text-center">only the strongest work,<br />showcased big</p>
-        <p className="md:text-right">smaller builds live <Doodle name="flower" className="inline-block align-middle w-6 h-6 text-violet-500" /><br />under mini projects</p>
+        <p className="md:text-right">smaller builds live <Doodle name="flower" className="inline-block align-middle w-6 h-6 text-pop" /><br />under mini projects</p>
       </div>
 
       {/* Tabs */}
       <div className="relative mt-10 flex items-center justify-center gap-4" role="tablist" aria-label="Project categories">
-        <Doodle name="star" className="hidden sm:block w-8 h-8 text-amber-500 -rotate-12" />
+        <Doodle name="star" className="hidden sm:block w-8 h-8 text-pop -rotate-12" />
         <div className="inline-flex flex-wrap justify-center max-w-full p-1.5 rounded-full border-2 border-pop/40 bg-paper shadow-[4px_4px_0_rgba(0,217,255,0.5)]">
           {[
             { id: 'showcase', label: `Showcase (${showcaseProjects.length})` },
@@ -137,7 +137,7 @@ export default function Work() {
                         {project.title}
                       </h3>
                       <p className="text-xs md:text-sm font-medium text-paper-soft mt-3 break-words">
-                        {project.category} <Doodle name="sparkles" className="inline-block align-middle w-5 h-5 text-amber-300" />
+                        {project.category} <Doodle name="sparkles" className="inline-block align-middle w-5 h-5 text-pop-light" />
                       </p>
                       <DownloadButtons project={project} />
                     </div>
@@ -161,7 +161,7 @@ export default function Work() {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="my-14"
           >
-            <p className="text-center text-sm font-mono text-ink-soft mb-8"><Doodle name="pencil" className="inline-block align-middle w-6 h-6 text-pop -rotate-6" /> Small builds, experiments &amp; learning projects — not showcased, just listed. <Doodle name="spiral" className="inline-block align-middle w-6 h-6 text-violet-500" /></p>
+            <p className="text-center text-sm font-mono text-ink-soft mb-8"><Doodle name="pencil" className="inline-block align-middle w-6 h-6 text-pop -rotate-6" /> Small builds, experiments &amp; learning projects — not showcased, just listed. <Doodle name="spiral" className="inline-block align-middle w-6 h-6 text-pop" /></p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto min-w-0">
               {miniProjects.map((project) => (
                 <button
@@ -178,7 +178,7 @@ export default function Work() {
                   </div>
                   <div className="p-5 min-w-0">
                     <div className="flex justify-between items-center text-[11px] font-mono text-ink-soft">
-                      <span className="flex items-center gap-2">{project.code} · {project.year} <Doodle name="star" className="w-4 h-4 text-amber-500" /></span>
+                      <span className="flex items-center gap-2">{project.code} · {project.year} <Doodle name="star" className="w-4 h-4 text-pop" /></span>
                       <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </div>
                     <h3 className="mt-2 text-lg font-extrabold font-display tracking-tight break-words text-ink group-hover:text-pop transition-colors">{project.title}</h3>

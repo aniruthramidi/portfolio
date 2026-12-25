@@ -63,7 +63,7 @@ export default function Navbar() {
           className="relative pointer-events-auto p-3 rounded-full pop-btn hover:scale-105 active:scale-95 transition-transform duration-200 shadow-md flex items-center justify-center cursor-pointer select-none"
         >
           {isOpen ? <X size={20} /> : <Menu size={20} />}
-          <Doodle name="star" className="absolute -top-3 -right-3 w-4 h-4 text-amber-400 opacity-70 -rotate-12" />
+          <Doodle name="star" className="absolute -top-3 -right-3 w-4 h-4 text-pop-light opacity-70 -rotate-12" />
         </motion.button>
       </header>
 
@@ -90,7 +90,7 @@ export default function Navbar() {
               onClick={(e) => e.stopPropagation()}
             >
               <DoodleScatter items={[
-                ['star', 'top-20 right-2 w-8 h-8 text-amber-300 -rotate-12 hidden sm:block'],
+                ['star', 'top-20 right-2 w-8 h-8 text-pop-light -rotate-12 hidden sm:block'],
                 ['spiral', 'bottom-32 left-2 w-8 h-8 text-popcyan-light/70 hidden md:block'],
                 ['heart', 'top-[46%] right-2 w-6 h-6 text-pop-light rotate-6 hidden md:block'],
                 ['dots', 'bottom-14 right-3 w-9 h-9 text-popcyan-light/40 hidden lg:block'],
@@ -102,7 +102,7 @@ export default function Navbar() {
                 transition={{ delay: 0.15, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 className="flex justify-between items-center pb-8 border-b border-paper/15 text-xs font-mono tracking-widest pop-label-light"
               >
-                <span className="flex items-center gap-2">MENU <Doodle name="sparkles" className="w-6 h-6 text-amber-300" /></span>
+                <span className="flex items-center gap-2">MENU <Doodle name="sparkles" className="w-6 h-6 text-pop-light" /></span>
                 <span className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-popcyan-light animate-pulse-dot" />
                   AVAILABLE FOR ROLES
@@ -164,7 +164,7 @@ export default function Navbar() {
                     <Clock size={14} />
                     <span>{timeStr || 'HYDERABAD / IST'}</span>
                   </div>
-                  <p className="flex items-center gap-2">Full-Stack Engineering &amp; UI Architecture <Doodle name="coffee" className="w-6 h-6 text-amber-300" /></p>
+                  <p className="flex items-center gap-2">Full-Stack Engineering &amp; UI Architecture <Doodle name="coffee" className="w-6 h-6 text-pop-light" /></p>
                 </div>
 
                 <div className="flex flex-col gap-2">

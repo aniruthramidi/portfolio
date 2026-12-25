@@ -60,8 +60,8 @@ export default function ProjectModal({ project, onClose }) {
           onClick={(e) => e.stopPropagation()}
         >
           <DoodleScatter items={[
-            ['star', 'top-32 right-2 w-7 h-7 text-amber-500 -rotate-12 hidden md:block'],
-            ['spiral', 'top-[52%] left-1 w-8 h-8 text-violet-500/70 hidden lg:block'],
+            ['star', 'top-32 right-2 w-7 h-7 text-pop -rotate-12 hidden md:block'],
+            ['spiral', 'top-[52%] left-1 w-8 h-8 text-pop/70 hidden lg:block'],
             ['heart', 'bottom-32 right-2 w-6 h-6 text-pop rotate-6 hidden md:block'],
             ['dots', 'bottom-12 left-2 w-9 h-9 text-popcyan/50 hidden lg:block'],
           ]} />
@@ -91,7 +91,7 @@ export default function ProjectModal({ project, onClose }) {
             >
               <span className="font-mono text-sm font-semibold text-ink-soft">{project.code} — {project.year}</span>
               <h2 className="text-4xl md:text-6xl font-extrabold font-display tracking-tight break-words text-ink mt-2">
-                {project.title} <Doodle name="sparkles" className="inline-block align-baseline w-8 h-8 md:w-11 md:h-11 text-amber-500" />
+                {project.title} <Doodle name="sparkles" className="inline-block align-baseline w-8 h-8 md:w-11 md:h-11 text-pop" />
               </h2>
               <p className="text-base md:text-lg font-medium text-ink-soft mt-3 break-words">
                 {project.category}
@@ -110,7 +110,7 @@ export default function ProjectModal({ project, onClose }) {
               ) : (
                 <Illustration name={project.illustration} title={`${project.title} illustration`} className="w-full h-full group-hover:scale-105 transition-transform duration-700 ease-out gpu-accelerated" />
               )}
-              <Doodle name="star" className="absolute top-2 right-2 z-0 w-6 h-6 text-amber-300 opacity-50 -rotate-12" />
+              <Doodle name="star" className="absolute top-2 right-2 z-0 w-6 h-6 text-pop-light opacity-50 -rotate-12" />
             </motion.div>
 
             {/* Project Overview */}
@@ -120,7 +120,7 @@ export default function ProjectModal({ project, onClose }) {
               transition={{ delay: 0.28, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col gap-6 py-6 border-y border-ink/15"
             >
-              <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-ink-soft flex items-center gap-2">Overview &amp; Architecture <Doodle name="eye" className="w-6 h-6 text-violet-500" /></h3>
+              <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-ink-soft flex items-center gap-2">Overview &amp; Architecture <Doodle name="eye" className="w-6 h-6 text-pop" /></h3>
               <p className="text-base md:text-xl font-medium leading-relaxed text-ink">
                 {project.description}
               </p>
@@ -144,7 +144,7 @@ export default function ProjectModal({ project, onClose }) {
 
             {/* Key Deliverables */}
             <div className="py-8">
-              <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-ink-soft mb-4 flex items-center gap-2">Key Deliverables <Doodle name="check" className="w-6 h-6 text-emerald-600" /></h3>
+              <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-ink-soft mb-4 flex items-center gap-2">Key Deliverables <Doodle name="check" className="w-6 h-6 text-pop" /></h3>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium">
                 {project.deliverables?.map((item, idx) => (
                   <motion.li 
@@ -154,7 +154,7 @@ export default function ProjectModal({ project, onClose }) {
                     transition={{ delay: 0.3 + idx * 0.05, duration: 0.4 }}
                     className="flex items-center gap-2 text-ink"
                   >
-                    <Check size={16} className="text-emerald-600 shrink-0" />
+                    <Check size={16} className="text-pop shrink-0" />
                     <span>{item}</span>
                   </motion.li>
                 ))}
