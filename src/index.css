@@ -1,7 +1,17 @@
 @import "tailwindcss";
 
+@theme {
+  --color-paper: #ebebeb;
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #454545;
+  --color-paper-soft: #c9c9c9;
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
 /* ==========================================================================
-   ANIRUTH REDDY — EDITORIAL BRUTALISM & HIGH-PERFORMANCE SYSTEM
+   PORTFOLIO — EDITORIAL BRUTALISM & HIGH-PERFORMANCE SYSTEM
    ========================================================================== */
 
 :root {
@@ -44,8 +54,19 @@
   --t: 340ms;
   --t-slow: 540ms;
 
-  --fh: 'Archivo', system-ui, sans-serif;
-  --fb: 'Space Grotesk', system-ui, sans-serif;
+  --paper: #ebebeb;
+  --ink: #0a0a0a;
+  --ink-soft: #454545;
+  --paper-soft: #c9c9c9;
+  --border-ink: rgba(10, 10, 10, 0.2);
+  --border-paper: rgba(235, 235, 235, 0.2);
+  --border-color: rgba(10, 10, 10, 0.18);
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --fh: 'Syne', system-ui, sans-serif;
+  --fb: 'Inter', system-ui, sans-serif;
   --nav-h: 68px;
   --bg-nav: rgba(0, 0, 0, 0.75);
   --bg-mobile: rgba(0, 0, 0, 0.97);
@@ -147,9 +168,9 @@ body {
   border-color: var(--border-paper);
 }
 
-/* Giant typography matching editorial brutalist style */
+/* Section typography (normal scale — no giant name watermark) */
 .hero-wordmark {
-  font-size: clamp(2.8rem, 12.2vw, 15rem);
+  font-size: clamp(2.6rem, 6vw, 5.5rem);
   font-weight: 800;
   line-height: 0.88;
   letter-spacing: -0.04em;
@@ -157,7 +178,7 @@ body {
 }
 
 .section-wordmark {
-  font-size: clamp(3rem, 13vw, 17rem);
+  font-size: clamp(2.4rem, 7vw, 6.5rem);
   font-weight: 800;
   line-height: 0.88;
   letter-spacing: -0.03em;

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import ProjectModal from './ProjectModal';
+import Illustration from './Illustration';
 import { projects } from '../data/projects';
 
 export default function Work() {
@@ -40,11 +41,7 @@ export default function Work() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 md:p-10 items-center">
               {/* Media Preview Frame */}
               <div className="lg:col-span-7 overflow-hidden rounded-lg border border-paper/15 relative h-64 md:h-96">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] gpu-accelerated"
-                />
+                <Illustration name={project.illustration} title={`${project.title} illustration`} className="w-full h-full group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] gpu-accelerated" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
                 
                 {/* Floating Code Badge */}

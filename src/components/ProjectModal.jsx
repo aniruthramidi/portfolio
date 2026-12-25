@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowUpRight, Check } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
+import Illustration from './Illustration';
 
 export default function ProjectModal({ project, onClose }) {
   if (!project) return null;
@@ -65,11 +66,7 @@ export default function ProjectModal({ project, onClose }) {
               transition={{ delay: 0.22, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="relative w-full h-64 md:h-96 rounded-lg overflow-hidden border border-ink/15 shadow-md my-8 group"
             >
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out gpu-accelerated"
-              />
+              <Illustration name={project.illustration} title={`${project.title} illustration`} className="w-full h-full group-hover:scale-105 transition-transform duration-700 ease-out gpu-accelerated" />
             </motion.div>
 
             {/* Project Overview */}
@@ -123,7 +120,7 @@ export default function ProjectModal({ project, onClose }) {
 
           {/* Footer Actions */}
           <div className="pt-8 border-t border-ink/15 flex flex-wrap justify-between items-center gap-4">
-            <span className="font-mono text-xs text-ink-soft">ANIRUTH REDDY®</span>
+            <span className="font-mono text-xs text-ink-soft">© 2026 Aniruth Reddy</span>
             <div className="flex items-center gap-3">
               {project.github && (
                 <motion.a
@@ -138,6 +135,11 @@ export default function ProjectModal({ project, onClose }) {
                   <span>VIEW CODE</span>
                 </motion.a>
               )}
+              {project.release && (
+                <motion.a href={project.release} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-5 py-3 rounded-full border border-ink/30 text-ink font-mono text-xs font-bold flex items-center gap-2 hover:bg-ink/5 transition-colors cursor-pointer select-none">
+                  <span>DOWNLOAD v1.1.0</span><ArrowUpRight size={16} />
+                </motion.a>
+              )}
               {project.live && (
                 <motion.a
                   href={project.live}
@@ -147,7 +149,7 @@ export default function ProjectModal({ project, onClose }) {
                   whileTap={{ scale: 0.95 }}
                   className="px-6 py-3 rounded-full bg-ink text-paper font-mono text-xs font-bold flex items-center gap-2 hover:bg-ink/80 transition-colors cursor-pointer select-none"
                 >
-                  <span>LIVE DEMO</span>
+                  <span>{project.id === 'xkargo' ? 'OPEN PWA' : 'LIVE DEMO'}</span>
                   <ArrowUpRight size={16} />
                 </motion.a>
               )}

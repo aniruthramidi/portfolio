@@ -59,7 +59,7 @@ export default function Navbar() {
           onClick={(e) => { e.preventDefault(); handleLinkClick('#top'); }}
           className="pointer-events-auto text-lg md:text-xl font-extrabold tracking-tighter text-ink mix-blend-difference hover:opacity-75 transition-opacity inline-block select-none font-display"
         >
-          ANIRUTH®
+          Aniruth Reddy
         </motion.a>
 
         {/* Menu Trigger Button with Butter-Smooth Magnetic Spring */}
@@ -104,7 +104,7 @@ export default function Navbar() {
                 transition={{ delay: 0.15, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 className="flex justify-between items-center pb-8 border-b border-paper/15 text-xs font-mono tracking-widest text-paper-soft"
               >
-                <span>ANIRUTH REDDY®</span>
+                <span>Aniruth Reddy</span>
                 <span className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-dot" />
                   AVAILABLE FOR ROLES

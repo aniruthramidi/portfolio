@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { services } from '../data/services';
+import Illustration from './Illustration';
 
 export default function Services() {
   const [activeImage, setActiveImage] = useState(null);
@@ -54,7 +55,7 @@ export default function Services() {
             transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
             whileHover={{ x: 8 }}
             style={{ willChange: 'transform' }}
-            onMouseEnter={() => setActiveImage(item.image)}
+            onMouseEnter={() => setActiveImage(item.illustration)}
             onMouseLeave={() => setActiveImage(null)}
             className="group relative border-b border-ink/20 py-8 md:py-12 px-2 md:px-4 flex flex-col md:flex-row md:items-center justify-between transition-colors duration-400 hover:bg-ink/5 cursor-pointer gpu-accelerated select-none"
           >
@@ -97,11 +98,7 @@ export default function Services() {
               willChange: 'transform',
             }}
           >
-            <img
-              src={activeImage}
-              alt="Service Preview"
-              className="w-full h-full object-cover"
-            />
+            <Illustration name={activeImage} title="Service illustration" className="w-full h-full" />
           </motion.div>
         )}
       </AnimatePresence>

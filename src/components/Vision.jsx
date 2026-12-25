@@ -14,7 +14,7 @@ export default function Vision() {
       <div className="py-12 bg-ink text-paper overflow-hidden select-none my-12">
         <div className="animate-marquee whitespace-nowrap flex gap-12 font-display text-5xl md:text-8xl font-extrabold tracking-tighter uppercase">
           <div className="flex items-center gap-12 shrink-0">
-            <span>ANIRUTH REDDY — FULL-STACK CRAFT</span>
+            <span>FULL-STACK CRAFT</span>
             <span>•</span>
             <span>BESPOKE DIGITAL SYSTEMS</span>
             <span>•</span>
@@ -22,7 +22,7 @@ export default function Vision() {
             <span>•</span>
           </div>
           <div className="flex items-center gap-12 shrink-0">
-            <span>ANIRUTH REDDY — FULL-STACK CRAFT</span>
+            <span>FULL-STACK CRAFT</span>
             <span>•</span>
             <span>BESPOKE DIGITAL SYSTEMS</span>
             <span>•</span>

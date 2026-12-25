@@ -14,8 +14,8 @@ export default function Contact() {
 
   const socials = [
     { name: 'Git / Hub', href: 'https://github.com/aniruthramidi' },
-    { name: 'Linked / In', href: 'https://linkedin.com' },
-    { name: 'X / Twitter', href: 'https://x.com' },
+    { name: 'Xkargo / PWA', href: 'https://trackly-pwa.vercel.app' },
+    { name: 'Xkargo / Download', href: 'https://github.com/aniruthramidi/XkargO/releases/tag/v1.1.0' },
     { name: 'Mail / Direct', href: 'mailto:aniruth.ramidi@gmail.com' },
   ];
 
@@ -113,24 +113,10 @@ export default function Contact() {
         </div>
       </div>
 
-      {/* Giant Footer Wordmark */}
-      <div className="pt-12 border-t border-ink/20">
-        <div className="flex justify-between items-baseline text-xs font-mono text-ink-soft mb-2">
-          <span>ANIRUTH REDDY®</span>
-          <span>24.26®</span>
-        </div>
-        
-        <div className="overflow-hidden">
-          <motion.h2 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="section-wordmark font-display font-extrabold text-ink tracking-tighter text-center sm:text-left select-none"
-          >
-            ANIRUTH
-          </motion.h2>
-        </div>
+      {/* Footer */}
+      <div className="pt-8 border-t border-ink/20 flex flex-wrap justify-between items-center gap-3 text-xs font-mono text-ink-soft">
+        <span>© 2026 Aniruth Reddy</span>
+        <span>Xkargo — Every parcel, tracked.</span>
       </div>
     </section>
   );

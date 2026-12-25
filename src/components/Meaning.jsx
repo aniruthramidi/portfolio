@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import Illustration from './Illustration';
 
 export default function Meaning() {
   return (
@@ -19,11 +20,7 @@ export default function Meaning() {
         style={{ willChange: 'transform' }}
         className="relative my-auto w-full max-w-6xl mx-auto h-[65vh] rounded-2xl overflow-hidden border border-ink/20 shadow-2xl group gpu-accelerated select-none"
       >
-        <img
-          src="/gradient-accent.jpg"
-          alt="Philosophy Aesthetic Mesh"
-          className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] gpu-accelerated"
-        />
+        <Illustration name="philosophy" title="Philosophy illustration" className="w-full h-full group-hover:scale-105 transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] gpu-accelerated" />
         <div className="absolute inset-0 bg-ink/45 mix-blend-multiply transition-opacity duration-700 group-hover:opacity-35" />
 
         {/* Overlay Giant Heading */}
@@ -65,7 +62,7 @@ export default function Meaning() {
 
       {/* Bottom Bar */}
       <div className="pt-8 border-t border-ink/20 flex justify-between items-center text-xs font-mono text-ink-soft">
-        <span>ANIRUTH REDDY® PHILOSOPHY</span>
+        <span>PHILOSOPHY</span>
         <span>©2026</span>
       </div>
     </section>

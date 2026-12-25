@@ -56,7 +56,7 @@ export default function Preloader({ onComplete }) {
         >
           {/* Top Line */}
           <div className="flex justify-between items-center text-xs font-bold tracking-wider text-ink-soft">
-            <span>ANIRUTH REDDY®</span>
+            <span>Aniruth Reddy</span>
             <span>2024 — 2026</span>
           </div>
 
