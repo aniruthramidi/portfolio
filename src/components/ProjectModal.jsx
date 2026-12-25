@@ -66,8 +66,8 @@ export default function ProjectModal({ project, onClose }) {
               transition={{ delay: 0.22, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="relative w-full h-64 md:h-96 rounded-lg overflow-hidden border border-ink/15 shadow-md my-8 group bg-black"
             >
-              {project.thumbnail ? (
-                <img src={project.thumbnail} alt={project.thumbnailAlt || `${project.title} thumbnail`} width="1280" height="720" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out gpu-accelerated" />
+              {(project.banner || project.thumbnail) ? (
+                <img src={project.banner || project.thumbnail} alt={`${project.title} banner`} width="1600" height="600" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out gpu-accelerated" />
               ) : (
                 <Illustration name={project.illustration} title={`${project.title} illustration`} className="w-full h-full group-hover:scale-105 transition-transform duration-700 ease-out gpu-accelerated" />
               )}

@@ -18,6 +18,7 @@
 export const projects = [
   {
     id: 'xkargo',
+    banner: '/dacovo-banner.svg',
     code: "A'01",
     title: 'DACOVO',
     category: 'Parcel Tracking App / Expo React Native / FastAPI / Supabase — Every parcel, tracked.',
@@ -47,6 +48,7 @@ export const projects = [
   },
   {
     id: 'decibel',
+    banner: '/banners/decibel.svg',
     code: "A'05",
     title: 'DECIBEL',
     category: 'Full-Stack Streaming Platform / Web Audio API / Waveform Visualizer',
@@ -67,6 +69,7 @@ export const projects = [
   },
   {
     id: 'trading-bot',
+    banner: '/banners/trading-bot.svg',
     code: "A'02",
     title: 'TRADING BOT',
     category: 'Algorithmic Quantitative Engine / Binance Futures / Python Pipelines',
@@ -87,6 +90,7 @@ export const projects = [
   },
   {
     id: 'neon-breakout',
+    banner: '/banners/neon-breakout.svg',
     code: "A'03",
     title: 'NEON BREAKOUT',
     category: 'Interactive Game Physics / HTML5 Canvas / Retro Cyber Aesthetics',
@@ -107,6 +111,7 @@ export const projects = [
   },
   {
     id: 'calculator',
+    banner: '/banners/calculator.svg',
     code: "A'04",
     title: 'CALCULATOR STUDIO',
     category: 'Expression Parser / CSS Grid Mastery / Keyboard Input Architecture',

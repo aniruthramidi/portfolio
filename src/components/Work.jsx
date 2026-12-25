@@ -91,12 +91,12 @@ export default function Work() {
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 md:p-10 items-center">
                   <div className="lg:col-span-7 overflow-hidden rounded-lg border border-paper/15 relative h-64 md:h-96 bg-black">
-                    {project.thumbnail ? (
+                    {(project.banner || project.thumbnail) ? (
                       <img
-                        src={project.thumbnail}
-                        alt={project.thumbnailAlt || `${project.title} thumbnail`}
-                        width="1280"
-                        height="720"
+                        src={project.banner || project.thumbnail}
+                        alt={`${project.title} banner`}
+                        width="1600"
+                        height="600"
                         loading={index === 0 ? 'eager' : 'lazy'}
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] gpu-accelerated"
                       />
@@ -106,7 +106,7 @@ export default function Work() {
                         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
                       </>
                     )}
-                    {!project.thumbnail && (
+                    {!(project.banner || project.thumbnail) && (
                       <div className="absolute top-4 left-4 font-mono text-xl md:text-3xl font-extrabold text-paper bg-ink/80 px-3 py-1 rounded border border-paper/20 group-hover:scale-105 transition-transform duration-300">
                         {project.code}
                       </div>
@@ -158,7 +158,11 @@ export default function Work() {
                   className="group text-left border border-ink/15 bg-paper rounded-xl overflow-hidden hover:border-ink/50 hover:-translate-y-1 transition-all duration-300 cursor-pointer shadow-sm"
                 >
                   <div className="h-32 bg-black overflow-hidden">
-                    <Illustration name={project.illustration} title={`${project.title} illustration`} className="w-full h-full group-hover:scale-105 transition-transform duration-500" />
+                    {project.banner ? (
+                      <img src={project.banner} alt={`${project.title} banner`} width="1600" height="600" loading="lazy" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+                    ) : (
+                      <Illustration name={project.illustration} title={`${project.title} illustration`} className="w-full h-full group-hover:scale-105 transition-transform duration-500" />
+                    )}
                   </div>
                   <div className="p-5">
                     <div className="flex justify-between items-center text-[11px] font-mono text-ink-soft">

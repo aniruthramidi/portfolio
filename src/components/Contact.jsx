@@ -4,7 +4,7 @@ import { Copy, Check, ArrowUpRight } from 'lucide-react';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const email = 'aniruth.ramidi@gmail.com';
+  const email = 'aniruthreddy1@gmail.com';
 
   const handleCopy = () => {
     navigator.clipboard.writeText(email);
@@ -16,7 +16,7 @@ export default function Contact() {
     { name: 'Git / Hub', href: 'https://github.com/aniruthramidi' },
     { name: 'Dacovo / PWA', href: 'https://trackly-pwa.vercel.app' },
     { name: 'Dacovo / Download', href: 'https://github.com/aniruthramidi/XkargO/releases/tag/v1.1.0' },
-    { name: 'Mail / Direct', href: 'mailto:aniruth.ramidi@gmail.com' },
+    { name: 'Mail / Direct', href: 'mailto:aniruthreddy1@gmail.com' },
   ];
 
   return (

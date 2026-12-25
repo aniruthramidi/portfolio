@@ -7,7 +7,6 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [timeStr, setTimeStr] = useState('');
 
-  const logoMag = useMagnetic({ strength: 0.2 });
   const menuMag = useMagnetic({ strength: 0.35 });
 
   useEffect(() => {
@@ -49,18 +48,7 @@ export default function Navbar() {
   return (
     <>
       {/* Floating Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-6 py-5 md:px-12 md:py-7 pointer-events-none">
-        {/* Brand Wordmark Left with Butter-Smooth Magnetic Spring */}
-        <motion.a 
-          style={{ x: logoMag.x, y: logoMag.y }}
-          onMouseMove={logoMag.onMouseMove}
-          onMouseLeave={logoMag.onMouseLeave}
-          href="#top" 
-          onClick={(e) => { e.preventDefault(); handleLinkClick('#top'); }}
-          className="pointer-events-auto text-base md:text-lg font-extrabold tracking-tighter text-paper bg-ink/90 backdrop-blur-md px-4 py-2 rounded-full shadow-md hover:opacity-85 transition-opacity inline-block select-none font-display whitespace-nowrap"
-        >
-          Aniruth Reddy
-        </motion.a>
+      <header className="fixed top-0 left-0 right-0 z-50 flex justify-end items-center px-6 py-5 md:px-12 md:py-7 pointer-events-none">
 
         {/* Menu Trigger Button with Butter-Smooth Magnetic Spring */}
         <motion.button
@@ -104,7 +92,7 @@ export default function Navbar() {
                 transition={{ delay: 0.15, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 className="flex justify-between items-center pb-8 border-b border-paper/15 text-xs font-mono tracking-widest text-paper-soft"
               >
-                <span>Aniruth Reddy</span>
+                <span>MENU</span>
                 <span className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-dot" />
                   AVAILABLE FOR ROLES
@@ -170,8 +158,8 @@ export default function Navbar() {
 
                 <div className="flex flex-col gap-2">
                   <span className="font-mono text-[10px] uppercase tracking-widest text-paper/40">Direct Contact</span>
-                  <a href="mailto:aniruth.ramidi@gmail.com" className="text-paper hover:underline font-mono text-sm">
-                    aniruth.ramidi@gmail.com
+                  <a href="mailto:aniruthreddy1@gmail.com" className="text-paper hover:underline font-mono text-sm">
+                    aniruthreddy1@gmail.com
                   </a>
                 </div>
               </motion.div>

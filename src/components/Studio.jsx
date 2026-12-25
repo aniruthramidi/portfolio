@@ -83,15 +83,15 @@ export default function Studio() {
               style={{ willChange: 'transform, opacity' }}
               className="text-xl sm:text-2xl md:text-4xl font-normal leading-snug text-paper-soft tracking-tight"
             >
-              —eliminating friction between users and applications. Currently interning at <strong className="text-paper">3Skill</strong> building end-to-end features with React and Node.js, and leading digital community ops at <strong className="text-paper">Strikers</strong>.
+              —eliminating friction between users and applications. Currently building <strong className="text-paper">Dacovo</strong> end to end — parcel tracking for India, from Gmail auto-import to live movement maps.
             </motion.p>
 
             {/* Quick Experience & Value Badges */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-paper/15 font-mono text-xs">
               <div>
                 <span className="text-paper font-bold block mb-1">CURRENT ROLE</span>
-                <p className="text-paper-soft">Full Stack Intern @ 3Skill</p>
-                <p className="text-paper-soft text-[11px] mt-0.5">Jun 2026 – Present</p>
+                <p className="text-paper-soft">Founder &amp; Full-Stack Developer @ Dacovo</p>
+                <p className="text-paper-soft text-[11px] mt-0.5">Independent · 2026 – Present</p>
               </div>
               <div>
                 <span className="text-paper font-bold block mb-1">CORE STACK</span>
