@@ -13,6 +13,7 @@ import Ideas from './components/Ideas';
 import Contact from './components/Contact';
 import { SkillsGithub, Timeline, Notes, CursorTrail } from './components/Extras';
 import BackToTop from './components/BackToTop';
+import GlideGuide from './components/GlideGuide';
 import { AdminPanel } from './components/AdminPanel';
 import './index.css';
 
@@ -90,6 +91,9 @@ export default function App() {
         <Notes />
         <Contact />
       </main>
+
+      {/* Hand-drawn cube gliding down the margin through every section */}
+      <GlideGuide />
 
       {/* Subtle cursor doodle trail (desktop fine-pointer only) */}
       <CursorTrail />

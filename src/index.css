@@ -396,6 +396,22 @@ body.project-modal-open .site-header button {
   position: relative;
   z-index: 10;
 }
+/* Gliding cube guide: gentle bob + accessory pop on section change.
+   Reduced-motion block above neutralises both; JS also snaps to scroll. */
+@keyframes glide-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.glide-bob { animation: glide-bob 2.6s ease-in-out infinite; }
+@keyframes glide-pop {
+  0% { transform: scale(0.3) rotate(-24deg); opacity: 0; }
+  60% { transform: scale(1.25) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.glide-pop { animation: glide-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+/* Never compete with the project modal. */
+body.project-modal-open .glide-guide { opacity: 0; }
+.glide-guide { transition: opacity 0.25s ease; }
 .doodle-scatter svg:nth-child(4n) { animation-delay: -1.8s; }
 .doodle-scatter svg:nth-child(4n+2) { animation-delay: -3.4s; }
 .group:hover .pop-hover-text { color: var(--pop); }
