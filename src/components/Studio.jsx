@@ -6,13 +6,13 @@ export default function Studio() {
   return (
     <section id="about" aria-label="About and Manifesto" className="relative bg-ink text-paper py-28 px-6 md:px-12 grid-lines-dark overflow-hidden">
       <DoodleScatter items={[
-        ['moon', 'top-24 right-8 w-12 h-12 text-amber-300 opacity-80 hidden md:block'],
-        ['sparkles', 'top-40 left-[38%] w-9 h-9 text-popcyan-light hidden lg:block'],
-        ['flower', 'bottom-24 left-6 w-12 h-12 text-pop-light opacity-80 hidden md:block'],
-        ['music', 'top-[46%] right-5 w-10 h-10 text-violet-400 -rotate-6 hidden lg:block'],
-        ['star', 'bottom-40 right-[30%] w-7 h-7 text-amber-300 rotate-12 hidden xl:block'],
-        ['wave', 'bottom-10 right-10 w-24 h-10 text-popcyan-light/60 hidden md:block'],
-        ['dots', 'top-[62%] left-4 w-12 h-12 text-popcyan-light/60 hidden lg:block'],
+        ['moon', 'top-20 right-2 w-9 h-9 text-amber-300 opacity-80 hidden md:block'],
+        ['sparkles', 'top-24 left-[44%] w-7 h-7 text-popcyan-light hidden lg:block'],
+        ['flower', 'bottom-20 left-1 w-9 h-9 text-pop-light opacity-80 hidden md:block'],
+        ['music', 'top-[46%] right-1 w-8 h-8 text-violet-400 -rotate-6 hidden lg:block'],
+        ['star', 'bottom-16 right-[32%] w-6 h-6 text-amber-300 rotate-12 hidden xl:block'],
+        ['wave', 'bottom-6 right-3 w-20 h-8 text-popcyan-light/60 hidden md:block'],
+        ['dots', 'top-[62%] left-1 w-9 h-9 text-popcyan-light/60 hidden lg:block'],
       ]} />
       {/* Section Header */}
       <div className="flex justify-between items-start pb-8 border-b border-paper/15 text-xs font-mono tracking-widest uppercase pop-label-light">

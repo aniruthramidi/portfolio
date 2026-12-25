@@ -235,7 +235,7 @@ export default function Doodle({ name = 'star', className = 'w-10 h-10' }) {
    section, and most are hidden on mobile via their own classes. */
 export function DoodleScatter({ items = [] }) {
   return (
-    <div aria-hidden="true" className="doodle-scatter pointer-events-none absolute inset-0 overflow-hidden">
+    <div aria-hidden="true" className="doodle-scatter pointer-events-none absolute inset-0 z-0 overflow-hidden">
       {items.map(([name, className], i) => (
         <Doodle key={`${name}-${i}`} name={name} className={`absolute ${i % 3 === 0 ? 'doodle-wiggle' : ''} ${className}`} />
       ))}

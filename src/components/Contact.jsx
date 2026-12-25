@@ -23,12 +23,12 @@ export default function Contact() {
   return (
     <section id="contact" aria-label="Contact" className="relative bg-paper text-ink pt-24 pb-12 px-6 md:px-12 grid-lines overflow-hidden flex flex-col justify-between min-h-screen">
       <DoodleScatter items={[
-        ['rocket', 'top-24 right-8 w-12 h-12 text-pop rotate-6 hidden md:block'],
-        ['sun', 'top-[36%] left-5 w-12 h-12 text-amber-500 hidden lg:block'],
-        ['flower', 'bottom-36 right-6 w-11 h-11 text-violet-500 hidden md:block'],
-        ['chat', 'bottom-48 left-[38%] w-10 h-10 text-popcyan -rotate-6 hidden xl:block'],
-        ['sparkles', 'top-32 left-[42%] w-9 h-9 text-pop hidden lg:block'],
-        ['wave', 'bottom-24 left-8 w-24 h-10 text-popcyan/60 hidden md:block'],
+        ['rocket', 'top-24 right-2 w-9 h-9 text-pop rotate-6 hidden md:block'],
+        ['sun', 'top-[36%] left-1 w-9 h-9 text-amber-500 hidden lg:block'],
+        ['flower', 'bottom-36 right-2 w-9 h-9 text-violet-500 hidden md:block'],
+        ['chat', 'bottom-20 right-[30%] w-8 h-8 text-popcyan -rotate-6 hidden xl:block'],
+        ['sparkles', 'top-24 left-[46%] w-7 h-7 text-pop hidden lg:block'],
+        ['wave', 'bottom-14 left-2 w-20 h-8 text-popcyan/60 hidden md:block'],
       ]} />
       {/* Top Section Header */}
       <div className="flex justify-between items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest uppercase pop-label">

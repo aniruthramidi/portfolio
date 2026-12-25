@@ -28,11 +28,11 @@ export default function Services() {
   return (
     <section id="services" aria-label="Capabilities" className="relative bg-paper text-ink py-24 px-6 md:px-12 grid-lines overflow-x-clip">
       <DoodleScatter items={[
-        ['bolt', 'top-24 right-8 w-11 h-11 text-amber-500 rotate-12 hidden md:block'],
-        ['code', 'top-[38%] left-3 w-11 h-11 text-popcyan -rotate-6 hidden lg:block'],
-        ['eye', 'bottom-40 right-5 w-12 h-12 text-violet-500 hidden lg:block'],
-        ['flower', 'bottom-16 left-8 w-10 h-10 text-pop hidden md:block'],
-        ['dots', 'top-[64%] right-[42%] w-12 h-12 text-popcyan/60 hidden xl:block'],
+        ['bolt', 'top-20 right-2 w-9 h-9 text-amber-500 rotate-12 hidden md:block'],
+        ['code', 'top-[38%] left-1 w-8 h-8 text-popcyan -rotate-6 hidden lg:block'],
+        ['eye', 'bottom-40 right-1 w-9 h-9 text-violet-500 hidden lg:block'],
+        ['flower', 'bottom-12 left-2 w-8 h-8 text-pop hidden md:block'],
+        ['dots', 'bottom-16 right-[36%] w-9 h-9 text-popcyan/60 hidden xl:block'],
       ]} />
       {/* Section Header */}
       <div className="flex justify-between items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest uppercase pop-label">

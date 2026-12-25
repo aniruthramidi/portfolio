@@ -38,12 +38,12 @@ export default function Work() {
   return (
     <section id="work" aria-label="Selected Work" className="relative bg-paper text-ink py-24 px-4 sm:px-6 md:px-12 grid-lines overflow-x-clip max-w-full">
       <DoodleScatter items={[
-        ['rocket', 'top-20 right-6 w-12 h-12 text-pop rotate-6 hidden md:block'],
-        ['pin', 'top-[30%] left-3 w-10 h-10 text-popcyan -rotate-6 hidden lg:block'],
-        ['bolt', 'top-[55%] right-4 w-9 h-9 text-amber-500 rotate-12 hidden lg:block'],
-        ['sparkles', 'bottom-32 left-6 w-10 h-10 text-violet-500 hidden md:block'],
-        ['dots', 'top-[72%] right-[38%] w-12 h-12 text-pop-light/70 hidden xl:block'],
-        ['star', 'bottom-16 right-10 w-8 h-8 text-amber-500 -rotate-12 hidden md:block'],
+        ['rocket', 'top-16 right-2 w-9 h-9 text-pop rotate-6 hidden md:block'],
+        ['pin', 'top-[30%] left-1 w-8 h-8 text-popcyan -rotate-6 hidden lg:block'],
+        ['bolt', 'top-[55%] right-1 w-8 h-8 text-amber-500 rotate-12 hidden lg:block'],
+        ['sparkles', 'bottom-28 left-1 w-8 h-8 text-violet-500 hidden md:block'],
+        ['dots', 'bottom-20 right-[36%] w-9 h-9 text-pop-light/70 hidden xl:block'],
+        ['star', 'bottom-12 right-2 w-7 h-7 text-amber-500 -rotate-12 hidden md:block'],
       ]} />
       <div className="relative flex flex-wrap justify-between gap-2 items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest uppercase pop-label">
         <span className="flex items-center gap-2">{tab === 'showcase' ? 'PROJECT SHOWCASE' : 'MINI PROJECTS'} <Doodle name="cube" className="w-6 h-6 text-popcyan -rotate-6" /></span>
@@ -124,7 +124,7 @@ export default function Work() {
                     )}
                   </div>
 
-                  <Doodle name={index % 2 ? 'music' : 'package'} className="absolute top-3 left-3 w-9 h-9 text-popcyan-light rotate-6 hidden md:block z-10" />
+                  <Doodle name={index % 2 ? 'music' : 'package'} className="absolute bottom-3 right-3 w-7 h-7 text-popcyan-light opacity-40 rotate-6 hidden md:block z-0" />
                   <div className="lg:col-span-5 min-w-0 w-full max-w-full flex flex-col justify-between h-full py-2">
                     <div>
                       <div className="flex flex-wrap justify-between gap-2 items-center text-xs font-mono text-paper-soft mb-2 min-w-0">

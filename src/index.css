@@ -393,6 +393,13 @@ body.project-modal-open .site-header button {
 .doodle-wiggle {
   animation: doodle-wiggle 5.5s ease-in-out infinite;
 }
+.doodle-scatter { z-index: 0; opacity: 0.38; }
+/* Content always paints above scatter doodles so text/buttons stay readable.
+   Fixed/absolute/sticky direct children keep their own positioning. */
+*:has(> .doodle-scatter) > *:not(.doodle-scatter):not(.fixed):not(.absolute):not(.sticky) {
+  position: relative;
+  z-index: 10;
+}
 .doodle-scatter svg:nth-child(4n) { animation-delay: -1.8s; }
 .doodle-scatter svg:nth-child(4n+2) { animation-delay: -3.4s; }
 .group:hover .pop-hover-text {

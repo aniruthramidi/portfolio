@@ -60,10 +60,10 @@ export default function ProjectModal({ project, onClose }) {
           onClick={(e) => e.stopPropagation()}
         >
           <DoodleScatter items={[
-            ['star', 'top-28 right-5 w-8 h-8 text-amber-500 -rotate-12 hidden md:block'],
-            ['spiral', 'top-[52%] left-3 w-9 h-9 text-violet-500/70 hidden lg:block'],
-            ['heart', 'bottom-32 right-5 w-7 h-7 text-pop rotate-6 hidden md:block'],
-            ['dots', 'bottom-16 left-6 w-11 h-11 text-popcyan/50 hidden lg:block'],
+            ['star', 'top-32 right-2 w-7 h-7 text-amber-500 -rotate-12 hidden md:block'],
+            ['spiral', 'top-[52%] left-1 w-8 h-8 text-violet-500/70 hidden lg:block'],
+            ['heart', 'bottom-32 right-2 w-6 h-6 text-pop rotate-6 hidden md:block'],
+            ['dots', 'bottom-12 left-2 w-9 h-9 text-popcyan/50 hidden lg:block'],
           ]} />
           {/* Header */}
           <div>
@@ -110,7 +110,7 @@ export default function ProjectModal({ project, onClose }) {
               ) : (
                 <Illustration name={project.illustration} title={`${project.title} illustration`} className="w-full h-full group-hover:scale-105 transition-transform duration-700 ease-out gpu-accelerated" />
               )}
-              <Doodle name="star" className="absolute top-2 right-2 w-7 h-7 text-amber-300 -rotate-12" />
+              <Doodle name="star" className="absolute top-2 right-2 z-0 w-6 h-6 text-amber-300 opacity-50 -rotate-12" />
             </motion.div>
 
             {/* Project Overview */}

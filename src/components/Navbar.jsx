@@ -63,7 +63,7 @@ export default function Navbar() {
           className="relative pointer-events-auto p-3 rounded-full pop-btn hover:scale-105 active:scale-95 transition-transform duration-200 shadow-md flex items-center justify-center cursor-pointer select-none"
         >
           {isOpen ? <X size={20} /> : <Menu size={20} />}
-          <Doodle name="star" className="absolute -top-2 -right-2 w-5 h-5 text-amber-400 -rotate-12" />
+          <Doodle name="star" className="absolute -top-3 -right-3 w-4 h-4 text-amber-400 opacity-70 -rotate-12" />
         </motion.button>
       </header>
 
@@ -90,10 +90,10 @@ export default function Navbar() {
               onClick={(e) => e.stopPropagation()}
             >
               <DoodleScatter items={[
-                ['star', 'top-24 right-8 w-9 h-9 text-amber-300 -rotate-12 hidden sm:block'],
-                ['spiral', 'bottom-36 left-5 w-10 h-10 text-popcyan-light/70 hidden md:block'],
-                ['heart', 'top-[46%] right-5 w-7 h-7 text-pop-light rotate-6 hidden md:block'],
-                ['dots', 'bottom-24 right-[30%] w-12 h-12 text-popcyan-light/40 hidden lg:block'],
+                ['star', 'top-20 right-2 w-8 h-8 text-amber-300 -rotate-12 hidden sm:block'],
+                ['spiral', 'bottom-32 left-2 w-8 h-8 text-popcyan-light/70 hidden md:block'],
+                ['heart', 'top-[46%] right-2 w-6 h-6 text-pop-light rotate-6 hidden md:block'],
+                ['dots', 'bottom-14 right-3 w-9 h-9 text-popcyan-light/40 hidden lg:block'],
               ]} />
               {/* Drawer Top Header */}
               <motion.div 

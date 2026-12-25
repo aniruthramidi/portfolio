@@ -45,15 +45,15 @@ export default function Hero() {
   return (
     <section id="top" aria-label="Hero Overview" className="relative min-h-screen bg-paper text-ink flex flex-col justify-between pt-28 md:pt-32 pb-12 px-6 md:px-12 grid-lines overflow-hidden">
       <DoodleScatter items={[
-        ['sun', 'top-24 right-[16%] w-14 h-14 text-amber-500 opacity-80 hidden lg:block'],
-        ['star', 'top-36 left-[46%] w-8 h-8 text-pop -rotate-12 hidden md:block'],
-        ['sparkles', 'top-[34%] right-6 w-10 h-10 text-violet-500 hidden md:block'],
-        ['arrow', 'top-[46%] left-3 w-12 h-12 text-popcyan rotate-12 hidden lg:block'],
-        ['spiral', 'bottom-32 left-5 w-11 h-11 text-violet-500 opacity-70 hidden md:block'],
-        ['heart', 'bottom-40 right-[42%] w-8 h-8 text-pop rotate-6 hidden lg:block'],
-        ['cloud', 'top-28 left-[30%] w-14 h-14 text-popcyan/60 hidden xl:block'],
-        ['dots', 'bottom-28 right-8 w-14 h-14 text-amber-500 opacity-70 hidden md:block'],
-        ['bolt', 'top-[58%] left-[52%] w-7 h-7 text-amber-500 rotate-12 hidden xl:block'],
+        ['sun', 'top-[21%] right-2 w-10 h-10 text-amber-500 opacity-80 hidden lg:block'],
+        ['star', 'top-[30%] right-[20%] w-7 h-7 text-pop -rotate-12 hidden md:block'],
+        ['sparkles', 'top-[40%] right-2 w-8 h-8 text-violet-500 hidden md:block'],
+        ['arrow', 'top-[44%] left-1 w-8 h-8 text-popcyan rotate-12 hidden lg:block'],
+        ['spiral', 'bottom-32 left-1 w-8 h-8 text-violet-500 opacity-70 hidden md:block'],
+        ['heart', 'top-[54%] right-2 w-7 h-7 text-pop rotate-6 hidden lg:block'],
+        ['cloud', 'bottom-24 left-[36%] w-10 h-10 text-popcyan/60 hidden xl:block'],
+        ['dots', 'bottom-24 right-2 w-10 h-10 text-amber-500 opacity-70 hidden md:block'],
+        ['bolt', 'bottom-28 left-[58%] w-6 h-6 text-amber-500 rotate-12 hidden xl:block'],
       ]} />
       {/* Top Banner Tagline */}
       <div className="flex justify-between items-start pt-4 border-t border-ink/20 text-xs font-semibold tracking-wider text-ink-soft uppercase font-mono">

@@ -6,10 +6,10 @@ export default function Vision() {
   return (
     <section id="vision" aria-label="Vision" className="relative bg-paper text-ink py-24 overflow-hidden border-y border-ink/20">
       <DoodleScatter items={[
-        ['eye', 'top-20 right-8 w-12 h-12 text-violet-500 hidden md:block'],
-        ['cloud', 'bottom-24 left-6 w-14 h-14 text-popcyan/70 hidden md:block'],
-        ['star', 'bottom-16 right-[28%] w-8 h-8 text-amber-500 -rotate-12 hidden lg:block'],
-        ['heart', 'top-[58%] left-4 w-8 h-8 text-pop rotate-6 hidden lg:block'],
+        ['eye', 'top-16 right-2 w-9 h-9 text-violet-500 hidden md:block'],
+        ['cloud', 'bottom-20 left-1 w-10 h-10 text-popcyan/70 hidden md:block'],
+        ['star', 'bottom-10 right-[30%] w-7 h-7 text-amber-500 -rotate-12 hidden lg:block'],
+        ['heart', 'top-[58%] left-1 w-7 h-7 text-pop rotate-6 hidden lg:block'],
       ]} />
       {/* Top Header */}
       <div className="px-6 md:px-12 flex justify-between items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest uppercase pop-label">

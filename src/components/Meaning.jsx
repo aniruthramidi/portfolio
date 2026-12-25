@@ -13,11 +13,11 @@ export default function Meaning() {
   return (
     <section id="meaning" aria-label="The Philosophy" className="relative bg-paper text-ink overflow-x-clip py-20 md:py-24 flex flex-col justify-between px-4 sm:px-6 md:px-12 grid-lines">
       <DoodleScatter items={[
-        ['sun', 'top-20 right-6 w-12 h-12 text-amber-500 hidden md:block'],
-        ['flower', 'bottom-24 left-5 w-11 h-11 text-pop hidden md:block'],
-        ['moon', 'bottom-16 right-8 w-10 h-10 text-violet-500 hidden lg:block'],
-        ['sparkles', 'top-[45%] left-3 w-9 h-9 text-popcyan hidden lg:block'],
-        ['dots', 'top-32 left-[30%] w-12 h-12 text-pop-light/70 hidden xl:block'],
+        ['sun', 'top-16 right-2 w-9 h-9 text-amber-500 hidden md:block'],
+        ['flower', 'bottom-20 left-1 w-9 h-9 text-pop hidden md:block'],
+        ['moon', 'bottom-12 right-2 w-8 h-8 text-violet-500 hidden lg:block'],
+        ['sparkles', 'top-[45%] left-1 w-8 h-8 text-popcyan hidden lg:block'],
+        ['dots', 'top-16 left-[38%] w-9 h-9 text-pop-light/70 hidden xl:block'],
       ]} />
       <div className="relative flex flex-wrap justify-between gap-2 items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest uppercase pop-label">
         <span className="flex items-center gap-2">THE PHILOSOPHY <Doodle name="star" className="w-5 h-5 text-popcyan -rotate-12" /></span>
@@ -38,10 +38,10 @@ export default function Meaning() {
           <div className="absolute inset-0 bg-ink/45" />
         </div>
 
-        <Doodle name="sun" className="absolute top-4 right-4 w-10 h-10 md:w-14 md:h-14 text-amber-300 opacity-90 hidden sm:block" />
-        <Doodle name="spiral" className="absolute bottom-4 left-4 w-9 h-9 text-popcyan-light opacity-80 hidden md:block" />
-        <Doodle name="heart" className="absolute top-[42%] right-5 w-8 h-8 text-rose-300 rotate-6 hidden lg:block" />
-        <div className="relative p-5 sm:p-8 md:p-12 lg:p-16 flex flex-col gap-10 md:gap-16 text-paper min-w-0">
+        <Doodle name="sun" className="absolute top-3 right-3 z-0 w-8 h-8 md:w-10 md:h-10 text-amber-300 opacity-40 hidden sm:block" />
+        <Doodle name="spiral" className="absolute bottom-3 left-3 z-0 w-7 h-7 text-popcyan-light opacity-40 hidden md:block" />
+        <Doodle name="heart" className="absolute bottom-3 right-3 z-0 w-7 h-7 text-rose-300 opacity-40 rotate-6 hidden lg:block" />
+        <div className="relative z-10 p-5 sm:p-8 md:p-12 lg:p-16 flex flex-col gap-10 md:gap-16 text-paper min-w-0">
           <div className="min-w-0">
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
