@@ -1,10 +1,37 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowUpRight, Check, Download } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import Illustration from './Illustration';
 
 export default function ProjectModal({ project, onClose }) {
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  // Lock the page behind the modal only while it is open, and pause Lenis
+  // (the smooth-scroll hijacker) so wheel/touch scroll the panel natively
+  // instead of being swallowed / scrolling the locked page behind it.
+  // Everything is restored on close/unmount.
+  useEffect(() => {
+    if (!project) return undefined;
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    body.classList.add('project-modal-open');
+    window.__lenis?.stop();
+    const onKey = (e) => { if (e.key === 'Escape') onCloseRef.current(); };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      body.classList.remove('project-modal-open');
+      window.__lenis?.start();
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [project]);
+
   if (!project) return null;
 
   return (
@@ -14,7 +41,11 @@ export default function ProjectModal({ project, onClose }) {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed inset-0 z-50 bg-ink/75 backdrop-blur-md flex justify-end overflow-y-auto overflow-x-hidden"
+        data-lenis-prevent
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${project.title} case study`}
+        className="fixed inset-0 z-[70] h-dvh bg-ink/75 backdrop-blur-md flex justify-end overflow-y-auto overflow-x-hidden overscroll-contain"
         onClick={onClose}
       >
         <motion.div
@@ -23,12 +54,13 @@ export default function ProjectModal({ project, onClose }) {
           exit={{ x: '100%' }}
           transition={{ type: 'spring', damping: 30, stiffness: 280 }}
           style={{ willChange: 'transform' }}
-          className="w-full max-w-3xl min-w-0 min-h-full bg-paper text-ink p-5 sm:p-8 md:p-14 flex flex-col justify-between overflow-y-auto gpu-accelerated shadow-2xl"
+          data-lenis-prevent
+          className="w-full max-w-3xl min-w-0 h-full max-h-dvh bg-paper text-ink px-5 pb-5 sm:px-8 sm:pb-8 md:px-14 md:pb-14 flex flex-col overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch] shadow-2xl"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
           <div>
-            <div className="flex justify-between items-center pb-6 border-b border-ink/15 text-xs font-mono text-ink-soft">
+            <div className="sticky top-0 z-20 -mx-5 px-5 sm:-mx-8 sm:px-8 md:-mx-14 md:px-14 pt-5 sm:pt-8 md:pt-14 pb-6 bg-paper/95 backdrop-blur-md flex justify-between items-center border-b border-ink/15 text-xs font-mono text-ink-soft">
               <span>PROJECT CASE STUDY</span>
               <motion.button
                 type="button"
@@ -123,7 +155,7 @@ export default function ProjectModal({ project, onClose }) {
           </div>
 
           {/* Footer Actions */}
-          <div className="pt-8 border-t border-ink/15 flex flex-wrap justify-between items-center gap-4">
+          <div className="mt-auto pt-8 border-t border-ink/15 flex flex-wrap justify-between items-center gap-4">
             <span className="font-mono text-xs text-ink-soft">© 2026 Aniruth Reddy</span>
             <div className="flex flex-wrap items-center gap-3 max-w-full min-w-0">
               {project.downloads?.map((d) => (

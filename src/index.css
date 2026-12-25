@@ -329,3 +329,14 @@ body {
     scroll-behavior: auto !important;
   }
 }
+/* Project modal open: hide the floating hamburger so it cannot collide
+   with the modal close (X) button in the top-right corner. The modal
+   itself sits at z-[70], above the header's z-50. */
+body.project-modal-open .site-header {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+body.project-modal-open .site-header button {
+  pointer-events: none;
+}

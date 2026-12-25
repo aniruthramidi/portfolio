@@ -48,7 +48,7 @@ export default function Navbar() {
   return (
     <>
       {/* Floating Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 flex justify-end items-center px-6 py-5 md:px-12 md:py-7 pointer-events-none">
+      <header className="site-header fixed top-0 left-0 right-0 z-50 transition-opacity duration-200 flex justify-end items-center px-6 py-5 md:px-12 md:py-7 pointer-events-none">
 
         {/* Menu Trigger Button with Butter-Smooth Magnetic Spring */}
         <motion.button
@@ -73,7 +73,8 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-40 bg-ink/65 backdrop-blur-md flex justify-end"
+            data-lenis-prevent
+            className="fixed inset-0 z-40 h-dvh bg-ink/65 backdrop-blur-md flex justify-end overflow-hidden overscroll-contain"
             onClick={() => setIsOpen(false)}
           >
             <motion.div
@@ -82,7 +83,8 @@ export default function Navbar() {
               exit={{ x: '100%' }}
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               style={{ willChange: 'transform' }}
-              className="w-full max-w-2xl h-full bg-ink text-paper flex flex-col justify-between p-8 md:p-14 overflow-y-auto gpu-accelerated shadow-2xl"
+              data-lenis-prevent
+              className="w-full max-w-2xl h-full max-h-dvh bg-ink text-paper flex flex-col justify-between p-8 md:p-14 overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch] shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Drawer Top Header */}
