@@ -1,12 +1,28 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, X, Menu, Clock } from 'lucide-react';
+import { ArrowUpRight, X, Menu, Clock, Moon, Sun } from 'lucide-react';
 import { useMagnetic } from '../hooks/useMagnetic';
 import Doodle, { DoodleScatter } from './Doodle';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [timeStr, setTimeStr] = useState('');
+  const [dark, setDark] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem('portfolio-theme');
+      if (saved) return saved === 'dark';
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    try {
+      window.localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light');
+    } catch { /* storage unavailable */ }
+  }, [dark]);
 
   const menuMag = useMagnetic({ strength: 0.35 });
 
@@ -28,7 +44,10 @@ export default function Navbar() {
     { num: '04', label: 'CAPABILITIES', href: '#services' },
     { num: '05', label: 'PHILOSOPHY', href: '#meaning' },
     { num: '06', label: 'PRINCIPLES', href: '#ideas' },
-    { num: '07', label: 'CONTACT', href: '#contact' },
+    { num: '07', label: 'SKILLS & GITHUB', href: '#skills' },
+    { num: '08', label: 'JOURNEY', href: '#journey' },
+    { num: '09', label: 'NOTES', href: '#notes' },
+    { num: '10', label: 'CONTACT', href: '#contact' },
   ];
 
   const handleLinkClick = (href) => {
@@ -49,7 +68,19 @@ export default function Navbar() {
   return (
     <>
       {/* Floating Header */}
-      <header className="site-header fixed top-0 left-0 right-0 z-50 transition-opacity duration-200 flex justify-end items-center px-6 py-5 md:px-12 md:py-7 pointer-events-none">
+      <header className="site-header fixed top-0 left-0 right-0 z-50 transition-opacity duration-200 flex justify-end items-center gap-3 px-6 py-5 md:px-12 md:py-7 pointer-events-none">
+
+        {/* Dark / light mode toggle */}
+        <motion.button
+          type="button"
+          onClick={() => setDark((d) => !d)}
+          aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+          aria-pressed={dark}
+          whileTap={{ scale: 0.92 }}
+          className="pointer-events-auto p-3 rounded-full border-2 border-ink/30 bg-paper text-ink hover:border-pop hover:text-pop transition-colors shadow-md flex items-center justify-center cursor-pointer select-none"
+        >
+          {dark ? <Sun size={20} /> : <Moon size={20} />}
+        </motion.button>
 
         {/* Menu Trigger Button with Butter-Smooth Magnetic Spring */}
         <motion.button
@@ -171,6 +202,9 @@ export default function Navbar() {
                   <span className="font-mono text-[10px] uppercase tracking-widest text-paper/40">Direct Contact</span>
                   <a href="mailto:aniruthreddy1@gmail.com" className="text-popcyan-light hover:text-pop-light font-mono text-sm font-bold">
                     aniruthreddy1@gmail.com
+                  </a>
+                  <a href="/resume.html" download="Aniruth-Reddy-Resume.html" className="text-popcyan-light hover:text-pop-light font-mono text-sm font-bold">
+                    Download resume ↓
                   </a>
                 </div>
               </motion.div>

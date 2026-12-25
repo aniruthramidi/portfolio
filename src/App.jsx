@@ -11,6 +11,7 @@ import Meaning from './components/Meaning';
 import Vision from './components/Vision';
 import Ideas from './components/Ideas';
 import Contact from './components/Contact';
+import { SkillsGithub, Timeline, Notes, CursorTrail } from './components/Extras';
 import BackToTop from './components/BackToTop';
 import { AdminPanel } from './components/AdminPanel';
 import './index.css';
@@ -84,8 +85,14 @@ export default function App() {
         <Meaning />
         <Vision />
         <Ideas />
+        <SkillsGithub />
+        <Timeline />
+        <Notes />
         <Contact />
       </main>
+
+      {/* Subtle cursor doodle trail (desktop fine-pointer only) */}
+      <CursorTrail />
 
       {/* Butter-Smooth Scroll To Top */}
       <BackToTop />

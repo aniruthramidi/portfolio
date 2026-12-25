@@ -397,3 +397,47 @@ body.project-modal-open .site-header button {
 .doodle-scatter svg:nth-child(4n) { animation-delay: -1.8s; }
 .doodle-scatter svg:nth-child(4n+2) { animation-delay: -3.4s; }
 .group:hover .pop-hover-text { color: var(--pop); }
+
+/* Dark mode toggle: flip paper/ink vars, keep single cobalt pop.
+   Sections already alternate paper/ink, so they invert cleanly. */
+html[data-theme="dark"] {
+  --paper: #0a0a0a;
+  --ink: #ebebeb;
+  --ink-soft: #b8b8b8;
+  --paper-soft: #454545;
+  --border-ink: rgba(235, 235, 235, 0.2);
+  --border-paper: rgba(10, 10, 10, 0.2);
+  --border-color: rgba(235, 235, 235, 0.18);
+  color-scheme: dark;
+}
+html[data-theme="dark"] body { background-color: var(--paper); color: var(--ink); }
+html[data-theme="dark"] .border-ink\/20 { border-color: rgba(235,235,235,0.2); }
+html[data-theme="dark"] .border-ink\/15 { border-color: rgba(235,235,235,0.15); }
+html[data-theme="dark"] .border-ink\/30 { border-color: rgba(235,235,235,0.3); }
+html[data-theme="dark"] .border-ink\/10 { border-color: rgba(235,235,235,0.1); }
+html[data-theme="dark"] .border-paper\/15 { border-color: rgba(10,10,10,0.15); }
+html[data-theme="dark"] .border-paper\/10 { border-color: rgba(10,10,10,0.1); }
+html[data-theme="dark"] .border-paper\/20 { border-color: rgba(10,10,10,0.2); }
+html[data-theme="dark"] .border-paper\/25 { border-color: rgba(10,10,10,0.25); }
+html[data-theme="dark"] .text-paper\/40 { color: rgba(10,10,10,0.4); }
+html[data-theme="dark"] .text-paper\/90 { color: rgba(10,10,10,0.9); }
+html[data-theme="dark"] .bg-paper\/60 { background-color: rgba(10,10,10,0.6); }
+html[data-theme="dark"] .bg-paper\/95 { background-color: rgba(10,10,10,0.95); }
+html[data-theme="dark"] .bg-paper\/10 { background-color: rgba(10,10,10,0.1); }
+html[data-theme="dark"] .bg-ink\/65 { background-color: rgba(235,235,235,0.65); }
+html[data-theme="dark"] .bg-ink\/80 { background-color: rgba(235,235,235,0.8); }
+html[data-theme="dark"] .bg-ink\/75 { background-color: rgba(235,235,235,0.75); }
+html[data-theme="dark"] .bg-ink\/45 { background-color: rgba(235,235,235,0.45); }
+html[data-theme="dark"] .bg-ink\/40 { background-color: rgba(235,235,235,0.4); }
+html[data-theme="dark"] .bg-ink\/15 { background-color: rgba(235,235,235,0.15); }
+html[data-theme="dark"] .grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(143, 163, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(143, 163, 255, 0.07) 1px, transparent 1px);
+}
+html[data-theme="dark"] .grid-lines-dark {
+  background-image:
+    linear-gradient(to right, rgba(10, 10, 10, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.05) 1px, transparent 1px);
+}
+html[data-theme="dark"] .pop-label { color: var(--pop-light); }

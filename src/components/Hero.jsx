@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, FileDown } from 'lucide-react';
 import Doodle, { DoodleScatter } from './Doodle';
+import { CurrentlyBuilding } from './Extras';
 
 function TiltCard({ children, className = '' }) {
   const x = useMotionValue(0);
@@ -88,6 +89,24 @@ export default function Hero() {
             <p className="text-lg md:text-2xl font-medium leading-tight text-ink-soft max-w-2xl">
               I build products end to end — Dacovo for parcel tracking, real-time audio tools, and bespoke digital platforms with butter-smooth interactive design.
             </p>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <a
+                href="/resume.html"
+                download="Aniruth-Reddy-Resume.html"
+                className="inline-flex items-center gap-2 rounded-full pop-btn px-6 py-3 font-mono text-sm font-bold"
+              >
+                <FileDown size={16} /> Download resume
+              </a>
+              <a
+                href="/resume.html"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-ink/30 px-6 py-3 font-mono text-sm font-bold text-ink hover:border-pop hover:text-pop transition-colors"
+              >
+                View resume
+              </a>
+            </div>
+            <CurrentlyBuilding />
             <div className="mt-4 flex items-center gap-4" aria-hidden="true">
               <Doodle name="pencil" className="w-8 h-8 text-pop -rotate-6" />
               <Doodle name="rocket" className="w-8 h-8 text-popcyan rotate-6" />

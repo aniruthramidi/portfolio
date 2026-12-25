@@ -1,11 +1,22 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Copy, Check, ArrowUpRight } from 'lucide-react';
+import { Copy, Check, ArrowUpRight, Send, FileDown } from 'lucide-react';
 import Doodle, { DoodleScatter, DoodleDivider } from './Doodle';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
   const email = 'aniruthreddy1@gmail.com';
+
+  const [form, setForm] = useState({ name: '', subject: '', message: '' });
+
+  const handleSend = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(form.subject.trim() || `Hello from ${form.name.trim() || 'your portfolio'}`);
+    const body = encodeURIComponent(
+      `${form.message.trim()}\n\n— ${form.name.trim() || 'Sent from aniruthreddy.dev'}`
+    );
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+  };
 
   const handleCopy = () => {
     navigator.clipboard.writeText(email);
@@ -102,6 +113,55 @@ export default function Contact() {
             )}
           </AnimatePresence>
         </div>
+
+        {/* Contact form — composes an email in the visitor's mail app (no fake backend) */}
+        <form onSubmit={handleSend} className="mb-16 max-w-3xl rounded-lg border-2 border-ink/20 p-6 md:p-8" aria-label="Send Aniruth an email">
+          <p className="font-mono text-xs font-bold tracking-widest uppercase pop-label flex items-center gap-2">
+            Send a message <Doodle name="chat" className="w-6 h-6 text-pop -rotate-6" />
+          </p>
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <label className="block">
+              <span className="font-mono text-xs tracking-widest uppercase text-ink-soft">Your name</span>
+              <input
+                type="text"
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                placeholder="Jane Doe"
+                className="mt-2 w-full rounded-md border-2 border-ink/20 bg-paper px-4 py-3 text-ink placeholder:text-ink-soft/60 focus:border-pop focus:outline-none"
+              />
+            </label>
+            <label className="block">
+              <span className="font-mono text-xs tracking-widest uppercase text-ink-soft">Subject</span>
+              <input
+                type="text"
+                value={form.subject}
+                onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                placeholder="Let's build something"
+                className="mt-2 w-full rounded-md border-2 border-ink/20 bg-paper px-4 py-3 text-ink placeholder:text-ink-soft/60 focus:border-pop focus:outline-none"
+              />
+            </label>
+          </div>
+          <label className="mt-5 block">
+            <span className="font-mono text-xs tracking-widest uppercase text-ink-soft">Message</span>
+            <textarea
+              required
+              rows={5}
+              value={form.message}
+              onChange={(e) => setForm({ ...form, message: e.target.value })}
+              placeholder="Hi Aniruth, I saw Dacovo and…"
+              className="mt-2 w-full rounded-md border-2 border-ink/20 bg-paper px-4 py-3 text-ink placeholder:text-ink-soft/60 focus:border-pop focus:outline-none resize-y"
+            />
+          </label>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <button type="submit" className="inline-flex items-center gap-2 rounded-full pop-btn px-6 py-3 font-mono text-sm font-bold cursor-pointer">
+              <Send size={16} /> Send via email
+            </button>
+            <a href="/resume.html" download="Aniruth-Reddy-Resume.html" className="inline-flex items-center gap-2 rounded-full border-2 border-ink/30 px-6 py-3 font-mono text-sm font-bold text-ink hover:border-pop hover:text-pop transition-colors">
+              <FileDown size={16} /> Download resume
+            </a>
+            <span className="font-mono text-xs text-ink-soft">Opens your mail app, addressed to {email}</span>
+          </div>
+        </form>
 
         {/* Social Links List with Butter-Smooth Gliding Arrows */}
         <div className="pt-12 border-t border-ink/20 grid grid-cols-2 sm:grid-cols-4 gap-6 text-sm font-mono font-semibold">
