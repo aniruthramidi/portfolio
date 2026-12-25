@@ -25,6 +25,8 @@ export const projects = [
     client: 'Consumer Logistics — India',
     role: 'Founder & Full-Stack Developer',
     illustration: 'xkargo',
+    thumbnail: '/xkargo-thumbnail.svg',
+    thumbnailAlt: 'Xkargo — Every parcel tracked. Phone showing live parcel tracking, cyan cube logo and India route map.',
     description: 'Xkargo tracks every parcel in one place: Gmail auto-import asks before adding orders, a movement map follows courier scans city by city, a shipping cost estimator compares couriers, and barcode/QR scan adds a parcel in seconds. Built for iOS, Android and the web (PWA) from one codebase.',
     deliverables: [
       'Gmail Auto-Import with Review Before Adding',

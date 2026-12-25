@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
-import Illustration from './Illustration';
 
 function TiltCard({ children, className = '' }) {
   const x = useMotionValue(0);
@@ -87,9 +86,8 @@ export default function Hero() {
           >
             <TiltCard className="w-full max-w-xs cursor-pointer">
               <div className="relative group overflow-hidden rounded-lg border border-ink/15 p-2 bg-paper/60 backdrop-blur-sm shadow-sm hover:shadow-lg transition-shadow duration-500">
-                <div className="relative h-28 w-full overflow-hidden rounded">
-                  <Illustration name="xkargo" title="Xkargo parcel route illustration" className="w-full h-full group-hover:scale-105 transition-transform duration-700 ease-out" />
-                  <div className="absolute inset-0 bg-ink/10 mix-blend-overlay group-hover:opacity-0 transition-opacity duration-500" />
+                <div className="relative aspect-video w-full overflow-hidden rounded bg-black">
+                  <img src="/xkargo-thumbnail.svg" alt="Xkargo — Every parcel tracked thumbnail" width="1280" height="720" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" />
                 </div>
                 <div className="flex justify-between items-center mt-2 px-1 text-[11px] font-mono text-ink-soft">
                   <span>XKARGO</span>

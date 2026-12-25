@@ -40,14 +40,29 @@ export default function Work() {
             {/* Card Content Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 md:p-10 items-center">
               {/* Media Preview Frame */}
-              <div className="lg:col-span-7 overflow-hidden rounded-lg border border-paper/15 relative h-64 md:h-96">
-                <Illustration name={project.illustration} title={`${project.title} illustration`} className="w-full h-full group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] gpu-accelerated" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
-                
-                {/* Floating Code Badge */}
-                <div className="absolute top-4 left-4 font-mono text-xl md:text-3xl font-extrabold text-paper bg-ink/80 px-3 py-1 rounded border border-paper/20 group-hover:scale-105 transition-transform duration-300">
-                  {project.code}
-                </div>
+              <div className="lg:col-span-7 overflow-hidden rounded-lg border border-paper/15 relative h-64 md:h-96 bg-black">
+                {project.thumbnail ? (
+                  <img
+                    src={project.thumbnail}
+                    alt={project.thumbnailAlt || `${project.title} thumbnail`}
+                    width="1280"
+                    height="720"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] gpu-accelerated"
+                  />
+                ) : (
+                  <>
+                    <Illustration name={project.illustration} title={`${project.title} illustration`} className="w-full h-full group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] gpu-accelerated" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
+                  </>
+                )}
+
+                {/* Floating Code Badge — hidden over thumbnails so it never covers artwork/text */}
+                {!project.thumbnail && (
+                  <div className="absolute top-4 left-4 font-mono text-xl md:text-3xl font-extrabold text-paper bg-ink/80 px-3 py-1 rounded border border-paper/20 group-hover:scale-105 transition-transform duration-300">
+                    {project.code}
+                  </div>
+                )}
               </div>
 
               {/* Text Info */}

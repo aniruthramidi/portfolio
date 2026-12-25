@@ -57,7 +57,7 @@ export default function Navbar() {
           onMouseLeave={logoMag.onMouseLeave}
           href="#top" 
           onClick={(e) => { e.preventDefault(); handleLinkClick('#top'); }}
-          className="pointer-events-auto text-lg md:text-xl font-extrabold tracking-tighter text-ink mix-blend-difference hover:opacity-75 transition-opacity inline-block select-none font-display"
+          className="pointer-events-auto text-base md:text-lg font-extrabold tracking-tighter text-paper bg-ink/90 backdrop-blur-md px-4 py-2 rounded-full shadow-md hover:opacity-85 transition-opacity inline-block select-none font-display whitespace-nowrap"
         >
           Aniruth Reddy
         </motion.a>
@@ -71,7 +71,7 @@ export default function Navbar() {
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
           whileTap={{ scale: 0.92 }}
-          className="pointer-events-auto p-3 rounded-full bg-ink text-paper mix-blend-difference hover:scale-105 active:scale-95 transition-transform duration-200 shadow-md flex items-center justify-center cursor-pointer select-none"
+          className="pointer-events-auto p-3 rounded-full bg-ink/90 backdrop-blur-md text-paper hover:scale-105 active:scale-95 transition-transform duration-200 shadow-md flex items-center justify-center cursor-pointer select-none"
         >
           {isOpen ? <X size={20} /> : <Menu size={20} />}
         </motion.button>
