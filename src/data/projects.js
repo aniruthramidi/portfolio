@@ -24,6 +24,7 @@ export const projects = [
     year: '©2026',
     client: 'Consumer Logistics — India',
     role: 'Founder & Full-Stack Developer',
+    tier: 'showcase',
     illustration: 'xkargo',
     thumbnail: '/xkargo-thumbnail.svg',
     thumbnailAlt: 'Xkargo — Every parcel tracked. Phone showing live parcel tracking, cyan cube logo and India route map.',
@@ -36,7 +37,13 @@ export const projects = [
     ],
     github: 'https://github.com/aniruthramidi/XkargO',
     live: 'https://trackly-pwa.vercel.app',
-    release: 'https://github.com/aniruthramidi/XkargO/releases/tag/v1.1.0'
+    release: 'https://github.com/aniruthramidi/XkargO/releases/tag/v1.1.0',
+    downloads: [
+      { label: 'Download v1.1.0', href: 'https://github.com/aniruthramidi/XkargO/releases/tag/v1.1.0', primary: true },
+      { label: 'APK', href: 'https://github.com/aniruthramidi/XkargO/releases/download/v1.1.0/Xkargo.apk' },
+      { label: 'IPA', href: 'https://github.com/aniruthramidi/XkargO/releases/download/v1.1.0/Xkargo.ipa' },
+      { label: 'Open PWA', href: 'https://trackly-pwa.vercel.app' }
+    ]
   },
   {
     id: 'decibel',
@@ -46,6 +53,7 @@ export const projects = [
     year: '©24.26',
     client: 'Audio Technology & Streaming Labs',
     role: 'Full-Stack Engineer & Audio Architecture Lead',
+    tier: 'showcase',
     illustration: 'decibel',
     description: 'A full-stack music streaming platform engineered for real-time acoustic feedback. Features an interactive Web Audio API processing graph with Gain, BiquadFilter, and AnalyserNode pipelines rendering 60 FPS live waveform frequency spectrums on HTML5 Canvas, supported by a RESTful Node.js and MongoDB backend.',
     deliverables: [
@@ -65,6 +73,7 @@ export const projects = [
     year: '©24.26',
     client: 'Crypto Quantitative Trading & Analytics',
     role: 'Python & Algorithmic Systems Engineer',
+    tier: 'mini',
     illustration: 'trading',
     description: 'High-frequency Binance Futures trading bot featuring low-latency WebSocket market streaming and automated technical indicator calculation with Pandas and NumPy (RSI, MACD, EMAs). Includes risk management routines with trailing stop-loss, take-profit triggers, and an interactive real-time CLI terminal.',
     deliverables: [
@@ -84,6 +93,7 @@ export const projects = [
     year: '©24.26',
     client: 'Experimental Web Game Lab',
     role: 'Physics Engine & Frontend Developer',
+    tier: 'mini',
     illustration: 'neon',
     description: 'A retro-cyber neon arcade breakout game engineered from scratch in vanilla JavaScript and HTML5 Canvas. Includes a custom 60 FPS collision physics engine with ball deflection math, velocity multipliers, glowing neon particle explosions, and persistent local high-score tracking.',
     deliverables: [
@@ -103,6 +113,7 @@ export const projects = [
     year: '©24.26',
     client: 'Precision Tools & UI Lab',
     role: 'Frontend & State Architecture Developer',
+    tier: 'mini',
     illustration: 'calculator',
     description: 'A responsive scientific calculator application built to demonstrate CSS Grid structural resilience, state management without external bloat, and a robust mathematical expression parser with parentheses tokenization and syntax validation.',
     deliverables: [

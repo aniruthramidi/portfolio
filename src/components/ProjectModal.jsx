@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowUpRight, Check } from 'lucide-react';
+import { X, ArrowUpRight, Check, Download } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import Illustration from './Illustration';
 
@@ -125,36 +125,20 @@ export default function ProjectModal({ project, onClose }) {
           {/* Footer Actions */}
           <div className="pt-8 border-t border-ink/15 flex flex-wrap justify-between items-center gap-4">
             <span className="font-mono text-xs text-ink-soft">© 2026 Aniruth Reddy</span>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              {project.downloads?.map((d) => (
+                <motion.a key={d.label} href={d.href} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className={d.primary ? 'px-6 py-3 rounded-full bg-cyan-400 text-black font-mono text-xs font-extrabold flex items-center gap-2 hover:bg-cyan-300 transition-colors cursor-pointer select-none shadow-[0_0_20px_rgba(34,211,238,0.35)]' : 'px-5 py-3 rounded-full border border-ink/30 text-ink font-mono text-xs font-bold flex items-center gap-2 hover:bg-ink/5 transition-colors cursor-pointer select-none'}>
+                  {d.primary && <Download size={15} />}<span>{d.label.toUpperCase()}</span>
+                </motion.a>
+              ))}
               {project.github && (
-                <motion.a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-5 py-3 rounded-full border border-ink/30 text-ink font-mono text-xs font-bold flex items-center gap-2 hover:bg-ink/5 transition-colors cursor-pointer select-none"
-                >
-                  <FaGithub size={15} />
-                  <span>VIEW CODE</span>
+                <motion.a href={project.github} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-5 py-3 rounded-full border border-ink/30 text-ink font-mono text-xs font-bold flex items-center gap-2 hover:bg-ink/5 transition-colors cursor-pointer select-none">
+                  <FaGithub size={15} /><span>VIEW CODE</span>
                 </motion.a>
               )}
-              {project.release && (
-                <motion.a href={project.release} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-5 py-3 rounded-full border border-ink/30 text-ink font-mono text-xs font-bold flex items-center gap-2 hover:bg-ink/5 transition-colors cursor-pointer select-none">
-                  <span>DOWNLOAD v1.1.0</span><ArrowUpRight size={16} />
-                </motion.a>
-              )}
-              {project.live && (
-                <motion.a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-6 py-3 rounded-full bg-ink text-paper font-mono text-xs font-bold flex items-center gap-2 hover:bg-ink/80 transition-colors cursor-pointer select-none"
-                >
-                  <span>{project.id === 'xkargo' ? 'OPEN PWA' : 'LIVE DEMO'}</span>
-                  <ArrowUpRight size={16} />
+              {!project.downloads && project.live && (
+                <motion.a href={project.live} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-6 py-3 rounded-full bg-ink text-paper font-mono text-xs font-bold flex items-center gap-2 hover:bg-ink/80 transition-colors cursor-pointer select-none">
+                  <span>LIVE DEMO</span><ArrowUpRight size={16} />
                 </motion.a>
               )}
             </div>
