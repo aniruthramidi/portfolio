@@ -7,15 +7,15 @@ export default function Studio() {
     <section id="about" aria-label="About and Manifesto" className="relative bg-ink text-paper py-28 px-6 md:px-12 grid-lines-dark overflow-hidden">
       <DoodleScatter items={[
         ['moon', 'top-24 right-8 w-12 h-12 text-amber-300 opacity-80 hidden md:block'],
-        ['sparkles', 'top-40 left-[38%] w-9 h-9 text-cyan-300 hidden lg:block'],
-        ['flower', 'bottom-24 left-6 w-12 h-12 text-rose-400 opacity-80 hidden md:block'],
+        ['sparkles', 'top-40 left-[38%] w-9 h-9 text-popcyan-light hidden lg:block'],
+        ['flower', 'bottom-24 left-6 w-12 h-12 text-pop-light opacity-80 hidden md:block'],
         ['music', 'top-[46%] right-5 w-10 h-10 text-violet-400 -rotate-6 hidden lg:block'],
         ['star', 'bottom-40 right-[30%] w-7 h-7 text-amber-300 rotate-12 hidden xl:block'],
-        ['wave', 'bottom-10 right-10 w-24 h-10 text-cyan-300/60 hidden md:block'],
-        ['dots', 'top-[62%] left-4 w-12 h-12 text-cyan-300/60 hidden lg:block'],
+        ['wave', 'bottom-10 right-10 w-24 h-10 text-popcyan-light/60 hidden md:block'],
+        ['dots', 'top-[62%] left-4 w-12 h-12 text-popcyan-light/60 hidden lg:block'],
       ]} />
       {/* Section Header */}
-      <div className="flex justify-between items-start pb-8 border-b border-paper/15 text-xs font-mono tracking-widest text-paper-soft uppercase">
+      <div className="flex justify-between items-start pb-8 border-b border-paper/15 text-xs font-mono tracking-widest uppercase pop-label-light">
         <span className="flex items-center gap-2">ABOUT / PROFILE <Doodle name="smiley" className="w-6 h-6 text-amber-300 -rotate-6" /></span>
         <span>02 / 07</span>
       </div>
@@ -31,7 +31,7 @@ export default function Studio() {
             style={{ willChange: 'transform' }}
             className="section-wordmark font-display font-bold text-paper gpu-accelerated"
           >
-            Profile <Doodle name="star" className="inline-block align-baseline w-8 h-8 md:w-12 md:h-12 text-cyan-300 rotate-12" />
+            Profile <Doodle name="star" className="inline-block align-baseline w-8 h-8 md:w-12 md:h-12 text-popcyan-light rotate-12" />
           </motion.h2>
           <motion.span 
             initial={{ opacity: 0, x: 20 }}
@@ -40,7 +40,7 @@ export default function Studio() {
             transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="font-mono text-2xl md:text-5xl font-extralight text-paper-soft mt-2 md:mt-0"
           >
-            ©-2026 <Doodle name="heart" className="inline-block align-middle w-7 h-7 md:w-9 md:h-9 text-rose-400 rotate-6" />
+            ©-2026 <Doodle name="heart" className="inline-block align-middle w-7 h-7 md:w-9 md:h-9 text-pop-light rotate-6" />
           </motion.span>
         </div>
 
@@ -52,7 +52,7 @@ export default function Studio() {
             viewport={{ once: true }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
             style={{ willChange: 'width' }}
-            className="h-full bg-paper/30"
+            className="h-full pop-btn-bg"
           />
         </div>
 
@@ -93,23 +93,23 @@ export default function Studio() {
               style={{ willChange: 'transform, opacity' }}
               className="text-xl sm:text-2xl md:text-4xl font-normal leading-snug text-paper-soft tracking-tight"
             >
-              —eliminating friction between users and applications. Currently building <strong className="text-paper">Dacovo</strong> end to end — parcel tracking for India, from Gmail auto-import to live movement maps.
+              —eliminating friction between users and applications. Currently building <strong className="pop-text">Dacovo</strong> end to end — parcel tracking for India, from Gmail auto-import to live movement maps.
             </motion.p>
 
             {/* Quick Experience & Value Badges */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-paper/15 font-mono text-xs">
               <div>
-                <span className="text-paper font-bold flex items-center gap-2 mb-1">CURRENT ROLE <Doodle name="crown" className="w-5 h-5 text-amber-300" /></span>
+                <span className="text-pop-light font-bold flex items-center gap-2 mb-1">CURRENT ROLE <Doodle name="crown" className="w-5 h-5 text-amber-300" /></span>
                 <p className="text-paper-soft">Founder &amp; Full-Stack Developer @ Dacovo</p>
                 <p className="text-paper-soft text-[11px] mt-0.5">Independent · 2026 – Present</p>
               </div>
               <div>
-                <span className="text-paper font-bold flex items-center gap-2 mb-1">CORE STACK <Doodle name="code" className="w-5 h-5 text-cyan-300" /></span>
+                <span className="text-popcyan-light font-bold flex items-center gap-2 mb-1">CORE STACK <Doodle name="code" className="w-5 h-5 text-popcyan-light" /></span>
                 <p className="text-paper-soft">React, Node.js, Express, MongoDB</p>
                 <p className="text-paper-soft text-[11px] mt-0.5">Python, Web Audio API, Canvas</p>
               </div>
               <div>
-                <span className="text-paper font-bold flex items-center gap-2 mb-1">SPECIALIZATION <Doodle name="bolt" className="w-5 h-5 text-amber-300" /></span>
+                <span className="text-pop-light font-bold flex items-center gap-2 mb-1">SPECIALIZATION <Doodle name="bolt" className="w-5 h-5 text-amber-300" /></span>
                 <p className="text-paper-soft">High-Performance Web Systems</p>
                 <p className="text-paper-soft text-[11px] mt-0.5">Butter-Smooth Motion &amp; Ergonomics</p>
               </div>

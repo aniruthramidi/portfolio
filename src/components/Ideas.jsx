@@ -32,14 +32,14 @@ export default function Ideas() {
     <section id="ideas" aria-label="Ideas" className="relative bg-ink text-paper py-28 px-6 md:px-12 grid-lines-dark overflow-x-clip">
       <DoodleScatter items={[
         ['bulb', 'top-24 right-8 w-11 h-11 text-amber-300 hidden md:block'],
-        ['sparkles', 'bottom-28 left-6 w-10 h-10 text-cyan-300 hidden md:block'],
-        ['flower', 'bottom-16 right-10 w-11 h-11 text-rose-400 hidden lg:block'],
+        ['sparkles', 'bottom-28 left-6 w-10 h-10 text-popcyan-light hidden md:block'],
+        ['flower', 'bottom-16 right-10 w-11 h-11 text-pop-light hidden lg:block'],
         ['moon', 'top-[48%] left-4 w-9 h-9 text-violet-400 hidden lg:block'],
-        ['dots', 'top-36 left-[34%] w-12 h-12 text-cyan-300/50 hidden xl:block'],
+        ['dots', 'top-36 left-[34%] w-12 h-12 text-popcyan-light/50 hidden xl:block'],
       ]} />
       {/* Top Header */}
-      <div className="flex justify-between items-start pb-8 border-b border-paper/15 text-xs font-mono tracking-widest text-paper-soft uppercase">
-        <span className="flex items-center gap-2">IDEAS &amp; PRINCIPLES <Doodle name="spiral" className="w-6 h-6 text-cyan-300" /></span>
+      <div className="flex justify-between items-start pb-8 border-b border-paper/15 text-xs font-mono tracking-widest uppercase pop-label-light">
+        <span className="flex items-center gap-2">IDEAS &amp; PRINCIPLES <Doodle name="spiral" className="w-6 h-6 text-popcyan-light" /></span>
         <span className="tabular-nums font-bold text-paper">0{activeTab + 1} / 04</span>
       </div>
 
@@ -64,10 +64,10 @@ export default function Ideas() {
                   <motion.div
                     layoutId="activePrincipleTabPill"
                     transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                    className="absolute inset-0 bg-paper rounded-lg -z-10 shadow-md gpu-accelerated"
+                    className="absolute inset-0 pop-btn-bg rounded-lg -z-10 shadow-md gpu-accelerated"
                   />
                 )}
-                <Doodle name={['cube', 'bolt', 'target', 'heart'][index % 4]} className={`relative z-10 inline-block align-middle w-5 h-5 mr-1.5 ${isActive ? 'text-rose-600' : 'text-cyan-300'}`} />
+                <Doodle name={['cube', 'bolt', 'target', 'heart'][index % 4]} className={`relative z-10 inline-block align-middle w-5 h-5 mr-1.5 ${isActive ? 'text-ink' : 'text-popcyan-light'}`} />
                 <span className="relative z-10">{item.id}. </span>
                 <span className="relative z-10 capitalize">{item.title}</span>
               </motion.button>
@@ -87,7 +87,7 @@ export default function Ideas() {
               style={{ willChange: 'transform, opacity, filter' }}
               className="flex flex-col gap-6"
             >
-              <span className="font-mono text-xs text-paper-soft tracking-widest uppercase flex items-center gap-2">
+              <span className="font-mono text-xs pop-label-light tracking-widest uppercase flex items-center gap-2">
                 ENGINEERING PRINCIPLE // {quotes[activeTab].id}
                 <Doodle name="sparkles" className="w-6 h-6 text-amber-300" />
               </span>

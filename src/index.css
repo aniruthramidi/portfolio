@@ -5,6 +5,10 @@
   --color-ink: #0a0a0a;
   --color-ink-soft: #454545;
   --color-paper-soft: #c9c9c9;
+  --color-pop: #ff2e63;
+  --color-pop-light: #ff5c8a;
+  --color-popcyan: #0099c2;
+  --color-popcyan-light: #00e5ff;
   --font-display: "Syne", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
@@ -26,10 +30,15 @@
   --fg-m: #A7A7A7;
   --fg-d: rgba(237 237 239 / 0.3);
 
-  --accent: #1DB954;
-  --accent-l: #1ED760;
-  --accent-glow: rgba(29, 185, 84, 0.22);
-  --accent-bg: rgba(29, 185, 84, 0.1);
+  --accent: #ff2e63;
+  --accent-l: #00e5ff;
+  --accent-glow: rgba(255, 46, 99, 0.3);
+  --accent-bg: rgba(255, 46, 99, 0.1);
+  --pop: #ff2e63;
+  --pop-light: #ff5c8a;
+  --pop-cyan: #00e5ff;
+  --pop-cyan-deep: #0099c2;
+  --pop-grad: linear-gradient(90deg, #00e5ff 0%, #7c5cff 52%, #ff2e63 100%);
 
   --bdr: #282828;
   --bdr-h: #3E3E3E;
@@ -119,14 +128,45 @@ body {
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--pop);
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 3px solid var(--pop-cyan-deep);
   outline-offset: 3px;
 }
+
+/* Pop colour system: electric cyan + hot coral/magenta accents.
+   Backgrounds stay paper/ink so text stays readable. */
+.pop-text {
+  background: var(--pop-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.pop-btn, .pop-btn-bg {
+  background: var(--pop-grad);
+  color: var(--ink);
+  box-shadow: 0 8px 28px rgba(255, 46, 99, 0.35), 0 2px 10px rgba(0, 229, 255, 0.35);
+}
+.pop-btn:hover {
+  filter: saturate(1.25) brightness(1.05);
+  box-shadow: 0 10px 34px rgba(255, 46, 99, 0.5), 0 3px 14px rgba(0, 229, 255, 0.5);
+}
+.pop-label { color: #d90452; font-weight: 700; }
+.pop-label-light { color: var(--pop-light); font-weight: 700; }
+.pop-highlight {
+  background: linear-gradient(transparent 58%, rgba(0, 229, 255, 0.55) 58%);
+  padding: 0 0.12em;
+}
+a:not([class*="rounded-full"]):hover {
+  text-decoration: underline;
+  text-decoration-color: var(--pop);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+mark { background: rgba(0, 229, 255, 0.55); color: inherit; padding: 0 0.15em; }
 
 /* --------------------------------------------------------------------------
    CUSTOM UTILITIES & TYPOGRAPHY CLAMPS
@@ -214,28 +254,30 @@ body {
 
 /* Custom scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 9px;
 }
+* { scrollbar-color: #ff2e63 var(--paper); scrollbar-width: thin; }
 
 ::-webkit-scrollbar-track {
   background: var(--paper);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #aaa;
-  border-radius: 3px;
+  background: linear-gradient(180deg, #00e5ff, #7c5cff, #ff2e63);
+  border-radius: 6px;
+  border: 2px solid var(--paper);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #666;
+  background: linear-gradient(180deg, #ff2e63, #7c5cff, #00e5ff);
 }
 
 /* Micro grid lines */
 .grid-lines {
   background-size: 80px 80px;
   background-image:
-    linear-gradient(to right, rgba(10, 10, 10, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 10, 10, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 46, 99, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 46, 99, 0.055) 1px, transparent 1px);
 }
 
 .grid-lines-dark {
@@ -353,3 +395,9 @@ body.project-modal-open .site-header button {
 }
 .doodle-scatter svg:nth-child(4n) { animation-delay: -1.8s; }
 .doodle-scatter svg:nth-child(4n+2) { animation-delay: -3.4s; }
+.group:hover .pop-hover-text {
+  background: var(--pop-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

@@ -58,8 +58,8 @@ export default function Preloader({ onComplete }) {
           <DoodleScatter items={[
             ['star', 'top-24 left-[18%] w-10 h-10 text-amber-500 -rotate-12'],
             ['spiral', 'bottom-28 right-[16%] w-11 h-11 text-violet-500 hidden sm:block'],
-            ['heart', 'top-[30%] right-[24%] w-8 h-8 text-rose-500 rotate-6 hidden md:block'],
-            ['squiggle', 'bottom-[34%] left-[12%] w-28 h-7 text-cyan-600 hidden sm:block'],
+            ['heart', 'top-[30%] right-[24%] w-8 h-8 text-pop rotate-6 hidden md:block'],
+            ['squiggle', 'bottom-[34%] left-[12%] w-28 h-7 text-popcyan hidden sm:block'],
           ]} />
           {/* Top Line */}
           <div className="flex justify-between items-center text-xs font-bold tracking-wider text-ink-soft">
@@ -70,7 +70,7 @@ export default function Preloader({ onComplete }) {
           {/* Center Expanding Line */}
           <div className="relative w-full h-[1px] bg-ink/15 my-auto overflow-hidden">
             <motion.div
-              className="absolute left-0 top-0 bottom-0 bg-ink will-change-transform"
+              className="absolute left-0 top-0 bottom-0 pop-btn-bg will-change-transform"
               style={{ width: `${count}%` }}
               transition={{ ease: [0.16, 1, 0.3, 1] }}
             />

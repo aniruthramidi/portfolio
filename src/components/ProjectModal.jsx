@@ -62,13 +62,13 @@ export default function ProjectModal({ project, onClose }) {
           <DoodleScatter items={[
             ['star', 'top-28 right-5 w-8 h-8 text-amber-500 -rotate-12 hidden md:block'],
             ['spiral', 'top-[52%] left-3 w-9 h-9 text-violet-500/70 hidden lg:block'],
-            ['heart', 'bottom-32 right-5 w-7 h-7 text-rose-500 rotate-6 hidden md:block'],
-            ['dots', 'bottom-16 left-6 w-11 h-11 text-cyan-600/50 hidden lg:block'],
+            ['heart', 'bottom-32 right-5 w-7 h-7 text-pop rotate-6 hidden md:block'],
+            ['dots', 'bottom-16 left-6 w-11 h-11 text-popcyan/50 hidden lg:block'],
           ]} />
           {/* Header */}
           <div>
             <div className="sticky top-0 z-20 -mx-5 px-5 sm:-mx-8 sm:px-8 md:-mx-14 md:px-14 pt-5 sm:pt-8 md:pt-14 pb-6 bg-paper/95 backdrop-blur-md flex justify-between items-center border-b border-ink/15 text-xs font-mono text-ink-soft">
-              <span className="flex items-center gap-2">PROJECT CASE STUDY <Doodle name="pencil" className="w-5 h-5 text-rose-500 -rotate-6" /></span>
+              <span className="flex items-center gap-2">PROJECT CASE STUDY <Doodle name="pencil" className="w-5 h-5 text-pop -rotate-6" /></span>
               <motion.button
                 type="button"
                 onClick={onClose}
@@ -76,7 +76,7 @@ export default function ProjectModal({ project, onClose }) {
                 whileTap={{ scale: 0.92 }}
                 transition={{ type: 'spring', stiffness: 350, damping: 20 }}
                 aria-label="Close project modal"
-                className="p-2.5 rounded-full bg-ink text-paper transition-colors cursor-pointer select-none"
+                className="p-2.5 rounded-full bg-pop text-white hover:bg-popcyan hover:text-ink transition-colors shadow-lg cursor-pointer select-none"
               >
                 <X size={18} />
               </motion.button>
@@ -164,20 +164,20 @@ export default function ProjectModal({ project, onClose }) {
 
           {/* Footer Actions */}
           <div className="mt-auto pt-8 border-t border-ink/15 flex flex-wrap justify-between items-center gap-4">
-            <span className="font-mono text-xs text-ink-soft flex items-center gap-2"><Doodle name="heart" className="w-5 h-5 text-rose-500" /> © 2026 Aniruth Reddy</span>
+            <span className="font-mono text-xs text-ink-soft flex items-center gap-2"><Doodle name="heart" className="w-5 h-5 text-pop" /> © 2026 Aniruth Reddy</span>
             <div className="flex flex-wrap items-center gap-3 max-w-full min-w-0">
               {project.downloads?.map((d) => (
-                <motion.a key={d.label} href={d.href} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className={d.primary ? 'px-6 py-3 rounded-full bg-cyan-400 text-black font-mono text-xs font-extrabold flex items-center gap-2 hover:bg-cyan-300 transition-colors cursor-pointer select-none shadow-[0_0_20px_rgba(34,211,238,0.35)]' : 'px-5 py-3 rounded-full border border-ink/30 text-ink font-mono text-xs font-bold flex items-center gap-2 hover:bg-ink/5 transition-colors cursor-pointer select-none'}>
+                <motion.a key={d.label} href={d.href} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className={d.primary ? 'px-6 py-3 rounded-full pop-btn font-mono text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer select-none' : 'px-5 py-3 rounded-full border border-pop/50 text-ink font-mono text-xs font-bold flex items-center gap-2 hover:bg-pop hover:text-white transition-colors cursor-pointer select-none'}>
                   {d.primary && <Download size={15} />}<span>{d.label.toUpperCase()}</span>
                 </motion.a>
               ))}
               {project.github && (
-                <motion.a href={project.github} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-5 py-3 rounded-full border border-ink/30 text-ink font-mono text-xs font-bold flex items-center gap-2 hover:bg-ink/5 transition-colors cursor-pointer select-none">
+                <motion.a href={project.github} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-5 py-3 rounded-full border border-pop/50 text-ink font-mono text-xs font-bold flex items-center gap-2 hover:bg-pop hover:text-white transition-colors cursor-pointer select-none">
                   <FaGithub size={15} /><span>VIEW CODE</span>
                 </motion.a>
               )}
               {!project.downloads && project.live && (
-                <motion.a href={project.live} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-6 py-3 rounded-full bg-ink text-paper font-mono text-xs font-bold flex items-center gap-2 hover:bg-ink/80 transition-colors cursor-pointer select-none">
+                <motion.a href={project.live} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-6 py-3 rounded-full bg-popcyan text-ink font-mono text-xs font-extrabold flex items-center gap-2 hover:bg-pop hover:text-white transition-colors cursor-pointer select-none">
                   <span>LIVE DEMO</span><ArrowUpRight size={16} />
                 </motion.a>
               )}

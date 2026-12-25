@@ -60,7 +60,7 @@ export default function Navbar() {
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
           whileTap={{ scale: 0.92 }}
-          className="relative pointer-events-auto p-3 rounded-full bg-ink/90 backdrop-blur-md text-paper hover:scale-105 active:scale-95 transition-transform duration-200 shadow-md flex items-center justify-center cursor-pointer select-none"
+          className="relative pointer-events-auto p-3 rounded-full pop-btn hover:scale-105 active:scale-95 transition-transform duration-200 shadow-md flex items-center justify-center cursor-pointer select-none"
         >
           {isOpen ? <X size={20} /> : <Menu size={20} />}
           <Doodle name="star" className="absolute -top-2 -right-2 w-5 h-5 text-amber-400 -rotate-12" />
@@ -91,20 +91,20 @@ export default function Navbar() {
             >
               <DoodleScatter items={[
                 ['star', 'top-24 right-8 w-9 h-9 text-amber-300 -rotate-12 hidden sm:block'],
-                ['spiral', 'bottom-36 left-5 w-10 h-10 text-cyan-300/70 hidden md:block'],
-                ['heart', 'top-[46%] right-5 w-7 h-7 text-rose-400 rotate-6 hidden md:block'],
-                ['dots', 'bottom-24 right-[30%] w-12 h-12 text-cyan-300/40 hidden lg:block'],
+                ['spiral', 'bottom-36 left-5 w-10 h-10 text-popcyan-light/70 hidden md:block'],
+                ['heart', 'top-[46%] right-5 w-7 h-7 text-pop-light rotate-6 hidden md:block'],
+                ['dots', 'bottom-24 right-[30%] w-12 h-12 text-popcyan-light/40 hidden lg:block'],
               ]} />
               {/* Drawer Top Header */}
               <motion.div 
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="flex justify-between items-center pb-8 border-b border-paper/15 text-xs font-mono tracking-widest text-paper-soft"
+                className="flex justify-between items-center pb-8 border-b border-paper/15 text-xs font-mono tracking-widest pop-label-light"
               >
                 <span className="flex items-center gap-2">MENU <Doodle name="sparkles" className="w-6 h-6 text-amber-300" /></span>
                 <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-dot" />
+                  <span className="w-2 h-2 rounded-full bg-popcyan-light animate-pulse-dot" />
                   AVAILABLE FOR ROLES
                 </span>
               </motion.div>
@@ -140,13 +140,13 @@ export default function Navbar() {
                     }}
                     whileHover={{ x: 8 }}
                     transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-                    className="group flex items-baseline gap-6 py-2 border-b border-paper/10 text-3xl md:text-5xl font-extrabold tracking-tight hover:text-paper-soft transition-colors cursor-pointer select-none font-display"
+                    className="group flex items-baseline gap-6 py-2 border-b border-paper/10 text-3xl md:text-5xl font-extrabold tracking-tight hover:text-pop-light transition-colors cursor-pointer select-none font-display"
                   >
-                    <span className="font-mono text-xs md:text-sm font-normal text-paper-soft group-hover:text-paper transition-colors">
+                    <span className="font-mono text-xs md:text-sm font-normal text-popcyan-light group-hover:text-pop-light transition-colors">
                       {item.num}
                     </span>
                     <span>{item.label}</span>
-                    <Doodle name={['sun', 'smiley', 'cube', 'bolt', 'bulb', 'spiral', 'plane'][navLinks.indexOf(item) % 7]} className="hidden md:block w-7 h-7 text-cyan-300 -rotate-6 shrink-0" />
+                    <Doodle name={['sun', 'smiley', 'cube', 'bolt', 'bulb', 'spiral', 'plane'][navLinks.indexOf(item) % 7]} className="hidden md:block w-7 h-7 text-popcyan-light -rotate-6 shrink-0" />
                     <ArrowUpRight className="ml-auto opacity-0 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 ease-out" size={28} />
                   </motion.a>
                 ))}
@@ -169,7 +169,7 @@ export default function Navbar() {
 
                 <div className="flex flex-col gap-2">
                   <span className="font-mono text-[10px] uppercase tracking-widest text-paper/40">Direct Contact</span>
-                  <a href="mailto:aniruthreddy1@gmail.com" className="text-paper hover:underline font-mono text-sm">
+                  <a href="mailto:aniruthreddy1@gmail.com" className="text-popcyan-light hover:text-pop-light font-mono text-sm font-bold">
                     aniruthreddy1@gmail.com
                   </a>
                 </div>

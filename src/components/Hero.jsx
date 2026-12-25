@@ -46,18 +46,18 @@ export default function Hero() {
     <section id="top" aria-label="Hero Overview" className="relative min-h-screen bg-paper text-ink flex flex-col justify-between pt-28 md:pt-32 pb-12 px-6 md:px-12 grid-lines overflow-hidden">
       <DoodleScatter items={[
         ['sun', 'top-24 right-[16%] w-14 h-14 text-amber-500 opacity-80 hidden lg:block'],
-        ['star', 'top-36 left-[46%] w-8 h-8 text-rose-500 -rotate-12 hidden md:block'],
+        ['star', 'top-36 left-[46%] w-8 h-8 text-pop -rotate-12 hidden md:block'],
         ['sparkles', 'top-[34%] right-6 w-10 h-10 text-violet-500 hidden md:block'],
-        ['arrow', 'top-[46%] left-3 w-12 h-12 text-cyan-600 rotate-12 hidden lg:block'],
+        ['arrow', 'top-[46%] left-3 w-12 h-12 text-popcyan rotate-12 hidden lg:block'],
         ['spiral', 'bottom-32 left-5 w-11 h-11 text-violet-500 opacity-70 hidden md:block'],
-        ['heart', 'bottom-40 right-[42%] w-8 h-8 text-rose-500 rotate-6 hidden lg:block'],
-        ['cloud', 'top-28 left-[30%] w-14 h-14 text-cyan-600/60 hidden xl:block'],
+        ['heart', 'bottom-40 right-[42%] w-8 h-8 text-pop rotate-6 hidden lg:block'],
+        ['cloud', 'top-28 left-[30%] w-14 h-14 text-popcyan/60 hidden xl:block'],
         ['dots', 'bottom-28 right-8 w-14 h-14 text-amber-500 opacity-70 hidden md:block'],
         ['bolt', 'top-[58%] left-[52%] w-7 h-7 text-amber-500 rotate-12 hidden xl:block'],
       ]} />
       {/* Top Banner Tagline */}
       <div className="flex justify-between items-start pt-4 border-t border-ink/20 text-xs font-semibold tracking-wider text-ink-soft uppercase font-mono">
-        <span className="flex items-center gap-2">FULL-STACK DEVELOPER &amp; UI ARCHITECT <Doodle name="code" className="w-6 h-6 text-cyan-600 -rotate-6" /></span>
+        <span className="flex items-center gap-2">FULL-STACK DEVELOPER &amp; UI ARCHITECT <Doodle name="code" className="w-6 h-6 text-popcyan -rotate-6" /></span>
         <span className="hidden sm:flex items-center gap-2">STD / 24—26 <Doodle name="crown" className="w-6 h-6 text-amber-500 rotate-6" /></span>
       </div>
 
@@ -69,12 +69,12 @@ export default function Hero() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="hero-wordmark font-display font-extrabold select-none"
         >
-          <span className="inline-block">Aniruth</span> <span className="inline-block">Reddy</span>
+          <span className="inline-block">Aniruth</span> <span className="inline-block pop-text">Reddy</span>
         </motion.h1>
-        <p className="mt-3 font-mono text-xs md:text-sm tracking-widest text-ink-soft uppercase">
-          Builder of Dacovo — Every parcel, tracked. <Doodle name="package" className="inline-block align-middle w-6 h-6 text-cyan-600 -rotate-6" />
+        <p className="mt-3 font-mono text-xs md:text-sm tracking-widest uppercase pop-label">
+          Builder of Dacovo — Every parcel, tracked. <Doodle name="package" className="inline-block align-middle w-6 h-6 text-popcyan -rotate-6" />
         </p>
-        <Doodle name="squiggle" className="mt-2 w-40 h-7 text-cyan-600" />
+        <Doodle name="squiggle" className="mt-2 w-40 h-7 text-popcyan" />
 
         {/* Editorial Content Grid & Atmospheric Accent Card */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end mt-8 min-w-0">
@@ -89,8 +89,8 @@ export default function Hero() {
               I build products end to end — Dacovo for parcel tracking, real-time audio tools, and bespoke digital platforms with butter-smooth interactive design.
             </p>
             <div className="mt-4 flex items-center gap-4" aria-hidden="true">
-              <Doodle name="pencil" className="w-8 h-8 text-rose-500 -rotate-6" />
-              <Doodle name="rocket" className="w-8 h-8 text-cyan-600 rotate-6" />
+              <Doodle name="pencil" className="w-8 h-8 text-pop -rotate-6" />
+              <Doodle name="rocket" className="w-8 h-8 text-popcyan rotate-6" />
               <Doodle name="music" className="w-8 h-8 text-violet-500 -rotate-3" />
               <Doodle name="coffee" className="hidden sm:block w-8 h-8 text-amber-600 rotate-3" />
             </div>
@@ -104,12 +104,12 @@ export default function Hero() {
             className="md:col-span-5 min-w-0 flex flex-col md:items-end"
           >
             <TiltCard className="w-full max-w-xs min-w-0 cursor-pointer">
-              <div className="relative group overflow-hidden rounded-lg border border-ink/15 p-2 bg-paper/60 backdrop-blur-sm shadow-sm hover:shadow-lg transition-shadow duration-500">
+              <div className="relative group overflow-hidden rounded-lg border-2 border-pop/50 p-2 bg-paper/60 shadow-[6px_6px_0_rgba(0,217,255,0.55)] backdrop-blur-sm shadow-sm hover:shadow-lg transition-shadow duration-500">
                 <div className="relative aspect-[8/3] w-full overflow-hidden rounded bg-black">
                   <img src="/dacovo-banner.svg" alt="Dacovo — Every parcel, tracked. banner" width="1600" height="600" className="block w-full h-full max-w-full object-contain object-center" />
                 </div>
                 <div className="flex justify-between items-center mt-2 px-1 text-[11px] font-mono text-ink-soft">
-                  <a href="https://github.com/aniruthramidi/XkargO/releases/tag/v1.1.0" target="_blank" rel="noreferrer" className="font-bold text-ink hover:opacity-70">DACOVO · DOWNLOAD ↓</a>
+                  <a href="https://github.com/aniruthramidi/XkargO/releases/tag/v1.1.0" target="_blank" rel="noreferrer" className="font-bold text-pop hover:text-popcyan transition-colors">DACOVO · DOWNLOAD ↓</a>
                   <span className="font-bold text-ink">©2026</span>
                 </div>
               </div>
@@ -121,7 +121,7 @@ export default function Hero() {
       {/* Hero Bottom Bar */}
       <div className="flex justify-between items-center pt-6 border-t border-ink/20 text-xs font-mono">
         <div className="flex items-center gap-4 text-ink-soft">
-          <span className="font-bold text-ink">01 / 07</span>
+          <span className="font-bold text-pop">01 / 07</span>
           <span className="hidden sm:flex items-center gap-2">FULL-STACK &amp; UI SYSTEMS <Doodle name="check" className="w-5 h-5 text-emerald-600" /></span>
         </div>
         
@@ -135,7 +135,7 @@ export default function Hero() {
               document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' });
             }
           }}
-          className="flex items-center gap-2 font-semibold hover:opacity-75 transition-opacity cursor-pointer group"
+          className="flex items-center gap-2 font-bold text-pop hover:text-popcyan transition-colors cursor-pointer group"
         >
           <span>EXPLORE PROFILE &amp; WORK</span>
           <motion.div

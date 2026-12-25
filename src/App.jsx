@@ -65,7 +65,7 @@ export default function App() {
   }
 
   return (
-    <div className="relative bg-paper text-ink selection:bg-ink selection:text-paper font-sans">
+    <div className="relative bg-paper text-ink selection:bg-pop selection:text-white font-sans">
       {/* Accessibility Skip Link */}
       <SkipToContent />
 
