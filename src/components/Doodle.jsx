@@ -237,7 +237,14 @@ export function DoodleScatter({ items = [] }) {
   return (
     <div aria-hidden="true" className="doodle-scatter pointer-events-none absolute inset-0 z-0 overflow-hidden">
       {items.map(([name, className], i) => (
-        <Doodle key={`${name}-${i}`} name={name} className={`absolute ${i % 3 === 0 ? 'doodle-wiggle' : ''} ${className}`} />
+        <Doodle
+          key={`${name}-${i}`}
+          name={name}
+          className={`absolute ${i % 3 === 0 ? 'doodle-wiggle' : ''} ${
+            // ~1 in 4 doodles gets a solid red accent; cobalt/cyan stays main
+            i % 4 === 3 ? className.replace(/text-pop\S*/g, 'text-[#ff2e2e]') : className
+          }`}
+        />
       ))}
     </div>
   );
@@ -250,7 +257,7 @@ export function DoodleDivider({ className = '', dark = false }) {
     <div aria-hidden="true" className={`pointer-events-none flex items-center justify-center gap-3 sm:gap-5 ${className}`}>
       <Doodle name="squiggle" className={`w-20 sm:w-32 h-6 ${base} opacity-70`} />
       <Doodle name="star" className="w-6 h-6 text-pop -rotate-12" />
-      <Doodle name="heart" className="w-6 h-6 text-pop rotate-6" />
+      <Doodle name="heart" className="w-6 h-6 text-[#ff2e2e] rotate-6" />
       <Doodle name="sparkles" className="hidden sm:block w-7 h-7 text-pop" />
       <Doodle name="squiggle" className={`w-20 sm:w-32 h-6 ${base} opacity-70 -scale-x-100`} />
     </div>

@@ -50,6 +50,11 @@ function CubeCharacter({ icon }) {
         <circle cx="38" cy="60" r="2.6" fill="currentColor" stroke="none" />
         <circle cx="62" cy="60" r="2.6" fill="currentColor" stroke="none" />
         <path d="M41 70 C46 75 54 75 59 70" />
+        {/* red accent detail: cheeks + tiny heart */}
+        <g stroke="#ff2e2e">
+          <path d="M27 66 l6 2 M27 71 l6 1 M67 68 l6 -2 M67 72 l6 -1" opacity=".85" />
+          <path d="M50 84 c-4 -3 -5 -6 -3 -8 c1.4 -1.4 3 -0.6 3 1 c0 -1.6 1.6 -2.4 3 -1 c2 2 1 5 -3 8 Z" fill="#ff2e2e" stroke="none" />
+        </g>
         {/* feet */}
         <path d="M32 92 l-4 6 M68 92 l4 6" opacity=".8" />
       </svg>
@@ -160,9 +165,11 @@ export default function GlideGuide() {
             className={`absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-all duration-300 ${
               i === active
                 ? 'h-3.5 w-3.5 border-pop bg-pop'
-                : i < active
-                  ? 'h-2.5 w-2.5 border-pop bg-pop/50'
-                  : 'h-2.5 w-2.5 border-pop/50 bg-paper'
+                : i % 4 === 3
+                  ? `h-2.5 w-2.5 border-[#ff2e2e] ${i < active ? 'bg-[#ff2e2e]/70' : 'bg-paper'}`
+                  : i < active
+                    ? 'h-2.5 w-2.5 border-pop bg-pop/50'
+                    : 'h-2.5 w-2.5 border-pop/50 bg-paper'
             }`}
             style={{ top: `${(d * 100).toFixed(2)}%` }}
           />
