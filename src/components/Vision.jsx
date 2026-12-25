@@ -1,12 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import Doodle from './Doodle';
 
 export default function Vision() {
   return (
     <section id="vision" aria-label="Vision" className="relative bg-paper text-ink py-24 overflow-hidden border-y border-ink/20">
       {/* Top Header */}
       <div className="px-6 md:px-12 flex justify-between items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest text-ink-soft uppercase">
-        <span>IDEOLOGY / VISION</span>
+        <span className="flex items-center gap-2">IDEOLOGY / VISION <Doodle name="bulb" className="w-6 h-6 text-cyan-600" /></span>
         <span>05 / 07</span>
       </div>
 

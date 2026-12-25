@@ -66,6 +66,21 @@ const scenes = {
       <circle cx="620" cy="110" r="150" fill="#a5f3fc" opacity=".22" /><circle cx="150" cy="430" r="190" fill="#fef08a" opacity=".18" />
       <path d="M0 390 C180 300 280 450 460 340 S680 220 800 280" fill="none" stroke="#ecfeff" strokeWidth="4" opacity=".65" />
       <path d="M0 440 C200 350 330 490 520 380 S700 290 800 340" fill="none" stroke="#ecfeff" strokeWidth="3" opacity=".4" />
+      <g fill="none" stroke="#fef9c3" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="688" cy="96" r="34" /><circle cx="688" cy="96" r="41" opacity=".4" />
+        <path d="M688 30v-16M688 162v16M622 96h-16M754 96h16M642 50l-12-12M734 142l12 12M734 50l12-12M642 142l-12 12" />
+      </g>
+      <g fill="none" stroke="#ecfeff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" opacity=".85">
+        <path d="M96 84 l7 20 21 1 -17 13 6 21 -17-12 -17 12 6-21 -17-13 21-1 Z" />
+        <path d="M210 150 l5 14 15 1 -12 9 4 15 -12-9 -12 9 4-15 -12-9 15-1 Z" opacity=".7" />
+        <path d="M520 70 c14-10 26 4 40-4 c12-7 22 2 34-3" opacity=".7" />
+        <path d="M60 470 C180 410 300 480 430 420 S640 330 750 360" strokeDasharray="3 16" strokeWidth="6" opacity=".8" />
+      </g>
+      <g transform="translate(596 300)" fill="none" stroke="#a5f3fc" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M60 4 L116 34 L113 96 L60 126 L8 94 L10 32 Z" />
+        <path d="M10 32 L60 60 L116 34 M60 60 L60 126" />
+        <path d="M34 18 L88 46 M34 46 L88 18" opacity=".55" />
+      </g>
     </>
   ),
 };

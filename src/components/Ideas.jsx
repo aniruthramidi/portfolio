@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Doodle from './Doodle';
 
 export default function Ideas() {
   const [activeTab, setActiveTab] = useState(0);
@@ -31,7 +32,7 @@ export default function Ideas() {
     <section id="ideas" aria-label="Ideas" className="relative bg-ink text-paper py-28 px-6 md:px-12 grid-lines-dark">
       {/* Top Header */}
       <div className="flex justify-between items-start pb-8 border-b border-paper/15 text-xs font-mono tracking-widest text-paper-soft uppercase">
-        <span>IDEAS &amp; PRINCIPLES</span>
+        <span className="flex items-center gap-2">IDEAS &amp; PRINCIPLES <Doodle name="spiral" className="w-6 h-6 text-cyan-300" /></span>
         <span className="tabular-nums font-bold text-paper">0{activeTab + 1} / 04</span>
       </div>
 

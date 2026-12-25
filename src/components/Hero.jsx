@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
+import Doodle from './Doodle';
 
 function TiltCard({ children, className = '' }) {
   const x = useMotionValue(0);
@@ -45,7 +46,7 @@ export default function Hero() {
     <section id="top" aria-label="Hero Overview" className="relative min-h-screen bg-paper text-ink flex flex-col justify-between pt-28 md:pt-32 pb-12 px-6 md:px-12 grid-lines overflow-hidden">
       {/* Top Banner Tagline */}
       <div className="flex justify-between items-start pt-4 border-t border-ink/20 text-xs font-semibold tracking-wider text-ink-soft uppercase font-mono">
-        <span>FULL-STACK DEVELOPER &amp; UI ARCHITECT</span>
+        <span className="flex items-center gap-2">FULL-STACK DEVELOPER &amp; UI ARCHITECT <Doodle name="code" className="w-6 h-6 text-cyan-600 -rotate-6" /></span>
         <span className="hidden sm:inline">STD / 24—26</span>
       </div>
 
@@ -62,6 +63,7 @@ export default function Hero() {
         <p className="mt-3 font-mono text-xs md:text-sm tracking-widest text-ink-soft uppercase">
           Builder of Dacovo — Every parcel, tracked.
         </p>
+        <Doodle name="squiggle" className="mt-2 w-40 h-7 text-cyan-600" />
 
         {/* Editorial Content Grid & Atmospheric Accent Card */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end mt-8 min-w-0">

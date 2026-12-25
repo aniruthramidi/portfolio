@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Download } from 'lucide-react';
 import ProjectModal from './ProjectModal';
 import Illustration from './Illustration';
+import Doodle from './Doodle';
 import { projects } from '../data/projects';
 
 const showcaseProjects = projects.filter((p) => p.tier !== 'mini');
@@ -37,7 +38,7 @@ export default function Work() {
   return (
     <section id="work" aria-label="Selected Work" className="relative bg-paper text-ink py-24 px-4 sm:px-6 md:px-12 grid-lines overflow-x-clip max-w-full">
       <div className="flex flex-wrap justify-between gap-2 items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest text-ink-soft uppercase">
-        <span>{tab === 'showcase' ? 'PROJECT SHOWCASE' : 'MINI PROJECTS'}</span>
+        <span className="flex items-center gap-2">{tab === 'showcase' ? 'PROJECT SHOWCASE' : 'MINI PROJECTS'} <Doodle name="cube" className="w-6 h-6 text-cyan-600 -rotate-6" /></span>
         <span>03 / 07</span>
       </div>
 

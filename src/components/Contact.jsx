@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Copy, Check, ArrowUpRight } from 'lucide-react';
+import Doodle from './Doodle';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -36,7 +37,7 @@ export default function Contact() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="text-2xl md:text-5xl font-medium tracking-tight text-ink max-w-3xl leading-snug"
         >
-          Let's build something remarkable together
+          Let's build something remarkable together <Doodle name="plane" className="inline-block align-middle w-10 h-10 md:w-14 md:h-14 text-cyan-600 -rotate-6" />
         </motion.p>
 
         {/* Email Copy Box with Tactile Spring Feedback */}

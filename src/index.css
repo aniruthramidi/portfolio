@@ -191,7 +191,9 @@ body {
 }
 
 .section-wordmark {
-  font-size: clamp(2.4rem, 7vw, 6.5rem);
+  font-size: clamp(2rem, 6.2vw, 5.5rem);
+  max-width: 100%;
+  overflow-wrap: break-word;
   font-weight: 800;
   line-height: 0.88;
   letter-spacing: -0.03em;

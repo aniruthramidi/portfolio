@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import Doodle from './Doodle';
 
 export default function Studio() {
   return (
@@ -21,7 +22,7 @@ export default function Studio() {
             style={{ willChange: 'transform' }}
             className="section-wordmark font-display font-bold text-paper gpu-accelerated"
           >
-            Profile
+            Profile <Doodle name="star" className="inline-block align-baseline w-8 h-8 md:w-12 md:h-12 text-cyan-300 rotate-12" />
           </motion.h2>
           <motion.span 
             initial={{ opacity: 0, x: 20 }}

@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motio
 import { ArrowUpRight } from 'lucide-react';
 import { services } from '../data/services';
 import Illustration from './Illustration';
+import Doodle from './Doodle';
 
 export default function Services() {
   const [activeImage, setActiveImage] = useState(null);
@@ -37,6 +38,7 @@ export default function Services() {
         <h2 className="section-wordmark font-display font-extrabold text-ink">
           CAPABILITIES
         </h2>
+        <Doodle name="squiggle" className="mt-2 w-44 h-7 text-cyan-600" />
         <div className="flex items-center gap-4 text-base md:text-xl font-medium text-ink-soft mt-2">
           <span>we architect systems</span>
           <span className="w-12 h-[1px] bg-ink/30" />

@@ -1,68 +1,76 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Illustration from './Illustration';
+import Doodle from './Doodle';
+
+const columns = [
+  { num: '01 / CRAFT', doodle: 'pencil', text: 'Code as an intentional craft — every line written on purpose, nothing copy-pasted into place.' },
+  { num: '02 / SYSTEMS', doodle: 'cube', text: 'Modular architecture with reasoning — small pieces, clear boundaries, easy to change.' },
+  { num: '03 / INTERACTION', doodle: 'heart', text: 'Delight in every micro-motion — the small details are what people actually feel.' },
+];
 
 export default function Meaning() {
   return (
-    <section id="meaning" aria-label="The Philosophy" className="relative min-h-screen bg-paper text-ink overflow-hidden py-24 flex flex-col justify-between px-6 md:px-12 grid-lines">
-      {/* Top Header */}
-      <div className="flex justify-between items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest text-ink-soft uppercase">
-        <span>THE PHILOSOPHY</span>
+    <section id="meaning" aria-label="The Philosophy" className="relative bg-paper text-ink overflow-x-clip py-20 md:py-24 flex flex-col justify-between px-4 sm:px-6 md:px-12 grid-lines">
+      <div className="flex flex-wrap justify-between gap-2 items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest text-ink-soft uppercase">
+        <span className="flex items-center gap-2">THE PHILOSOPHY <Doodle name="star" className="w-5 h-5 text-cyan-600 -rotate-12" /></span>
         <span>05 / 07</span>
       </div>
 
-      {/* Main Image Frame Container with Butter-Smooth Ambient Motion */}
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.96 }}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.98 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        style={{ willChange: 'transform' }}
-        className="relative my-auto w-full max-w-6xl mx-auto h-[65vh] rounded-2xl overflow-hidden border border-ink/20 shadow-2xl group gpu-accelerated select-none"
+        className="relative my-10 md:my-auto w-full max-w-6xl mx-auto rounded-2xl overflow-hidden border border-ink/20 shadow-2xl group select-none"
       >
-        <Illustration name="philosophy" title="Philosophy illustration" className="w-full h-full group-hover:scale-105 transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] gpu-accelerated" />
-        <div className="absolute inset-0 bg-ink/45 mix-blend-multiply transition-opacity duration-700 group-hover:opacity-35" />
+        {/* Hand-drawn backdrop fills the frame; content flows above it so
+            nothing is cropped or overlapped at any width. */}
+        <div className="absolute inset-0" aria-hidden="true">
+          <Illustration name="philosophy" title="" className="w-full h-full" />
+          <div className="absolute inset-0 bg-ink/45" />
+        </div>
 
-        {/* Overlay Giant Heading */}
-        <div className="absolute inset-0 p-8 md:p-16 flex flex-col justify-between text-paper">
-          <motion.h2 
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            style={{ willChange: 'transform, opacity' }}
-            className="text-4xl sm:text-7xl md:text-9xl font-extrabold font-display tracking-tight"
-          >
-            THE PHILOSOPHY
-          </motion.h2>
+        <div className="relative p-5 sm:p-8 md:p-12 lg:p-16 flex flex-col gap-10 md:gap-16 text-paper min-w-0">
+          <div className="min-w-0">
+            <motion.h2
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              className="font-extrabold font-display tracking-tight max-w-full break-words"
+              style={{ fontSize: 'clamp(1.9rem, 7.2vw, 5.75rem)', lineHeight: 0.98 }}
+            >
+              THE PHILOSOPHY
+            </motion.h2>
+            <Doodle name="squiggle" className="mt-3 w-36 sm:w-48 h-7 text-cyan-300" />
+            <p className="mt-4 max-w-xl text-sm sm:text-base md:text-lg font-medium leading-relaxed text-paper/90">
+              How I think about building software — sketched out, then engineered properly.
+            </p>
+          </div>
 
-          {/* Floating Editorial Quotes with Staggered Entrance */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs md:text-sm text-paper-soft border-t border-paper/20 pt-6">
-            {[
-              { num: '01 / CRAFT', text: 'code as an intentional craft' },
-              { num: '02 / SYSTEMS', text: 'modular architecture with reasoning' },
-              { num: '03 / INTERACTION', text: 'delight in every micro-motion' }
-            ].map((col, i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 border-t border-paper/25 pt-6 min-w-0">
+            {columns.map((col, i) => (
               <motion.div
                 key={col.num}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.2 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -4 }}
-                className="transition-colors hover:text-paper cursor-default"
+                transition={{ duration: 0.6, delay: 0.15 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -4, rotate: i === 1 ? 0.6 : -0.6 }}
+                className="min-w-0 rounded-xl bg-ink/40 backdrop-blur-sm border border-paper/15 p-4 md:p-5"
               >
-                <span className="text-paper font-bold block mb-1">{col.num}</span>
-                <p>{col.text}</p>
+                <Doodle name={col.doodle} className="w-9 h-9 md:w-11 md:h-11 text-cyan-300 mb-3" />
+                <span className="font-mono text-xs md:text-sm font-bold tracking-widest text-paper block mb-2">{col.num}</span>
+                <p className="text-sm md:text-base leading-relaxed text-paper/90 break-words">{col.text}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </motion.div>
 
-      {/* Bottom Bar */}
-      <div className="pt-8 border-t border-ink/20 flex justify-between items-center text-xs font-mono text-ink-soft">
-        <span>PHILOSOPHY</span>
+      <div className="pt-8 border-t border-ink/20 flex flex-wrap justify-between gap-2 items-center text-xs font-mono text-ink-soft">
+        <span className="flex items-center gap-2">PHILOSOPHY <Doodle name="arrow" className="w-6 h-6 text-cyan-600 rotate-45" /></span>
         <span>©2026</span>
       </div>
     </section>
