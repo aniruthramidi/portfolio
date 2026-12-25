@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Dacovo — Every parcel tracked">
+<title>Dacovo — Every parcel tracked</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#03131c"/><stop offset="0.55" stop-color="#050505"/><stop offset="1" stop-color="#062a36"/></linearGradient>
+<linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<g stroke="#164e63" stroke-width="1" opacity="0.35">
+<path d="M0 120H1280M0 240H1280M0 360H1280M0 480H1280M0 600H1280M160 0V720M320 0V720M480 0V720M640 0V720M800 0V720M960 0V720M1120 0V720"/>
+</g>
+<path d="M120 590 C 340 470, 470 560, 650 400 S 980 210, 1140 150" fill="none" stroke="#22d3ee" stroke-width="7" stroke-dasharray="18 16" stroke-linecap="round" filter="url(#glow)"/>
+<circle cx="120" cy="590" r="16" fill="#22d3ee"/>
+<g transform="translate(1140 150)"><path d="M0 0 L0 -72 L58 -52 L0 -32" fill="#22d3ee"/><circle r="13" fill="#fff"/></g>
+<g filter="url(#glow)">
+<path d="M640 150 L830 260 V470 L640 580 L450 470 V260 Z" fill="#0e7490"/>
+<path d="M640 150 L830 260 L640 370 L450 260 Z" fill="url(#cubeTop)"/>
+<path d="M640 370 V580 L450 470 V260 Z" fill="#155e75"/>
+<path d="M640 370 V580 L830 470 V260 Z" fill="#0891b2"/>
+<path d="M545 205 L735 315 M735 205 L545 315" stroke="#ecfeff" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+</g>
+<text x="90" y="150" font-family="Arial, Helvetica, sans-serif" font-size="92" font-weight="900" letter-spacing="2" fill="#ffffff">DACOVO</text>
+<text x="94" y="205" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="600" fill="#a5f3fc">Every parcel, tracked.</text>
+<g font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">
+<rect x="90" y="610" width="250" height="52" rx="26" fill="#22d3ee"/><text x="215" y="645" text-anchor="middle" fill="#000">OUT FOR DELIVERY</text>
+<rect x="940" y="610" width="250" height="52" rx="26" fill="none" stroke="#22d3ee" stroke-width="2"/><text x="1065" y="645" text-anchor="middle" fill="#a5f3fc">LIVE TRACKING</text>
+</g>
+</svg>

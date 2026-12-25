@@ -60,7 +60,7 @@ export default function Hero() {
           Aniruth Reddy
         </motion.h1>
         <p className="mt-3 font-mono text-xs md:text-sm tracking-widest text-ink-soft uppercase">
-          Builder of Xkargo — Every parcel, tracked.
+          Builder of Dacovo — Every parcel, tracked.
         </p>
 
         {/* Editorial Content Grid & Atmospheric Accent Card */}
@@ -73,7 +73,7 @@ export default function Hero() {
             className="md:col-span-7"
           >
             <p className="text-lg md:text-2xl font-medium leading-tight text-ink-soft max-w-2xl">
-              I build products end to end — Xkargo for parcel tracking, real-time audio tools, and bespoke digital platforms with butter-smooth interactive design.
+              I build products end to end — Dacovo for parcel tracking, real-time audio tools, and bespoke digital platforms with butter-smooth interactive design.
             </p>
           </motion.div>
 
@@ -87,10 +87,10 @@ export default function Hero() {
             <TiltCard className="w-full max-w-xs cursor-pointer">
               <div className="relative group overflow-hidden rounded-lg border border-ink/15 p-2 bg-paper/60 backdrop-blur-sm shadow-sm hover:shadow-lg transition-shadow duration-500">
                 <div className="relative aspect-video w-full overflow-hidden rounded bg-black">
-                  <img src="/xkargo-thumbnail.svg" alt="Xkargo — Every parcel tracked thumbnail" width="1280" height="720" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" />
+                  <img src="/dacovo-thumbnail.svg" alt="Dacovo — Every parcel tracked thumbnail" width="1280" height="720" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" />
                 </div>
                 <div className="flex justify-between items-center mt-2 px-1 text-[11px] font-mono text-ink-soft">
-                  <span>XKARGO</span>
+                  <span>DACOVO</span>
                   <span className="font-bold text-ink">©2026</span>
                 </div>
               </div>

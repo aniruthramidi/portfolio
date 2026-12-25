@@ -14,8 +14,8 @@ export default function Contact() {
 
   const socials = [
     { name: 'Git / Hub', href: 'https://github.com/aniruthramidi' },
-    { name: 'Xkargo / PWA', href: 'https://trackly-pwa.vercel.app' },
-    { name: 'Xkargo / Download', href: 'https://github.com/aniruthramidi/XkargO/releases/tag/v1.1.0' },
+    { name: 'Dacovo / PWA', href: 'https://trackly-pwa.vercel.app' },
+    { name: 'Dacovo / Download', href: 'https://github.com/aniruthramidi/XkargO/releases/tag/v1.1.0' },
     { name: 'Mail / Direct', href: 'mailto:aniruth.ramidi@gmail.com' },
   ];
 
@@ -116,7 +116,7 @@ export default function Contact() {
       {/* Footer */}
       <div className="pt-8 border-t border-ink/20 flex flex-wrap justify-between items-center gap-3 text-xs font-mono text-ink-soft">
         <span>© 2026 Aniruth Reddy</span>
-        <span>Xkargo — Every parcel, tracked.</span>
+        <span>Dacovo — Every parcel, tracked.</span>
       </div>
     </section>
   );
