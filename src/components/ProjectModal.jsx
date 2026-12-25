@@ -14,7 +14,7 @@ export default function ProjectModal({ project, onClose }) {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed inset-0 z-50 bg-ink/75 backdrop-blur-md flex justify-end overflow-y-auto"
+        className="fixed inset-0 z-50 bg-ink/75 backdrop-blur-md flex justify-end overflow-y-auto overflow-x-hidden"
         onClick={onClose}
       >
         <motion.div
@@ -23,7 +23,7 @@ export default function ProjectModal({ project, onClose }) {
           exit={{ x: '100%' }}
           transition={{ type: 'spring', damping: 30, stiffness: 280 }}
           style={{ willChange: 'transform' }}
-          className="w-full max-w-3xl min-h-full bg-paper text-ink p-8 md:p-14 flex flex-col justify-between overflow-y-auto gpu-accelerated shadow-2xl"
+          className="w-full max-w-3xl min-w-0 min-h-full bg-paper text-ink p-5 sm:p-8 md:p-14 flex flex-col justify-between overflow-y-auto gpu-accelerated shadow-2xl"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
@@ -51,10 +51,10 @@ export default function ProjectModal({ project, onClose }) {
               className="mt-8 mb-6"
             >
               <span className="font-mono text-sm font-semibold text-ink-soft">{project.code} — {project.year}</span>
-              <h2 className="text-4xl md:text-6xl font-extrabold font-display tracking-tight text-ink mt-2">
+              <h2 className="text-4xl md:text-6xl font-extrabold font-display tracking-tight break-words text-ink mt-2">
                 {project.title}
               </h2>
-              <p className="text-base md:text-lg font-medium text-ink-soft mt-3">
+              <p className="text-base md:text-lg font-medium text-ink-soft mt-3 break-words">
                 {project.category}
               </p>
             </motion.div>
@@ -64,10 +64,10 @@ export default function ProjectModal({ project, onClose }) {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.22, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full h-64 md:h-96 rounded-lg overflow-hidden border border-ink/15 shadow-md my-8 group bg-black"
+              className="relative w-full max-w-full aspect-[8/3] rounded-lg overflow-hidden border border-ink/15 shadow-md my-8 group bg-black"
             >
               {(project.banner || project.thumbnail) ? (
-                <img src={project.banner || project.thumbnail} alt={`${project.title} banner`} width="1600" height="600" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out gpu-accelerated" />
+                <img src={project.banner || project.thumbnail} alt={`${project.title} banner`} width="1600" height="600" className="block w-full h-full max-w-full object-contain object-center" />
               ) : (
                 <Illustration name={project.illustration} title={`${project.title} illustration`} className="w-full h-full group-hover:scale-105 transition-transform duration-700 ease-out gpu-accelerated" />
               )}
@@ -87,7 +87,7 @@ export default function ProjectModal({ project, onClose }) {
             </motion.div>
 
             {/* Specs Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 py-8 border-b border-ink/15 text-xs font-mono">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 min-w-0 [&>*]:min-w-0 [&_span]:break-words py-8 border-b border-ink/15 text-xs font-mono">
               <div>
                 <span className="text-ink-soft block mb-1">DOMAIN</span>
                 <span className="font-bold text-ink text-sm">{project.client}</span>
@@ -125,7 +125,7 @@ export default function ProjectModal({ project, onClose }) {
           {/* Footer Actions */}
           <div className="pt-8 border-t border-ink/15 flex flex-wrap justify-between items-center gap-4">
             <span className="font-mono text-xs text-ink-soft">© 2026 Aniruth Reddy</span>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3 max-w-full min-w-0">
               {project.downloads?.map((d) => (
                 <motion.a key={d.label} href={d.href} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className={d.primary ? 'px-6 py-3 rounded-full bg-cyan-400 text-black font-mono text-xs font-extrabold flex items-center gap-2 hover:bg-cyan-300 transition-colors cursor-pointer select-none shadow-[0_0_20px_rgba(34,211,238,0.35)]' : 'px-5 py-3 rounded-full border border-ink/30 text-ink font-mono text-xs font-bold flex items-center gap-2 hover:bg-ink/5 transition-colors cursor-pointer select-none'}>
                   {d.primary && <Download size={15} />}<span>{d.label.toUpperCase()}</span>

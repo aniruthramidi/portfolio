@@ -64,13 +64,13 @@ export default function Hero() {
         </p>
 
         {/* Editorial Content Grid & Atmospheric Accent Card */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end mt-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end mt-8 min-w-0">
           {/* Main Description */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 0.6 }}
-            className="md:col-span-7"
+            className="md:col-span-7 min-w-0"
           >
             <p className="text-lg md:text-2xl font-medium leading-tight text-ink-soft max-w-2xl">
               I build products end to end — Dacovo for parcel tracking, real-time audio tools, and bespoke digital platforms with butter-smooth interactive design.
@@ -82,12 +82,12 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.9, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-5 flex flex-col md:items-end"
+            className="md:col-span-5 min-w-0 flex flex-col md:items-end"
           >
-            <TiltCard className="w-full max-w-xs cursor-pointer">
+            <TiltCard className="w-full max-w-xs min-w-0 cursor-pointer">
               <div className="relative group overflow-hidden rounded-lg border border-ink/15 p-2 bg-paper/60 backdrop-blur-sm shadow-sm hover:shadow-lg transition-shadow duration-500">
                 <div className="relative aspect-[8/3] w-full overflow-hidden rounded bg-black">
-                  <img src="/dacovo-banner.svg" alt="Dacovo — Every parcel, tracked. banner" width="1600" height="600" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" />
+                  <img src="/dacovo-banner.svg" alt="Dacovo — Every parcel, tracked. banner" width="1600" height="600" className="block w-full h-full max-w-full object-contain object-center" />
                 </div>
                 <div className="flex justify-between items-center mt-2 px-1 text-[11px] font-mono text-ink-soft">
                   <a href="https://github.com/aniruthramidi/XkargO/releases/tag/v1.1.0" target="_blank" rel="noreferrer" className="font-bold text-ink hover:opacity-70">DACOVO · DOWNLOAD ↓</a>

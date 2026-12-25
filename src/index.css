@@ -103,8 +103,16 @@
   --sh-l: 0 24px 64px rgba(0 0 0 / 0.1);
 }
 
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+img, svg, video { max-width: 100%; }
+
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--paper);
   color: var(--ink);
   min-height: 100vh;
