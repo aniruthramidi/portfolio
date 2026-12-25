@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Illustration from './Illustration';
-import Doodle from './Doodle';
+import Doodle, { DoodleScatter, DoodleDivider } from './Doodle';
 
 const columns = [
   { num: '01 / CRAFT', doodle: 'pencil', text: 'Code as an intentional craft — every line written on purpose, nothing copy-pasted into place.' },
@@ -12,7 +12,14 @@ const columns = [
 export default function Meaning() {
   return (
     <section id="meaning" aria-label="The Philosophy" className="relative bg-paper text-ink overflow-x-clip py-20 md:py-24 flex flex-col justify-between px-4 sm:px-6 md:px-12 grid-lines">
-      <div className="flex flex-wrap justify-between gap-2 items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest text-ink-soft uppercase">
+      <DoodleScatter items={[
+        ['sun', 'top-20 right-6 w-12 h-12 text-amber-500 hidden md:block'],
+        ['flower', 'bottom-24 left-5 w-11 h-11 text-rose-500 hidden md:block'],
+        ['moon', 'bottom-16 right-8 w-10 h-10 text-violet-500 hidden lg:block'],
+        ['sparkles', 'top-[45%] left-3 w-9 h-9 text-cyan-600 hidden lg:block'],
+        ['dots', 'top-32 left-[30%] w-12 h-12 text-rose-400/70 hidden xl:block'],
+      ]} />
+      <div className="relative flex flex-wrap justify-between gap-2 items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest text-ink-soft uppercase">
         <span className="flex items-center gap-2">THE PHILOSOPHY <Doodle name="star" className="w-5 h-5 text-cyan-600 -rotate-12" /></span>
         <span>05 / 07</span>
       </div>
@@ -31,6 +38,9 @@ export default function Meaning() {
           <div className="absolute inset-0 bg-ink/45" />
         </div>
 
+        <Doodle name="sun" className="absolute top-4 right-4 w-10 h-10 md:w-14 md:h-14 text-amber-300 opacity-90 hidden sm:block" />
+        <Doodle name="spiral" className="absolute bottom-4 left-4 w-9 h-9 text-cyan-300 opacity-80 hidden md:block" />
+        <Doodle name="heart" className="absolute top-[42%] right-5 w-8 h-8 text-rose-300 rotate-6 hidden lg:block" />
         <div className="relative p-5 sm:p-8 md:p-12 lg:p-16 flex flex-col gap-10 md:gap-16 text-paper min-w-0">
           <div className="min-w-0">
             <motion.h2
@@ -41,7 +51,7 @@ export default function Meaning() {
               className="font-extrabold font-display tracking-tight max-w-full break-words"
               style={{ fontSize: 'clamp(1.9rem, 7.2vw, 5.75rem)', lineHeight: 0.98 }}
             >
-              THE PHILOSOPHY
+              THE PHILOSOPHY <Doodle name="bulb" className="inline-block align-baseline w-8 h-8 sm:w-11 sm:h-11 text-amber-300 -rotate-6" />
             </motion.h2>
             <Doodle name="squiggle" className="mt-3 w-36 sm:w-48 h-7 text-cyan-300" />
             <p className="mt-4 max-w-xl text-sm sm:text-base md:text-lg font-medium leading-relaxed text-paper/90">
@@ -71,8 +81,9 @@ export default function Meaning() {
 
       <div className="pt-8 border-t border-ink/20 flex flex-wrap justify-between gap-2 items-center text-xs font-mono text-ink-soft">
         <span className="flex items-center gap-2">PHILOSOPHY <Doodle name="arrow" className="w-6 h-6 text-cyan-600 rotate-45" /></span>
-        <span>©2026</span>
+        <span className="flex items-center gap-2"><Doodle name="check" className="w-5 h-5 text-emerald-600" /> ©2026</span>
       </div>
+      <DoodleDivider className="mt-10" />
     </section>
   );
 }

@@ -1,13 +1,22 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import Doodle from './Doodle';
+import Doodle, { DoodleScatter, DoodleDivider } from './Doodle';
 
 export default function Studio() {
   return (
     <section id="about" aria-label="About and Manifesto" className="relative bg-ink text-paper py-28 px-6 md:px-12 grid-lines-dark overflow-hidden">
+      <DoodleScatter items={[
+        ['moon', 'top-24 right-8 w-12 h-12 text-amber-300 opacity-80 hidden md:block'],
+        ['sparkles', 'top-40 left-[38%] w-9 h-9 text-cyan-300 hidden lg:block'],
+        ['flower', 'bottom-24 left-6 w-12 h-12 text-rose-400 opacity-80 hidden md:block'],
+        ['music', 'top-[46%] right-5 w-10 h-10 text-violet-400 -rotate-6 hidden lg:block'],
+        ['star', 'bottom-40 right-[30%] w-7 h-7 text-amber-300 rotate-12 hidden xl:block'],
+        ['wave', 'bottom-10 right-10 w-24 h-10 text-cyan-300/60 hidden md:block'],
+        ['dots', 'top-[62%] left-4 w-12 h-12 text-cyan-300/60 hidden lg:block'],
+      ]} />
       {/* Section Header */}
       <div className="flex justify-between items-start pb-8 border-b border-paper/15 text-xs font-mono tracking-widest text-paper-soft uppercase">
-        <span>ABOUT / PROFILE</span>
+        <span className="flex items-center gap-2">ABOUT / PROFILE <Doodle name="smiley" className="w-6 h-6 text-amber-300 -rotate-6" /></span>
         <span>02 / 07</span>
       </div>
 
@@ -31,7 +40,7 @@ export default function Studio() {
             transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="font-mono text-2xl md:text-5xl font-extralight text-paper-soft mt-2 md:mt-0"
           >
-            ©-2026
+            ©-2026 <Doodle name="heart" className="inline-block align-middle w-7 h-7 md:w-9 md:h-9 text-rose-400 rotate-6" />
           </motion.span>
         </div>
 
@@ -90,23 +99,24 @@ export default function Studio() {
             {/* Quick Experience & Value Badges */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-paper/15 font-mono text-xs">
               <div>
-                <span className="text-paper font-bold block mb-1">CURRENT ROLE</span>
+                <span className="text-paper font-bold flex items-center gap-2 mb-1">CURRENT ROLE <Doodle name="crown" className="w-5 h-5 text-amber-300" /></span>
                 <p className="text-paper-soft">Founder &amp; Full-Stack Developer @ Dacovo</p>
                 <p className="text-paper-soft text-[11px] mt-0.5">Independent · 2026 – Present</p>
               </div>
               <div>
-                <span className="text-paper font-bold block mb-1">CORE STACK</span>
+                <span className="text-paper font-bold flex items-center gap-2 mb-1">CORE STACK <Doodle name="code" className="w-5 h-5 text-cyan-300" /></span>
                 <p className="text-paper-soft">React, Node.js, Express, MongoDB</p>
                 <p className="text-paper-soft text-[11px] mt-0.5">Python, Web Audio API, Canvas</p>
               </div>
               <div>
-                <span className="text-paper font-bold block mb-1">SPECIALIZATION</span>
+                <span className="text-paper font-bold flex items-center gap-2 mb-1">SPECIALIZATION <Doodle name="bolt" className="w-5 h-5 text-amber-300" /></span>
                 <p className="text-paper-soft">High-Performance Web Systems</p>
                 <p className="text-paper-soft text-[11px] mt-0.5">Butter-Smooth Motion &amp; Ergonomics</p>
               </div>
             </div>
           </div>
         </div>
+        <DoodleDivider dark className="mt-16" />
       </div>
     </section>
   );

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Download } from 'lucide-react';
 import ProjectModal from './ProjectModal';
 import Illustration from './Illustration';
-import Doodle from './Doodle';
+import Doodle, { DoodleScatter, DoodleDivider } from './Doodle';
 import { projects } from '../data/projects';
 
 const showcaseProjects = projects.filter((p) => p.tier !== 'mini');
@@ -37,19 +37,28 @@ export default function Work() {
 
   return (
     <section id="work" aria-label="Selected Work" className="relative bg-paper text-ink py-24 px-4 sm:px-6 md:px-12 grid-lines overflow-x-clip max-w-full">
-      <div className="flex flex-wrap justify-between gap-2 items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest text-ink-soft uppercase">
+      <DoodleScatter items={[
+        ['rocket', 'top-20 right-6 w-12 h-12 text-rose-500 rotate-6 hidden md:block'],
+        ['pin', 'top-[30%] left-3 w-10 h-10 text-cyan-600 -rotate-6 hidden lg:block'],
+        ['bolt', 'top-[55%] right-4 w-9 h-9 text-amber-500 rotate-12 hidden lg:block'],
+        ['sparkles', 'bottom-32 left-6 w-10 h-10 text-violet-500 hidden md:block'],
+        ['dots', 'top-[72%] right-[38%] w-12 h-12 text-rose-400/70 hidden xl:block'],
+        ['star', 'bottom-16 right-10 w-8 h-8 text-amber-500 -rotate-12 hidden md:block'],
+      ]} />
+      <div className="relative flex flex-wrap justify-between gap-2 items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest text-ink-soft uppercase">
         <span className="flex items-center gap-2">{tab === 'showcase' ? 'PROJECT SHOWCASE' : 'MINI PROJECTS'} <Doodle name="cube" className="w-6 h-6 text-cyan-600 -rotate-6" /></span>
         <span>03 / 07</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 min-w-0 [&>*]:min-w-0 py-8 border-b border-ink/20 text-sm md:text-base font-medium text-ink-soft">
-        <p>engineered with precision.<br />driven by user impact.</p>
+        <p>engineered with precision. <Doodle name="target" className="inline-block align-middle w-6 h-6 text-rose-500" /><br />driven by user impact.</p>
         <p className="md:text-center">only the strongest work,<br />showcased big</p>
-        <p className="md:text-right">smaller builds live<br />under mini projects</p>
+        <p className="md:text-right">smaller builds live <Doodle name="flower" className="inline-block align-middle w-6 h-6 text-violet-500" /><br />under mini projects</p>
       </div>
 
       {/* Tabs */}
-      <div className="mt-10 flex justify-center" role="tablist" aria-label="Project categories">
+      <div className="relative mt-10 flex items-center justify-center gap-4" role="tablist" aria-label="Project categories">
+        <Doodle name="star" className="hidden sm:block w-8 h-8 text-amber-500 -rotate-12" />
         <div className="inline-flex flex-wrap justify-center max-w-full p-1.5 rounded-full border border-ink/20 bg-paper shadow-sm">
           {[
             { id: 'showcase', label: `Showcase (${showcaseProjects.length})` },
@@ -66,6 +75,7 @@ export default function Work() {
             </button>
           ))}
         </div>
+        <Doodle name="heart" className="hidden sm:block w-8 h-8 text-rose-500 rotate-6" />
       </div>
 
       <AnimatePresence mode="wait">
@@ -114,6 +124,7 @@ export default function Work() {
                     )}
                   </div>
 
+                  <Doodle name={index % 2 ? 'music' : 'package'} className="absolute top-3 left-3 w-9 h-9 text-cyan-300 rotate-6 hidden md:block z-10" />
                   <div className="lg:col-span-5 min-w-0 w-full max-w-full flex flex-col justify-between h-full py-2">
                     <div>
                       <div className="flex flex-wrap justify-between gap-2 items-center text-xs font-mono text-paper-soft mb-2 min-w-0">
@@ -126,7 +137,7 @@ export default function Work() {
                         {project.title}
                       </h3>
                       <p className="text-xs md:text-sm font-medium text-paper-soft mt-3 break-words">
-                        {project.category}
+                        {project.category} <Doodle name="sparkles" className="inline-block align-middle w-5 h-5 text-amber-300" />
                       </p>
                       <DownloadButtons project={project} />
                     </div>
@@ -150,7 +161,7 @@ export default function Work() {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="my-14"
           >
-            <p className="text-center text-sm font-mono text-ink-soft mb-8">Small builds, experiments &amp; learning projects — not showcased, just listed.</p>
+            <p className="text-center text-sm font-mono text-ink-soft mb-8"><Doodle name="pencil" className="inline-block align-middle w-6 h-6 text-rose-500 -rotate-6" /> Small builds, experiments &amp; learning projects — not showcased, just listed. <Doodle name="spiral" className="inline-block align-middle w-6 h-6 text-violet-500" /></p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto min-w-0">
               {miniProjects.map((project) => (
                 <button
@@ -167,7 +178,7 @@ export default function Work() {
                   </div>
                   <div className="p-5 min-w-0">
                     <div className="flex justify-between items-center text-[11px] font-mono text-ink-soft">
-                      <span>{project.code} · {project.year}</span>
+                      <span className="flex items-center gap-2">{project.code} · {project.year} <Doodle name="star" className="w-4 h-4 text-amber-500" /></span>
                       <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </div>
                     <h3 className="mt-2 text-lg font-extrabold font-display tracking-tight break-words text-ink">{project.title}</h3>
@@ -193,11 +204,13 @@ export default function Work() {
           }}
           className="group inline-flex max-w-full flex-wrap justify-center text-center items-center gap-3 px-6 sm:px-8 py-4 rounded-full bg-ink text-paper font-mono text-sm md:text-base font-bold hover:bg-ink/80 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer shadow-md"
         >
+          <Doodle name="heart" className="w-6 h-6 text-rose-400" />
           <span>LET'S BUILD SOMETHING TOGETHER</span>
           <ArrowUpRight className="group-hover:rotate-45 transition-transform duration-300 ease-out" size={18} />
         </a>
       </div>
 
+      <DoodleDivider className="mt-14" />
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
   );

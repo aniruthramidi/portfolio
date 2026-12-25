@@ -1,10 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import Doodle from './Doodle';
+import Doodle, { DoodleScatter, DoodleDivider } from './Doodle';
 
 export default function Vision() {
   return (
     <section id="vision" aria-label="Vision" className="relative bg-paper text-ink py-24 overflow-hidden border-y border-ink/20">
+      <DoodleScatter items={[
+        ['eye', 'top-20 right-8 w-12 h-12 text-violet-500 hidden md:block'],
+        ['cloud', 'bottom-24 left-6 w-14 h-14 text-cyan-600/70 hidden md:block'],
+        ['star', 'bottom-16 right-[28%] w-8 h-8 text-amber-500 -rotate-12 hidden lg:block'],
+        ['heart', 'top-[58%] left-4 w-8 h-8 text-rose-500 rotate-6 hidden lg:block'],
+      ]} />
       {/* Top Header */}
       <div className="px-6 md:px-12 flex justify-between items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest text-ink-soft uppercase">
         <span className="flex items-center gap-2">IDEOLOGY / VISION <Doodle name="bulb" className="w-6 h-6 text-cyan-600" /></span>
@@ -16,19 +22,19 @@ export default function Vision() {
         <div className="animate-marquee whitespace-nowrap flex gap-12 font-display text-5xl md:text-8xl font-extrabold tracking-tighter uppercase">
           <div className="flex items-center gap-12 shrink-0">
             <span>FULL-STACK CRAFT</span>
-            <span>•</span>
+            <Doodle name="star" className="w-10 h-10 md:w-14 md:h-14 text-amber-300 shrink-0" />
             <span>BESPOKE DIGITAL SYSTEMS</span>
-            <span>•</span>
+            <Doodle name="heart" className="w-10 h-10 md:w-14 md:h-14 text-rose-400 shrink-0" />
             <span>HIGH-PERFORMANCE WEB ARCHITECTURE</span>
-            <span>•</span>
+            <Doodle name="bolt" className="w-10 h-10 md:w-14 md:h-14 text-cyan-300 shrink-0" />
           </div>
           <div className="flex items-center gap-12 shrink-0">
             <span>FULL-STACK CRAFT</span>
-            <span>•</span>
+            <Doodle name="star" className="w-10 h-10 md:w-14 md:h-14 text-amber-300 shrink-0" />
             <span>BESPOKE DIGITAL SYSTEMS</span>
-            <span>•</span>
+            <Doodle name="heart" className="w-10 h-10 md:w-14 md:h-14 text-rose-400 shrink-0" />
             <span>HIGH-PERFORMANCE WEB ARCHITECTURE</span>
-            <span>•</span>
+            <Doodle name="bolt" className="w-10 h-10 md:w-14 md:h-14 text-cyan-300 shrink-0" />
           </div>
         </div>
       </div>
@@ -56,6 +62,12 @@ export default function Vision() {
         >
           Every line of code, whether handling Web Audio frequency analysis, algorithmic risk management, or responsive UI components, must exist with intent and execute with uncompromising speed.
         </motion.p>
+        <div className="mt-8 flex items-center gap-5" aria-hidden="true">
+          <Doodle name="pencil" className="w-9 h-9 text-rose-500 -rotate-6" />
+          <Doodle name="squiggle" className="w-36 h-7 text-cyan-600" />
+          <Doodle name="rocket" className="w-9 h-9 text-violet-500 rotate-6" />
+        </div>
+        <DoodleDivider className="mt-14" />
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Doodle from './Doodle';
+import Doodle, { DoodleScatter, DoodleDivider } from './Doodle';
 
 export default function Ideas() {
   const [activeTab, setActiveTab] = useState(0);
@@ -29,7 +29,14 @@ export default function Ideas() {
   ];
 
   return (
-    <section id="ideas" aria-label="Ideas" className="relative bg-ink text-paper py-28 px-6 md:px-12 grid-lines-dark">
+    <section id="ideas" aria-label="Ideas" className="relative bg-ink text-paper py-28 px-6 md:px-12 grid-lines-dark overflow-x-clip">
+      <DoodleScatter items={[
+        ['bulb', 'top-24 right-8 w-11 h-11 text-amber-300 hidden md:block'],
+        ['sparkles', 'bottom-28 left-6 w-10 h-10 text-cyan-300 hidden md:block'],
+        ['flower', 'bottom-16 right-10 w-11 h-11 text-rose-400 hidden lg:block'],
+        ['moon', 'top-[48%] left-4 w-9 h-9 text-violet-400 hidden lg:block'],
+        ['dots', 'top-36 left-[34%] w-12 h-12 text-cyan-300/50 hidden xl:block'],
+      ]} />
       {/* Top Header */}
       <div className="flex justify-between items-start pb-8 border-b border-paper/15 text-xs font-mono tracking-widest text-paper-soft uppercase">
         <span className="flex items-center gap-2">IDEAS &amp; PRINCIPLES <Doodle name="spiral" className="w-6 h-6 text-cyan-300" /></span>
@@ -60,6 +67,7 @@ export default function Ideas() {
                     className="absolute inset-0 bg-paper rounded-lg -z-10 shadow-md gpu-accelerated"
                   />
                 )}
+                <Doodle name={['cube', 'bolt', 'target', 'heart'][index % 4]} className={`relative z-10 inline-block align-middle w-5 h-5 mr-1.5 ${isActive ? 'text-rose-600' : 'text-cyan-300'}`} />
                 <span className="relative z-10">{item.id}. </span>
                 <span className="relative z-10 capitalize">{item.title}</span>
               </motion.button>
@@ -79,8 +87,9 @@ export default function Ideas() {
               style={{ willChange: 'transform, opacity, filter' }}
               className="flex flex-col gap-6"
             >
-              <span className="font-mono text-xs text-paper-soft tracking-widest uppercase">
+              <span className="font-mono text-xs text-paper-soft tracking-widest uppercase flex items-center gap-2">
                 ENGINEERING PRINCIPLE // {quotes[activeTab].id}
+                <Doodle name="sparkles" className="w-6 h-6 text-amber-300" />
               </span>
               <p className="text-3xl md:text-6xl font-medium leading-tight text-paper font-display tracking-tight">
                 "{quotes[activeTab].quote}"
@@ -88,6 +97,7 @@ export default function Ideas() {
             </motion.div>
           </AnimatePresence>
         </div>
+        <DoodleDivider dark className="mt-8" />
       </div>
     </section>
   );

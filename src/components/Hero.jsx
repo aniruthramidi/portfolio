@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
-import Doodle from './Doodle';
+import Doodle, { DoodleScatter } from './Doodle';
 
 function TiltCard({ children, className = '' }) {
   const x = useMotionValue(0);
@@ -44,10 +44,21 @@ export default function Hero() {
 
   return (
     <section id="top" aria-label="Hero Overview" className="relative min-h-screen bg-paper text-ink flex flex-col justify-between pt-28 md:pt-32 pb-12 px-6 md:px-12 grid-lines overflow-hidden">
+      <DoodleScatter items={[
+        ['sun', 'top-24 right-[16%] w-14 h-14 text-amber-500 opacity-80 hidden lg:block'],
+        ['star', 'top-36 left-[46%] w-8 h-8 text-rose-500 -rotate-12 hidden md:block'],
+        ['sparkles', 'top-[34%] right-6 w-10 h-10 text-violet-500 hidden md:block'],
+        ['arrow', 'top-[46%] left-3 w-12 h-12 text-cyan-600 rotate-12 hidden lg:block'],
+        ['spiral', 'bottom-32 left-5 w-11 h-11 text-violet-500 opacity-70 hidden md:block'],
+        ['heart', 'bottom-40 right-[42%] w-8 h-8 text-rose-500 rotate-6 hidden lg:block'],
+        ['cloud', 'top-28 left-[30%] w-14 h-14 text-cyan-600/60 hidden xl:block'],
+        ['dots', 'bottom-28 right-8 w-14 h-14 text-amber-500 opacity-70 hidden md:block'],
+        ['bolt', 'top-[58%] left-[52%] w-7 h-7 text-amber-500 rotate-12 hidden xl:block'],
+      ]} />
       {/* Top Banner Tagline */}
       <div className="flex justify-between items-start pt-4 border-t border-ink/20 text-xs font-semibold tracking-wider text-ink-soft uppercase font-mono">
         <span className="flex items-center gap-2">FULL-STACK DEVELOPER &amp; UI ARCHITECT <Doodle name="code" className="w-6 h-6 text-cyan-600 -rotate-6" /></span>
-        <span className="hidden sm:inline">STD / 24—26</span>
+        <span className="hidden sm:flex items-center gap-2">STD / 24—26 <Doodle name="crown" className="w-6 h-6 text-amber-500 rotate-6" /></span>
       </div>
 
       {/* Name — normal professional scale, no watermark */}
@@ -61,7 +72,7 @@ export default function Hero() {
           <span className="inline-block">Aniruth</span> <span className="inline-block">Reddy</span>
         </motion.h1>
         <p className="mt-3 font-mono text-xs md:text-sm tracking-widest text-ink-soft uppercase">
-          Builder of Dacovo — Every parcel, tracked.
+          Builder of Dacovo — Every parcel, tracked. <Doodle name="package" className="inline-block align-middle w-6 h-6 text-cyan-600 -rotate-6" />
         </p>
         <Doodle name="squiggle" className="mt-2 w-40 h-7 text-cyan-600" />
 
@@ -77,6 +88,12 @@ export default function Hero() {
             <p className="text-lg md:text-2xl font-medium leading-tight text-ink-soft max-w-2xl">
               I build products end to end — Dacovo for parcel tracking, real-time audio tools, and bespoke digital platforms with butter-smooth interactive design.
             </p>
+            <div className="mt-4 flex items-center gap-4" aria-hidden="true">
+              <Doodle name="pencil" className="w-8 h-8 text-rose-500 -rotate-6" />
+              <Doodle name="rocket" className="w-8 h-8 text-cyan-600 rotate-6" />
+              <Doodle name="music" className="w-8 h-8 text-violet-500 -rotate-3" />
+              <Doodle name="coffee" className="hidden sm:block w-8 h-8 text-amber-600 rotate-3" />
+            </div>
           </motion.div>
 
           {/* User's Gradient Editorial Accent Card with 3D Tilt */}
@@ -105,7 +122,7 @@ export default function Hero() {
       <div className="flex justify-between items-center pt-6 border-t border-ink/20 text-xs font-mono">
         <div className="flex items-center gap-4 text-ink-soft">
           <span className="font-bold text-ink">01 / 07</span>
-          <span className="hidden sm:inline">FULL-STACK &amp; UI SYSTEMS</span>
+          <span className="hidden sm:flex items-center gap-2">FULL-STACK &amp; UI SYSTEMS <Doodle name="check" className="w-5 h-5 text-emerald-600" /></span>
         </div>
         
         <a 

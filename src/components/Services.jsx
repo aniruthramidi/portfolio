@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motio
 import { ArrowUpRight } from 'lucide-react';
 import { services } from '../data/services';
 import Illustration from './Illustration';
-import Doodle from './Doodle';
+import Doodle, { DoodleScatter, DoodleDivider } from './Doodle';
 
 export default function Services() {
   const [activeImage, setActiveImage] = useState(null);
@@ -26,23 +26,31 @@ export default function Services() {
   }, [mouseX, mouseY]);
 
   return (
-    <section id="services" aria-label="Capabilities" className="relative bg-paper text-ink py-24 px-6 md:px-12 grid-lines">
+    <section id="services" aria-label="Capabilities" className="relative bg-paper text-ink py-24 px-6 md:px-12 grid-lines overflow-x-clip">
+      <DoodleScatter items={[
+        ['bolt', 'top-24 right-8 w-11 h-11 text-amber-500 rotate-12 hidden md:block'],
+        ['code', 'top-[38%] left-3 w-11 h-11 text-cyan-600 -rotate-6 hidden lg:block'],
+        ['eye', 'bottom-40 right-5 w-12 h-12 text-violet-500 hidden lg:block'],
+        ['flower', 'bottom-16 left-8 w-10 h-10 text-rose-500 hidden md:block'],
+        ['dots', 'top-[64%] right-[42%] w-12 h-12 text-cyan-600/60 hidden xl:block'],
+      ]} />
       {/* Section Header */}
       <div className="flex justify-between items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest text-ink-soft uppercase">
-        <span>CORE CAPABILITIES</span>
+        <span className="flex items-center gap-2">CORE CAPABILITIES <Doodle name="target" className="w-6 h-6 text-rose-500" /></span>
         <span>04 / 07</span>
       </div>
 
       {/* Main Title */}
       <div className="py-12">
         <h2 className="section-wordmark font-display font-extrabold text-ink">
-          CAPABILITIES
+          CAPABILITIES <Doodle name="crown" className="inline-block align-baseline w-9 h-9 md:w-14 md:h-14 text-amber-500 rotate-6" />
         </h2>
         <Doodle name="squiggle" className="mt-2 w-44 h-7 text-cyan-600" />
         <div className="flex items-center gap-4 text-base md:text-xl font-medium text-ink-soft mt-2">
           <span>we architect systems</span>
           <span className="w-12 h-[1px] bg-ink/30" />
           <span>we build for raw speed.</span>
+          <Doodle name="rocket" className="w-8 h-8 text-rose-500 rotate-6" />
         </div>
       </div>
 
@@ -62,8 +70,9 @@ export default function Services() {
             className="group relative border-b border-ink/20 py-8 md:py-12 px-2 md:px-4 flex flex-col md:flex-row md:items-center justify-between transition-colors duration-400 hover:bg-ink/5 cursor-pointer gpu-accelerated select-none"
           >
             <div className="flex items-baseline gap-6 md:gap-12">
-              <span className="font-mono text-sm md:text-xl font-semibold text-ink-soft group-hover:text-ink transition-colors duration-300">
+              <span className="font-mono text-sm md:text-xl font-semibold text-ink-soft group-hover:text-ink transition-colors duration-300 flex items-center gap-2">
                 {item.num}
+                <Doodle name={['code', 'phone', 'music', 'cube', 'bulb', 'chat'][idx % 6]} className={`w-7 h-7 md:w-9 md:h-9 ${['text-cyan-600', 'text-rose-500', 'text-violet-500', 'text-cyan-600', 'text-amber-500', 'text-emerald-600'][idx % 6]} -rotate-6`} />
               </span>
               <h3 className="text-3xl md:text-6xl font-extrabold font-display tracking-tight text-ink group-hover:translate-x-1 transition-transform duration-300">
                 {item.title}
@@ -85,6 +94,7 @@ export default function Services() {
         ))}
       </div>
 
+      <DoodleDivider className="mt-10" />
       {/* Floating Image Cursor Follower */}
       <AnimatePresence>
         {activeImage && (

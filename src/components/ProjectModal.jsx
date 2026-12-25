@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowUpRight, Check, Download } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import Illustration from './Illustration';
+import Doodle, { DoodleScatter, DoodleDivider } from './Doodle';
 
 export default function ProjectModal({ project, onClose }) {
   const onCloseRef = useRef(onClose);
@@ -55,13 +56,19 @@ export default function ProjectModal({ project, onClose }) {
           transition={{ type: 'spring', damping: 30, stiffness: 280 }}
           style={{ willChange: 'transform' }}
           data-lenis-prevent
-          className="w-full max-w-3xl min-w-0 h-full max-h-dvh bg-paper text-ink px-5 pb-5 sm:px-8 sm:pb-8 md:px-14 md:pb-14 flex flex-col overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch] shadow-2xl"
+          className="relative w-full max-w-3xl min-w-0 h-full max-h-dvh bg-paper text-ink px-5 pb-5 sm:px-8 sm:pb-8 md:px-14 md:pb-14 flex flex-col overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch] shadow-2xl"
           onClick={(e) => e.stopPropagation()}
         >
+          <DoodleScatter items={[
+            ['star', 'top-28 right-5 w-8 h-8 text-amber-500 -rotate-12 hidden md:block'],
+            ['spiral', 'top-[52%] left-3 w-9 h-9 text-violet-500/70 hidden lg:block'],
+            ['heart', 'bottom-32 right-5 w-7 h-7 text-rose-500 rotate-6 hidden md:block'],
+            ['dots', 'bottom-16 left-6 w-11 h-11 text-cyan-600/50 hidden lg:block'],
+          ]} />
           {/* Header */}
           <div>
             <div className="sticky top-0 z-20 -mx-5 px-5 sm:-mx-8 sm:px-8 md:-mx-14 md:px-14 pt-5 sm:pt-8 md:pt-14 pb-6 bg-paper/95 backdrop-blur-md flex justify-between items-center border-b border-ink/15 text-xs font-mono text-ink-soft">
-              <span>PROJECT CASE STUDY</span>
+              <span className="flex items-center gap-2">PROJECT CASE STUDY <Doodle name="pencil" className="w-5 h-5 text-rose-500 -rotate-6" /></span>
               <motion.button
                 type="button"
                 onClick={onClose}
@@ -84,7 +91,7 @@ export default function ProjectModal({ project, onClose }) {
             >
               <span className="font-mono text-sm font-semibold text-ink-soft">{project.code} — {project.year}</span>
               <h2 className="text-4xl md:text-6xl font-extrabold font-display tracking-tight break-words text-ink mt-2">
-                {project.title}
+                {project.title} <Doodle name="sparkles" className="inline-block align-baseline w-8 h-8 md:w-11 md:h-11 text-amber-500" />
               </h2>
               <p className="text-base md:text-lg font-medium text-ink-soft mt-3 break-words">
                 {project.category}
@@ -103,6 +110,7 @@ export default function ProjectModal({ project, onClose }) {
               ) : (
                 <Illustration name={project.illustration} title={`${project.title} illustration`} className="w-full h-full group-hover:scale-105 transition-transform duration-700 ease-out gpu-accelerated" />
               )}
+              <Doodle name="star" className="absolute top-2 right-2 w-7 h-7 text-amber-300 -rotate-12" />
             </motion.div>
 
             {/* Project Overview */}
@@ -112,7 +120,7 @@ export default function ProjectModal({ project, onClose }) {
               transition={{ delay: 0.28, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col gap-6 py-6 border-y border-ink/15"
             >
-              <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-ink-soft">Overview &amp; Architecture</h3>
+              <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-ink-soft flex items-center gap-2">Overview &amp; Architecture <Doodle name="eye" className="w-6 h-6 text-violet-500" /></h3>
               <p className="text-base md:text-xl font-medium leading-relaxed text-ink">
                 {project.description}
               </p>
@@ -136,7 +144,7 @@ export default function ProjectModal({ project, onClose }) {
 
             {/* Key Deliverables */}
             <div className="py-8">
-              <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-ink-soft mb-4">Key Deliverables</h3>
+              <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-ink-soft mb-4 flex items-center gap-2">Key Deliverables <Doodle name="check" className="w-6 h-6 text-emerald-600" /></h3>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium">
                 {project.deliverables?.map((item, idx) => (
                   <motion.li 
@@ -156,7 +164,7 @@ export default function ProjectModal({ project, onClose }) {
 
           {/* Footer Actions */}
           <div className="mt-auto pt-8 border-t border-ink/15 flex flex-wrap justify-between items-center gap-4">
-            <span className="font-mono text-xs text-ink-soft">© 2026 Aniruth Reddy</span>
+            <span className="font-mono text-xs text-ink-soft flex items-center gap-2"><Doodle name="heart" className="w-5 h-5 text-rose-500" /> © 2026 Aniruth Reddy</span>
             <div className="flex flex-wrap items-center gap-3 max-w-full min-w-0">
               {project.downloads?.map((d) => (
                 <motion.a key={d.label} href={d.href} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className={d.primary ? 'px-6 py-3 rounded-full bg-cyan-400 text-black font-mono text-xs font-extrabold flex items-center gap-2 hover:bg-cyan-300 transition-colors cursor-pointer select-none shadow-[0_0_20px_rgba(34,211,238,0.35)]' : 'px-5 py-3 rounded-full border border-ink/30 text-ink font-mono text-xs font-bold flex items-center gap-2 hover:bg-ink/5 transition-colors cursor-pointer select-none'}>
@@ -175,6 +183,7 @@ export default function ProjectModal({ project, onClose }) {
               )}
             </div>
           </div>
+          <DoodleDivider className="pt-10" />
         </motion.div>
       </motion.div>
     </AnimatePresence>

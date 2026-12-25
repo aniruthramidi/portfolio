@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import { useMagnetic } from '../hooks/useMagnetic';
+import Doodle from './Doodle';
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -43,8 +44,9 @@ export default function BackToTop() {
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.92 }}
             aria-label="Scroll back to top"
-            className="group flex items-center gap-2 px-4 py-3 rounded-full bg-ink text-paper border border-paper/20 shadow-xl cursor-pointer select-none font-mono text-xs font-bold tracking-wider"
+            className="group relative flex items-center gap-2 px-4 py-3 rounded-full bg-ink text-paper border border-paper/20 shadow-xl cursor-pointer select-none font-mono text-xs font-bold tracking-wider"
           >
+            <Doodle name="star" className="absolute -top-2.5 -left-2.5 w-5 h-5 text-amber-400 -rotate-12" />
             <span>TOP</span>
             <ArrowUp size={14} className="group-hover:-translate-y-0.5 transition-transform duration-200" />
           </motion.button>

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, X, Menu, Clock } from 'lucide-react';
 import { useMagnetic } from '../hooks/useMagnetic';
+import Doodle, { DoodleScatter } from './Doodle';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -59,9 +60,10 @@ export default function Navbar() {
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
           whileTap={{ scale: 0.92 }}
-          className="pointer-events-auto p-3 rounded-full bg-ink/90 backdrop-blur-md text-paper hover:scale-105 active:scale-95 transition-transform duration-200 shadow-md flex items-center justify-center cursor-pointer select-none"
+          className="relative pointer-events-auto p-3 rounded-full bg-ink/90 backdrop-blur-md text-paper hover:scale-105 active:scale-95 transition-transform duration-200 shadow-md flex items-center justify-center cursor-pointer select-none"
         >
           {isOpen ? <X size={20} /> : <Menu size={20} />}
+          <Doodle name="star" className="absolute -top-2 -right-2 w-5 h-5 text-amber-400 -rotate-12" />
         </motion.button>
       </header>
 
@@ -84,9 +86,15 @@ export default function Navbar() {
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               style={{ willChange: 'transform' }}
               data-lenis-prevent
-              className="w-full max-w-2xl h-full max-h-dvh bg-ink text-paper flex flex-col justify-between p-8 md:p-14 overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch] shadow-2xl"
+              className="relative w-full max-w-2xl h-full max-h-dvh bg-ink text-paper flex flex-col justify-between p-8 md:p-14 overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch] shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
+              <DoodleScatter items={[
+                ['star', 'top-24 right-8 w-9 h-9 text-amber-300 -rotate-12 hidden sm:block'],
+                ['spiral', 'bottom-36 left-5 w-10 h-10 text-cyan-300/70 hidden md:block'],
+                ['heart', 'top-[46%] right-5 w-7 h-7 text-rose-400 rotate-6 hidden md:block'],
+                ['dots', 'bottom-24 right-[30%] w-12 h-12 text-cyan-300/40 hidden lg:block'],
+              ]} />
               {/* Drawer Top Header */}
               <motion.div 
                 initial={{ opacity: 0, y: -10 }}
@@ -94,7 +102,7 @@ export default function Navbar() {
                 transition={{ delay: 0.15, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 className="flex justify-between items-center pb-8 border-b border-paper/15 text-xs font-mono tracking-widest text-paper-soft"
               >
-                <span>MENU</span>
+                <span className="flex items-center gap-2">MENU <Doodle name="sparkles" className="w-6 h-6 text-amber-300" /></span>
                 <span className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-dot" />
                   AVAILABLE FOR ROLES
@@ -138,6 +146,7 @@ export default function Navbar() {
                       {item.num}
                     </span>
                     <span>{item.label}</span>
+                    <Doodle name={['sun', 'smiley', 'cube', 'bolt', 'bulb', 'spiral', 'plane'][navLinks.indexOf(item) % 7]} className="hidden md:block w-7 h-7 text-cyan-300 -rotate-6 shrink-0" />
                     <ArrowUpRight className="ml-auto opacity-0 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 ease-out" size={28} />
                   </motion.a>
                 ))}
@@ -155,7 +164,7 @@ export default function Navbar() {
                     <Clock size={14} />
                     <span>{timeStr || 'HYDERABAD / IST'}</span>
                   </div>
-                  <p>Full-Stack Engineering &amp; UI Architecture</p>
+                  <p className="flex items-center gap-2">Full-Stack Engineering &amp; UI Architecture <Doodle name="coffee" className="w-6 h-6 text-amber-300" /></p>
                 </div>
 
                 <div className="flex flex-col gap-2">

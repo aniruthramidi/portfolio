@@ -340,3 +340,16 @@ body.project-modal-open .site-header {
 body.project-modal-open .site-header button {
   pointer-events: none;
 }
+
+/* Hand-drawn doodles all over the site: gentle sketch wiggle.
+   Uses transform so Tailwind's rotate-* (the rotate property) still applies.
+   Reduced-motion block above already neutralises this. */
+@keyframes doodle-wiggle {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-5px) rotate(2.5deg); }
+}
+.doodle-wiggle {
+  animation: doodle-wiggle 5.5s ease-in-out infinite;
+}
+.doodle-scatter svg:nth-child(4n) { animation-delay: -1.8s; }
+.doodle-scatter svg:nth-child(4n+2) { animation-delay: -3.4s; }

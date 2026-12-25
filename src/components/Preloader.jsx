@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Doodle, { DoodleScatter } from './Doodle';
 
 export default function Preloader({ onComplete }) {
   const [count, setCount] = useState(0);
@@ -52,11 +53,17 @@ export default function Preloader({ onComplete }) {
             } 
           }}
           style={{ willChange: 'transform' }}
-          className="fixed inset-0 z-[100] bg-paper text-ink flex flex-col justify-between p-6 md:p-12 font-sans select-none gpu-accelerated"
+          className="fixed inset-0 z-[100] bg-paper text-ink flex flex-col justify-between p-6 md:p-12 font-sans select-none gpu-accelerated overflow-hidden"
         >
+          <DoodleScatter items={[
+            ['star', 'top-24 left-[18%] w-10 h-10 text-amber-500 -rotate-12'],
+            ['spiral', 'bottom-28 right-[16%] w-11 h-11 text-violet-500 hidden sm:block'],
+            ['heart', 'top-[30%] right-[24%] w-8 h-8 text-rose-500 rotate-6 hidden md:block'],
+            ['squiggle', 'bottom-[34%] left-[12%] w-28 h-7 text-cyan-600 hidden sm:block'],
+          ]} />
           {/* Top Line */}
           <div className="flex justify-between items-center text-xs font-bold tracking-wider text-ink-soft">
-            <span>Aniruth Reddy</span>
+            <span className="flex items-center gap-2">Aniruth Reddy <Doodle name="sparkles" className="w-6 h-6 text-amber-500" /></span>
             <span>2024 — 2026</span>
           </div>
 

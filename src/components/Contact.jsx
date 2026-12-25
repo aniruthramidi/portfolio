@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Copy, Check, ArrowUpRight } from 'lucide-react';
-import Doodle from './Doodle';
+import Doodle, { DoodleScatter, DoodleDivider } from './Doodle';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -22,9 +22,17 @@ export default function Contact() {
 
   return (
     <section id="contact" aria-label="Contact" className="relative bg-paper text-ink pt-24 pb-12 px-6 md:px-12 grid-lines overflow-hidden flex flex-col justify-between min-h-screen">
+      <DoodleScatter items={[
+        ['rocket', 'top-24 right-8 w-12 h-12 text-rose-500 rotate-6 hidden md:block'],
+        ['sun', 'top-[36%] left-5 w-12 h-12 text-amber-500 hidden lg:block'],
+        ['flower', 'bottom-36 right-6 w-11 h-11 text-violet-500 hidden md:block'],
+        ['chat', 'bottom-48 left-[38%] w-10 h-10 text-cyan-600 -rotate-6 hidden xl:block'],
+        ['sparkles', 'top-32 left-[42%] w-9 h-9 text-rose-500 hidden lg:block'],
+        ['wave', 'bottom-24 left-8 w-24 h-10 text-cyan-600/60 hidden md:block'],
+      ]} />
       {/* Top Section Header */}
       <div className="flex justify-between items-start pb-8 border-b border-ink/20 text-xs font-mono tracking-widest text-ink-soft uppercase">
-        <span>CONTACT &amp; COLLABORATION</span>
+        <span className="flex items-center gap-2">CONTACT &amp; COLLABORATION <Doodle name="plane" className="w-6 h-6 text-cyan-600 -rotate-6" /></span>
         <span>07 / 07</span>
       </div>
 
@@ -107,6 +115,7 @@ export default function Contact() {
               transition={{ type: 'spring', stiffness: 400, damping: 20 }}
               className="group flex items-center gap-1 text-ink-soft hover:text-ink transition-colors select-none"
             >
+              <Doodle name={{ 'Git / Hub': 'code', 'Dacovo / PWA': 'phone', 'Dacovo / Download': 'package', 'Mail / Direct': 'plane' }[social.name] || 'star'} className="w-6 h-6 text-cyan-600 group-hover:-rotate-12 transition-transform" />
               <span>[ {social.name} ]</span>
               <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
             </motion.a>
@@ -114,10 +123,16 @@ export default function Contact() {
         </div>
       </div>
 
+      <DoodleDivider className="pb-10" />
       {/* Footer */}
-      <div className="pt-8 border-t border-ink/20 flex flex-wrap justify-between items-center gap-3 text-xs font-mono text-ink-soft">
-        <span>© 2026 Aniruth Reddy</span>
-        <span>Dacovo — Every parcel, tracked.</span>
+      <div className="relative pt-8 border-t border-ink/20 flex flex-wrap justify-between items-center gap-3 text-xs font-mono text-ink-soft">
+        <span className="flex items-center gap-2"><Doodle name="star" className="w-5 h-5 text-amber-500 -rotate-12" /> © 2026 Aniruth Reddy</span>
+        <span className="hidden sm:flex items-center gap-3" aria-hidden="true">
+          <Doodle name="heart" className="w-5 h-5 text-rose-500" />
+          <Doodle name="coffee" className="w-6 h-6 text-amber-600" />
+          <Doodle name="music" className="w-5 h-5 text-violet-500" />
+        </span>
+        <span className="flex items-center gap-2">Dacovo — Every parcel, tracked. <Doodle name="package" className="w-6 h-6 text-cyan-600" /></span>
       </div>
     </section>
   );
