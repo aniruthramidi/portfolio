@@ -10,10 +10,20 @@ const showcaseProjects = projects.filter((p) => p.tier !== 'mini');
 const miniProjects = projects.filter((p) => p.tier === 'mini');
 
 function DownloadButtons({ project }) {
-  if (!project.downloads?.length) return null;
+  if (!project.downloads?.length && !project.caseStudy) return null;
   return (
     <div className="mt-6 flex flex-wrap gap-2 max-w-full min-w-0" onClick={(e) => e.stopPropagation()}>
-      {project.downloads.map((d) => (
+      {project.caseStudy && (
+        <a
+          href={project.caseStudy}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex max-w-full items-center justify-center text-center whitespace-normal break-words gap-2 px-5 py-3 rounded-full bg-popcyan text-ink font-mono text-xs md:text-sm font-extrabold hover:scale-105 active:scale-95 transition-all"
+        >
+          <span>Case Study ↗</span>
+        </a>
+      )}
+      {project.downloads?.map((d) => (
         <a
           key={d.label}
           href={d.href}

@@ -100,8 +100,8 @@ export default function Studio() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-paper/15 font-mono text-xs">
               <div>
                 <span className="text-pop-light font-bold flex items-center gap-2 mb-1">CURRENT ROLE <Doodle name="crown" className="w-5 h-5 text-pop-light" /></span>
-                <p className="text-paper-soft">Founder &amp; Full-Stack Developer @ Dacovo</p>
-                <p className="text-paper-soft text-[11px] mt-0.5">Independent · 2026 – Present</p>
+                <p className="text-paper-soft">Product Design Intern (UI/UX) @ BookMyWarehouse</p>
+                <p className="text-paper-soft text-[11px] mt-0.5">Oct 2026 – Present · Founder &amp; Full-Stack Developer @ Dacovo</p>
               </div>
               <div>
                 <span className="text-popcyan-light font-bold flex items-center gap-2 mb-1">CORE STACK <Doodle name="code" className="w-5 h-5 text-popcyan-light" /></span>

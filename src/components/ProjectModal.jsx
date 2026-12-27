@@ -166,6 +166,11 @@ export default function ProjectModal({ project, onClose }) {
           <div className="mt-auto pt-8 border-t border-ink/15 flex flex-wrap justify-between items-center gap-4">
             <span className="font-mono text-xs text-ink-soft flex items-center gap-2"><Doodle name="heart" className="w-5 h-5 text-pop" /> © 2026 Aniruth Reddy</span>
             <div className="flex flex-wrap items-center gap-3 max-w-full min-w-0">
+              {project.caseStudy && (
+                <motion.a href={project.caseStudy} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-6 py-3 rounded-full bg-popcyan text-ink font-mono text-xs font-extrabold flex items-center gap-2 hover:bg-pop hover:text-white transition-colors cursor-pointer select-none">
+                  <span>CASE STUDY</span><ArrowUpRight size={15} />
+                </motion.a>
+              )}
               {project.downloads?.map((d) => (
                 <motion.a key={d.label} href={d.href} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className={d.primary ? 'px-6 py-3 rounded-full pop-btn font-mono text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer select-none' : 'px-5 py-3 rounded-full border border-pop/50 text-ink font-mono text-xs font-bold flex items-center gap-2 hover:bg-pop hover:text-white transition-colors cursor-pointer select-none'}>
                   {d.primary && <Download size={15} />}<span>{d.label.toUpperCase()}</span>

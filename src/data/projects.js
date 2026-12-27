@@ -38,6 +38,7 @@ export const projects = [
     ],
     github: 'https://github.com/aniruthramidi/XkargO',
     live: 'https://trackly-pwa.vercel.app',
+    caseStudy: '/dacovo-case-study.pdf',
     release: 'https://github.com/aniruthramidi/XkargO/releases/tag/v1.1.0',
     downloads: [
       { label: 'Download v1.1.0', href: 'https://github.com/aniruthramidi/XkargO/releases/tag/v1.1.0', primary: true },
