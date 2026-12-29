@@ -59,6 +59,32 @@ const scenes = {
       ))}
     </>
   ),
+  retrieva: (
+    <>
+      <rect width="800" height="520" fill="#07131c" />
+      <rect x="120" y="70" width="300" height="380" rx="18" fill="#0f2436" stroke="#164e63" strokeWidth="3" />
+      {[130, 180, 230, 280].map((y) => <rect key={y} x="160" y={y} width="220" height="16" rx="8" fill="#155e75" />)}
+      <rect x="160" y="330" width="220" height="44" rx="10" fill="#083344" stroke="#22d3ee" strokeWidth="3" />
+      <text x="182" y="360" fill="#a5f3fc" fontFamily="monospace" fontSize="24">[Source 1]</text>
+      <circle cx="540" cy="240" r="105" fill="none" stroke="#22d3ee" strokeWidth="14" />
+      <line x1="620" y1="325" x2="710" y2="425" stroke="#22d3ee" strokeWidth="26" strokeLinecap="round" />
+      <text x="470" y="255" fill="#ecfeff" fontFamily="monospace" fontSize="34">RRF</text>
+    </>
+  ),
+  multimodal: (
+    <>
+      <rect width="800" height="520" fill="#140b24" />
+      <rect x="80" y="80" width="290" height="170" rx="16" fill="#1e1b4b" stroke="#a78bfa" strokeWidth="3" />
+      {[120, 160, 200].map((y) => <rect key={y} x="115" y={y} width="220" height="15" rx="7" fill="#7c3aed" />)}
+      <rect x="430" y="80" width="290" height="170" rx="16" fill="#082f2e" stroke="#34d399" strokeWidth="3" />
+      <circle cx="515" cy="145" r="30" fill="#facc15" />
+      <path d="M455 235 555 150 625 215 665 180 700 235Z" fill="#059669" />
+      <rect x="255" y="300" width="290" height="150" rx="16" fill="#2a1207" stroke="#f59e0b" strokeWidth="3" />
+      {[350, 400].map((y) => <line key={y} x1="255" x2="545" y1={y} y2={y} stroke="#f59e0b" strokeWidth="3" />)}
+      {[352, 448].map((x) => <line key={x} x1={x} x2={x} y1="300" y2="450" stroke="#f59e0b" strokeWidth="3" />)}
+      <circle cx="400" cy="275" r="17" fill="#fff" />
+    </>
+  ),
   philosophy: (
     <>
       <defs><linearGradient id="ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#164e63"/><stop offset=".55" stopColor="#0f766e"/><stop offset="1" stopColor="#365314"/></linearGradient></defs>

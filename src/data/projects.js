@@ -48,6 +48,48 @@ export const projects = [
     ]
   },
   {
+    id: 'retrieva',
+    code: "A'06",
+    title: 'RETRIEVA',
+    category: 'RAG Document Search / Hybrid Retrieval / FastAPI + React TypeScript',
+    year: '©2026',
+    client: 'Document Intelligence — Personal Project',
+    role: 'Full-Stack AI Developer',
+    tier: 'showcase',
+    illustration: 'retrieva',
+    description: 'Retrieva answers questions over your own documents: upload txt, md, pdf or docx files and ask in plain language. Hybrid dense + sparse retrieval fused with Reciprocal Rank Fusion finds the right passages, and every answer is grounded with [Source N] citations so you can check exactly where it came from.',
+    deliverables: [
+      'Hybrid Dense + Sparse Retrieval with RRF Fusion',
+      'Grounded Answers Cited as [Source N]',
+      'FastAPI Backend + React / TypeScript Frontend',
+      '118 Backend + 21 Frontend Tests Passing'
+    ],
+    github: 'https://github.com/aniruthramidi/Retrieva',
+    live: null,
+    caseStudy: '/rag-case-study.pdf'
+  },
+  {
+    id: 'multimodal-rag',
+    code: "A'07",
+    title: 'MULTIMODAL RAG',
+    category: 'Multimodal RAG / Text, Images & Tables in PDFs / Per-Modality FAISS',
+    year: '©2026',
+    client: 'Multimodal Document AI — Personal Project',
+    role: 'AI Engineer',
+    tier: 'showcase',
+    illustration: 'multimodal',
+    description: 'A multimodal RAG system that reads PDFs the way they are actually built — text, images and tables together. Each modality gets its own FAISS index, a query router sends questions to the right index, and answers cite the modality they came from, with GPT-4V for vision and an offline fallback when no API is available.',
+    deliverables: [
+      'Per-Modality FAISS Indexes (Text / Image / Table)',
+      'Query Router Across Modalities',
+      'Answers with Modality Citations',
+      'GPT-4V Vision + Offline Fallback · 44 Tests'
+    ],
+    github: 'https://github.com/aniruthramidi/multimodal-rag',
+    live: null,
+    caseStudy: '/rag-case-study.pdf'
+  },
+  {
     id: 'decibel',
     banner: '/banners/decibel.svg',
     code: "A'05",
