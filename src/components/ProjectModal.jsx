@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowUpRight, Check, Download } from 'lucide-react';
+import { Aricon, iconClose, iconArrowUpRight, iconExternalLink, iconCheck, iconDownload } from '@aricons/react';
 import { FaGithub } from 'react-icons/fa';
 import Illustration from './Illustration';
 import Doodle, { DoodleScatter, DoodleDivider } from './Doodle';
@@ -78,7 +78,7 @@ export default function ProjectModal({ project, onClose }) {
                 aria-label="Close project modal"
                 className="p-2.5 rounded-full bg-pop text-white hover:bg-popcyan hover:text-ink transition-colors shadow-lg cursor-pointer select-none"
               >
-                <X size={18} />
+                <Aricon icon={iconClose} size={18} />
               </motion.button>
             </div>
 
@@ -154,7 +154,7 @@ export default function ProjectModal({ project, onClose }) {
                     transition={{ delay: 0.3 + idx * 0.05, duration: 0.4 }}
                     className="flex items-center gap-2 text-ink"
                   >
-                    <Check size={16} className="text-pop shrink-0" />
+                    <Aricon icon={iconCheck} size={16} className="text-pop shrink-0" />
                     <span>{item}</span>
                   </motion.li>
                 ))}
@@ -168,12 +168,12 @@ export default function ProjectModal({ project, onClose }) {
             <div className="flex flex-wrap items-center gap-3 max-w-full min-w-0">
               {project.caseStudy && (
                 <motion.a href={project.caseStudy} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-6 py-3 rounded-full bg-popcyan text-ink font-mono text-xs font-extrabold flex items-center gap-2 hover:bg-pop hover:text-white transition-colors cursor-pointer select-none">
-                  <span>CASE STUDY</span><ArrowUpRight size={15} />
+                  <span>CASE STUDY</span><Aricon icon={iconArrowUpRight} size={15} morph={{ states: { hover: iconExternalLink } }} />
                 </motion.a>
               )}
               {project.downloads?.map((d) => (
                 <motion.a key={d.label} href={d.href} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className={d.primary ? 'px-6 py-3 rounded-full pop-btn font-mono text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer select-none' : 'px-5 py-3 rounded-full border border-pop/50 text-ink font-mono text-xs font-bold flex items-center gap-2 hover:bg-pop hover:text-white transition-colors cursor-pointer select-none'}>
-                  {d.primary && <Download size={15} />}<span>{d.label.toUpperCase()}</span>
+                  {d.primary && <Aricon icon={iconDownload} size={15} />}<span>{d.label.toUpperCase()}</span>
                 </motion.a>
               ))}
               {project.github && (
@@ -183,7 +183,7 @@ export default function ProjectModal({ project, onClose }) {
               )}
               {!project.downloads && project.live && (
                 <motion.a href={project.live} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-6 py-3 rounded-full bg-popcyan text-ink font-mono text-xs font-extrabold flex items-center gap-2 hover:bg-pop hover:text-white transition-colors cursor-pointer select-none">
-                  <span>LIVE DEMO</span><ArrowUpRight size={16} />
+                  <span>LIVE DEMO</span><Aricon icon={iconArrowUpRight} size={16} morph={{ states: { hover: iconExternalLink } }} />
                 </motion.a>
               )}
             </div>

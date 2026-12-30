@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Download } from 'lucide-react';
+import { Aricon, iconArrowUpRight, iconArrowRight, iconDownload } from '@aricons/react';
 import ProjectModal from './ProjectModal';
 import Illustration from './Illustration';
 import Doodle, { DoodleScatter, DoodleDivider } from './Doodle';
@@ -33,7 +33,7 @@ function DownloadButtons({ project }) {
             ? 'inline-flex max-w-full items-center justify-center text-center whitespace-normal break-words gap-2 px-5 py-3 rounded-full pop-btn font-mono text-xs md:text-sm font-extrabold hover:scale-105 active:scale-95 transition-all'
             : 'inline-flex max-w-full items-center justify-center text-center whitespace-normal break-words gap-1.5 px-4 py-3 rounded-full border border-popcyan-light/60 text-paper font-mono text-xs font-bold hover:bg-popcyan-light hover:text-ink transition-colors'}
         >
-          {d.primary && <Download size={15} />}
+          {d.primary && <Aricon icon={iconDownload} size={15} />}
           <span>{d.label}</span>
         </a>
       ))}
@@ -43,6 +43,7 @@ function DownloadButtons({ project }) {
 
 export default function Work() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [hoveredProject, setHoveredProject] = useState(null);
   const [tab, setTab] = useState('showcase');
 
   return (
@@ -108,6 +109,8 @@ export default function Work() {
                 whileHover={{ y: -6 }}
                 style={{ willChange: 'transform' }}
                 onClick={() => setSelectedProject(project)}
+                onMouseEnter={() => setHoveredProject(project.id)}
+                onMouseLeave={() => setHoveredProject(null)}
                 className="group relative w-full max-w-full min-w-0 cursor-pointer border border-ink/20 bg-ink text-paper rounded-xl overflow-hidden shadow-lg hover:border-pop transition-colors duration-500 gpu-accelerated select-none"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 p-4 sm:p-6 md:p-10 items-center min-w-0">
@@ -140,7 +143,7 @@ export default function Work() {
                       <div className="flex flex-wrap justify-between gap-2 items-center text-xs font-mono text-paper-soft mb-2 min-w-0">
                         <span>{project.year}</span>
                         <span className="flex items-center gap-1 group-hover:text-pop-light transition-colors">
-                          VIEW CASE STUDY <ArrowUpRight size={14} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300 ease-out" />
+                          VIEW CASE STUDY <Aricon icon={iconArrowUpRight} size={14} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300 ease-out" morph={{ state: hoveredProject === project.id ? 'hover' : null, states: { hover: iconArrowRight } }} />
                         </span>
                       </div>
                       <h3 className="text-3xl sm:text-4xl xl:text-5xl font-extrabold font-display tracking-tight break-words text-paper group-hover:text-paper-soft transition-colors duration-300">
@@ -189,7 +192,7 @@ export default function Work() {
                   <div className="p-5 min-w-0">
                     <div className="flex justify-between items-center text-[11px] font-mono text-ink-soft">
                       <span className="flex items-center gap-2">{project.code} · {project.year} <Doodle name="star" className="w-4 h-4 text-pop" /></span>
-                      <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      <Aricon icon={iconArrowUpRight} size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" morph={{ states: { hover: iconArrowRight } }} />
                     </div>
                     <h3 className="mt-2 text-lg font-extrabold font-display tracking-tight break-words text-ink group-hover:text-pop transition-colors">{project.title}</h3>
                     <p className="mt-1 text-xs font-medium text-ink-soft break-words">{project.category}</p>
@@ -216,7 +219,7 @@ export default function Work() {
         >
           <Doodle name="heart" className="w-6 h-6 text-ink" />
           <span>LET'S BUILD SOMETHING TOGETHER</span>
-          <ArrowUpRight className="group-hover:rotate-45 transition-transform duration-300 ease-out" size={18} />
+          <Aricon icon={iconArrowUpRight} className="transition-transform duration-300 ease-out" size={18} morph={{ states: { hover: iconArrowRight } }} />
         </a>
       </div>
 

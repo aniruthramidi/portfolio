@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
-import { ArrowDown, FileDown } from 'lucide-react';
+import { Aricon, iconArrowDown, iconChevronsDown, iconDownload } from '@aricons/react';
 import Doodle, { DoodleScatter } from './Doodle';
 import { CurrentlyBuilding } from './Extras';
 
@@ -95,7 +95,7 @@ export default function Hero() {
                 download="Aniruth-Reddy-Resume.html"
                 className="inline-flex items-center gap-2 rounded-full pop-btn px-6 py-3 font-mono text-sm font-bold"
               >
-                <FileDown size={16} /> Download resume
+                <Aricon icon={iconDownload} size={16} /> Download resume
               </a>
               <a
                 href="/resume.html"
@@ -161,7 +161,7 @@ export default function Hero() {
             animate={{ y: [0, 5, 0] }}
             transition={{ repeat: Infinity, duration: 1.6, ease: [0.45, 0, 0.55, 1] }}
           >
-            <ArrowDown size={16} className="group-hover:translate-y-0.5 transition-transform" />
+            <Aricon icon={iconArrowDown} size={16} className="group-hover:translate-y-0.5 transition-transform" morph={{ states: { hover: iconChevronsDown } }} />
           </motion.div>
         </a>
       </div>

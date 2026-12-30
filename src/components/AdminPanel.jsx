@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { LogOut, Trash2, Plus, MessageSquare, Briefcase } from 'lucide-react';
+import { MessageSquare, Briefcase } from 'lucide-react';
+import { Aricon, iconLogout, iconTrash, iconPlus } from '@aricons/react';
 import './AdminPanel.css';
 
 export const AdminPanel = () => {
@@ -258,7 +259,7 @@ export const AdminPanel = () => {
 
         <div className="admin-sidebar-footer">
           <button onClick={handleLogout} className="admin-logout-btn">
-            <LogOut size={16} />
+            <Aricon icon={iconLogout} size={16} />
             <span>Sign Out</span>
           </button>
         </div>
@@ -326,7 +327,7 @@ export const AdminPanel = () => {
                               className="admin-action-btn delete-btn"
                               title="Delete Project"
                             >
-                              <Trash2 size={16} />
+                              <Aricon icon={iconTrash} size={16} />
                             </button>
                           </td>
                         </tr>
@@ -426,7 +427,7 @@ export const AdminPanel = () => {
                 </div>
 
                 <button type="submit" disabled={addingProject} className="submit-form-btn">
-                  <Plus size={16} />
+                  <Aricon icon={iconPlus} size={16} />
                   <span>{addingProject ? 'Creating...' : 'Add Project'}</span>
                 </button>
               </form>
@@ -457,7 +458,7 @@ export const AdminPanel = () => {
                           className="msg-delete-btn"
                           title="Delete message"
                         >
-                          <Trash2 size={16} />
+                          <Aricon icon={iconTrash} size={16} />
                         </button>
                       </div>
                     </div>

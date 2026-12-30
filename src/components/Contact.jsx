@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Copy, Check, ArrowUpRight, Send, FileDown } from 'lucide-react';
+import { Send } from 'lucide-react';
+import { Aricon, iconCopy, iconCheck, iconArrowUpRight, iconExternalLink, iconDownload } from '@aricons/react';
 import Doodle, { DoodleScatter, DoodleDivider } from './Doodle';
 
 export default function Contact() {
@@ -71,31 +72,12 @@ export default function Contact() {
           >
             <span>{email}</span>
             <span className="p-3.5 rounded-full pop-btn text-base group-hover:scale-110 transition-transform duration-300 shadow-md shrink-0">
-              <AnimatePresence mode="wait">
-                {copied ? (
-                  <motion.span
-                    key="checked"
-                    initial={{ scale: 0.4, rotate: -45 }}
-                    animate={{ scale: 1, rotate: 0 }}
-                    exit={{ scale: 0.4, rotate: 45 }}
-                    transition={{ type: 'spring', stiffness: 500, damping: 25 }}
-                    className="inline-block"
-                  >
-                    <Check size={22} className="text-pop-light" />
-                  </motion.span>
-                ) : (
-                  <motion.span
-                    key="copy"
-                    initial={{ scale: 0.4, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.4, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="inline-block"
-                  >
-                    <Copy size={22} />
-                  </motion.span>
-                )}
-              </AnimatePresence>
+              <Aricon
+                icon={iconCopy}
+                size={22}
+                className={copied ? 'block text-pop-light' : 'block'}
+                morph={{ state: copied ? 'copied' : null, states: { copied: iconCheck } }}
+              />
             </span>
           </motion.button>
 
@@ -157,7 +139,7 @@ export default function Contact() {
               <Send size={16} /> Send via email
             </button>
             <a href="/resume.html" download="Aniruth-Reddy-Resume.html" className="inline-flex items-center gap-2 rounded-full border-2 border-ink/30 px-6 py-3 font-mono text-sm font-bold text-ink hover:border-pop hover:text-pop transition-colors">
-              <FileDown size={16} /> Download resume
+              <Aricon icon={iconDownload} size={16} /> Download resume
             </a>
             <span className="font-mono text-xs text-ink-soft">Opens your mail app, addressed to {email}</span>
           </div>
@@ -177,7 +159,7 @@ export default function Contact() {
             >
               <Doodle name={{ 'Git / Hub': 'code', 'Dacovo / PWA': 'phone', 'Dacovo / Download': 'package', 'Mail / Direct': 'plane' }[social.name] || 'star'} className="w-6 h-6 text-popcyan group-hover:-rotate-12 transition-transform" />
               <span>[ {social.name} ]</span>
-              <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+              <Aricon icon={iconArrowUpRight} size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" morph={{ states: { hover: iconExternalLink } }} />
             </motion.a>
           ))}
         </div>

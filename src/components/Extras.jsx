@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Star, Users, FolderGit2, GitFork, ArrowUpRight, Hammer } from 'lucide-react';
+import { Users, FolderGit2, GitFork, Hammer } from 'lucide-react';
+import { Aricon, iconStar, iconArrowUpRight, iconExternalLink } from '@aricons/react';
 import {
   SiReact, SiJavascript, SiTypescript, SiPython, SiNodedotjs, SiExpress,
   SiMongodb, SiFastapi, SiExpo, SiTailwindcss, SiGit, SiVercel, SiSupabase,
@@ -9,6 +10,11 @@ import {
 import { FaGithub } from 'react-icons/fa';
 import Doodle, { DoodleScatter, DoodleDivider } from './Doodle';
 import { projects } from '../data/projects';
+
+// Adapter so the Aricon star fits the ghCards Icon-component pattern (size/className props).
+function StarIcon({ size, className }) {
+  return <Aricon icon={iconStar} size={size} className={className} />;
+}
 
 /* ------------------------------------------------------------------ */
 /* Currently building — honest live status strip                        */
@@ -32,7 +38,7 @@ export function CurrentlyBuilding() {
         rel="noreferrer"
         className="font-bold text-pop inline-flex items-center gap-1"
       >
-        Try PWA <ArrowUpRight size={14} />
+        Try PWA <Aricon icon={iconArrowUpRight} size={14} morph={{ states: { hover: iconExternalLink } }} />
       </a>
     </div>
   );
@@ -221,7 +227,7 @@ export function SkillsGithub() {
   const ghCards = [
     { label: 'Public repos', value: gh?.repos, Icon: FolderGit2 },
     { label: 'Followers', value: gh?.followers, Icon: Users },
-    { label: 'Stars earned', value: gh?.stars, Icon: Star },
+    { label: 'Stars earned', value: gh?.stars, Icon: StarIcon },
     { label: 'Forks', value: gh?.forks, Icon: GitFork },
   ];
 
@@ -300,7 +306,7 @@ export function SkillsGithub() {
             rel="noreferrer"
             className="mt-7 inline-flex items-center gap-2 rounded-full pop-btn px-5 py-2.5 font-mono text-sm font-bold"
           >
-            View GitHub <ArrowUpRight size={16} />
+            View GitHub <Aricon icon={iconArrowUpRight} size={16} morph={{ states: { hover: iconExternalLink } }} />
           </a>
         </div>
       </div>

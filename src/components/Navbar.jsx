@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, X, Menu, Clock, Moon, Sun } from 'lucide-react';
+import { Clock, Moon, Sun } from 'lucide-react';
+import { Aricon, iconMenu, iconClose, iconArrowUpRight, iconArrowRight } from '@aricons/react';
 import { useMagnetic } from '../hooks/useMagnetic';
 import Doodle, { DoodleScatter } from './Doodle';
 
@@ -93,7 +94,7 @@ export default function Navbar() {
           whileTap={{ scale: 0.92 }}
           className="relative pointer-events-auto p-3 rounded-full pop-btn hover:scale-105 active:scale-95 transition-transform duration-200 shadow-md flex items-center justify-center cursor-pointer select-none"
         >
-          {isOpen ? <X size={20} /> : <Menu size={20} />}
+          <Aricon icon={iconMenu} size={20} morph={{ state: isOpen ? 'open' : null, states: { open: iconClose } }} />
           <Doodle name="star" className="absolute -top-3 -right-3 w-4 h-4 text-pop-light opacity-70 -rotate-12" />
         </motion.button>
       </header>
@@ -178,7 +179,7 @@ export default function Navbar() {
                     </span>
                     <span>{item.label}</span>
                     <Doodle name={['sun', 'smiley', 'cube', 'bolt', 'bulb', 'spiral', 'plane'][navLinks.indexOf(item) % 7]} className="hidden md:block w-7 h-7 text-popcyan-light -rotate-6 shrink-0" />
-                    <ArrowUpRight className="ml-auto opacity-0 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 ease-out" size={28} />
+                    <Aricon icon={iconArrowUpRight} className="ml-auto opacity-0 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 ease-out" size={28} morph={{ states: { hover: iconArrowRight } }} />
                   </motion.a>
                 ))}
               </motion.nav>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUp } from 'lucide-react';
+import { Aricon, iconArrowUp, iconChevronsUp } from '@aricons/react';
 import { useMagnetic } from '../hooks/useMagnetic';
 import Doodle from './Doodle';
 
@@ -48,7 +48,7 @@ export default function BackToTop() {
           >
             <Doodle name="star" className="absolute -top-3 -left-3 w-4 h-4 text-pop-light opacity-70 -rotate-12" />
             <span>TOP</span>
-            <ArrowUp size={14} className="group-hover:-translate-y-0.5 transition-transform duration-200" />
+            <Aricon icon={iconArrowUp} size={14} className="group-hover:-translate-y-0.5 transition-transform duration-200" morph={{ states: { hover: iconChevronsUp } }} />
           </motion.button>
         </motion.div>
       )}

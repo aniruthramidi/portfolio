@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { Aricon, iconArrowUpRight, iconArrowRight } from '@aricons/react';
 import { services } from '../data/services';
 import Illustration from './Illustration';
 import Doodle, { DoodleScatter, DoodleDivider } from './Doodle';
@@ -84,9 +84,11 @@ export default function Services() {
                 {item.desc}
               </p>
               <div className="hidden md:flex p-2 rounded-full border border-ink/0 group-hover:border-pop group-hover:text-pop transition-all duration-300 shrink-0">
-                <ArrowUpRight 
-                  size={22} 
-                  className="opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 ease-out" 
+                <Aricon
+                  icon={iconArrowUpRight}
+                  size={22}
+                  className="opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 ease-out"
+                  morph={{ state: activeImage === item.illustration ? 'hover' : null, states: { hover: iconArrowRight } }}
                 />
               </div>
             </div>
